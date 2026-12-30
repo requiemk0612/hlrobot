@@ -286,6 +286,9 @@ def execute(folder, split, n, seed, params, workers, rolling, against=()):
     return stats
 
 
+SELECTED = "mild"
+
+
 def freeze(path):
     if path.exists():
         raise FileExistsError(path)
@@ -293,7 +296,8 @@ def freeze(path):
         path,
         {
             "revision": revision(),
-            "policy": asdict(Params()),
+            "name": SELECTED,
+            "policy": asdict(CANDIDATES[SELECTED]),
             "count": R.test_count,
             "threshold": R.pass_rate,
             "split": "test",
@@ -305,7 +309,8 @@ def accept(folder, lock, workers, against):
     f = json.loads(lock.read_text())
     if (
         encode(f["revision"]) != encode(revision())
-        or f["policy"] != asdict(Params())
+        or f["name"] != SELECTED
+        or f["policy"] != asdict(CANDIDATES[SELECTED])
         or f["count"] != R.test_count
         or f["threshold"] != R.pass_rate
         or f["split"] != "test"
@@ -316,14 +321,16 @@ def accept(folder, lock, workers, against):
         "test",
         f["count"],
         master_seed(),
-        {"rider": Params()},
+        {SELECTED: CANDIDATES[SELECTED]},
         workers,
         False,
         against,
     )
-    r = stats["rider"]
-    ok = r["rate"] >= f["threshold"] and all(
-        x["rate"] >= f["threshold"] for x in r["phases"].values()
+    r = stats[SELECTED]
+    ok = (
+        r["rate"] >= f["threshold"]
+        and all(x["rate"] >= f["threshold"] for x in r["difficulty"].values())
+        and all(x["rate"] >= f["threshold"] for x in r["phases"].values())
     )
     print("PASS" if ok else "FAIL")
     return ok
@@ -333,6 +340,8 @@ def replay(folder, index, name, output):
     info = json.loads((folder / "manifest.json").read_text())
     spec = readlines(folder / "scenarios.jsonl")[index]
     s = Scenario(**spec["scenario"])
+    if name is None:
+        name = SELECTED if SELECTED in info["candidates"] else "rider"
     p = Params(**info["candidates"][name])
     t, w, _q, poses = simulate(
         s, p, R.drill_seconds if s.speed else R.finish_by, states=True
@@ -372,7 +381,7 @@ def main():
         help="extra training candidates for bend speed, lean and steering gains",
     )
     run.add_argument(
-        "--policies", nargs="+", choices=sorted(CANDIDATES), default=["rider"]
+        "--policies", nargs="+", choices=sorted(CANDIDATES), default=[SELECTED]
     )
     test = sub.add_parser("test")
     for p in (run, test):
@@ -384,7 +393,7 @@ def main():
     rep = sub.add_parser("replay")
     rep.add_argument("folder", type=Path)
     rep.add_argument("index", type=int)
-    rep.add_argument("--policy", default="rider")
+    rep.add_argument("--policy")
     rep.add_argument("--out", type=Path, default=Path("runs/replay.npz"))
     a = parser.parse_args()
     if a.command == "freeze":
