@@ -6,7 +6,7 @@ from dataclasses import replace
 import mujoco as mj
 import numpy as np
 
-from hl.experiment import initial, isolate, plan, summary
+from hl.experiment import CANDIDATES, SELECTED, initial, isolate, plan, summary
 from hl.judge import achieved, judge, longest
 from hl.native import Params, Session, simulate
 from hl.rules import RULES as R
@@ -86,12 +86,22 @@ class Bench(unittest.TestCase):
         a = plan(11, "train", 4, False)
         b = plan(11, "validation", 4, False)
         c = plan(11, "stress", 4, False)
-        isolate([a, b, c])
+        d = plan(11, "train2", 4, False)
+        e = plan(11, "validation2", 4, False)
+        isolate([a, b, c, d, e])
+        for row in d + e:
+            sc = row["scenario"]
+            self.assertGreaterEqual(min(sc["family"], sc["pattern"]), 128)
+            self.assertTrue(0.375 <= sc["grip"][2] <= 0.575)
         self.assertEqual(a, plan(11, "train", 4, False))
         with self.assertRaises(ValueError):
             isolate([a, a])
         with self.assertRaises(ValueError):
             isolate([a, [dict(b[0], state=a[0]["state"])]])
+        for field in ["family", "pattern"]:
+            collision = {**e[0]["scenario"], field: d[0]["scenario"][field]}
+            with self.assertRaises(ValueError):
+                isolate([d, [dict(e[0], scenario=collision)]])
         for s in generate(894, "train", 128):
             self.assertEqual(s.speed, 0)
             for space, height, time in sightline(s):
@@ -121,6 +131,19 @@ class Bench(unittest.TestCase):
         t, w, _, _ = simulate(s, Params(variant=-1), seconds=3)
         self.assertEqual(max(t.saturation), 0)
         self.assertFalse(judge(s, t, w)["success"])
+
+    def test_high_tread_launch(self):
+        # Deliberately difficult cases from the second training stream.
+        cases = list(generate(36558, "train2", 96))
+        for i in (13, 26, 78):
+            s = cases[i]
+            t, warning, _, _ = simulate(s, CANDIDATES[SELECTED], 17)
+            self.assertFalse(warning)
+            self.assertTrue(judge(s, t, warning)["phases"]["mount"])
+            self.assertLess(np.max(np.abs(t.roll[:4500])), 0.04)
+            self.assertGreater(np.min(t.limit), 0)
+            self.assertLess(np.max(t.speed), 1)
+            self.assertLessEqual(np.max(t.saturation), 1)
 
     def test_continuity(self):
         mask = np.ones(6000, dtype=bool)

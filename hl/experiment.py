@@ -308,7 +308,7 @@ def execute(folder, split, n, seed, params, workers, rolling, against=()):
     return stats
 
 
-SELECTED = "mild"
+SELECTED = "steady"
 HOLDOUTS = ("test2", "stress2")
 
 
