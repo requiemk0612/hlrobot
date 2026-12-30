@@ -34,7 +34,7 @@ constexpr double TAU = 2 * M_PI;
 struct Params {
     double variant, drive, steer, power, rise, kroll, damping, preload, boost, offset, press, shove,
         lean, grasp, bends, bank, single, hold, cruise, exitShift, exitLean, step, back,
-        liftAdvance, returnSpeed, returnPressure, exitRate;
+        liftAdvance, returnSpeed, returnPressure, exitRate, bypass;
 };
 struct Pose {
     V hip = {0, 0, .67};

@@ -16,6 +16,10 @@ SPLITS = (
     "validation2",
     "test2",
     "stress2",
+    "train3",
+    "validation3",
+    "test3",
+    "stress3",
 )
 
 
@@ -48,9 +52,13 @@ def generate(master, split, count, rolling=False):
         seed = int(stream.generate_state(1, np.uint64)[0])
         a, b = np.random.SeedSequence(seed).spawn(2)
         u, v = np.random.default_rng(a), np.random.default_rng(b)
-        scale = 1.6 if split in ("stress", "train2", "validation2", "stress2") else 1.0
-        # Round two uses new apex positions and obstacle waveforms, even
-        # relative to the archived first round. Keep the original range.
+        scale = (
+            1.6
+            if split.startswith("stress")
+            or split in ("train2", "validation2", "train3", "validation3")
+            else 1.0
+        )
+        # Each round uses new apex positions and obstacle waveforms.
         group = 128 * (part // 4)
         family = group + 4 * int(u.integers(0, 32)) + part % 4
         pattern = group + 4 * int(u.integers(0, 32)) + part % 4
@@ -107,9 +115,9 @@ def center(s, x):
     k = 1.0 + 0.04 * ((s.family % 4) - 1.5)
     mid = 111.0 + (s.family // 8 % 4 - 1.5)
     end = 143.0 + (s.family % 128 // 32 - 1.5)
-    if s.family >= 128:
-        mid += 0.5
-        end -= 0.5
+    shift = (0, 0.5, 0.25)[s.family // 128]
+    mid += shift
+    end -= shift
 
     def bend(a, b):
         return 0.5 - 0.5 * np.cos(np.pi * np.clip((x - a) / (b - a), 0.0, 1.0))
@@ -122,7 +130,7 @@ def center(s, x):
 
 
 def waveform(s):
-    return s.pattern % 4 + (0.5 if s.pattern >= 128 else 0)
+    return s.pattern % 4 + (0, 0.5, 0.25)[s.pattern // 128]
 
 
 def obstacle(s, o, t):

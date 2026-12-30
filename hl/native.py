@@ -43,6 +43,7 @@ class Params:
     returnSpeed: float = 0
     returnPressure: float = 0
     exitRate: float = 0.8
+    bypass: float = 0.724
 
 
 def build():

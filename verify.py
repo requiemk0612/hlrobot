@@ -111,11 +111,12 @@ def main():
     )
     for filename, splits in [
         ("frozen.json", ("test", "stress")),
-        ("frozen2.json", HOLDOUTS),
+        ("frozen2.json", ("test2", "stress2")),
+        ("frozen3.json", HOLDOUTS),
     ]:
         lock = json.loads((base / filename).read_text())
         frozen = lock["revision"]
-        if filename == "frozen2.json":
+        if filename == "frozen3.json":
             check(
                 lock["name"] == SELECTED and lock["splits"] == list(HOLDOUTS),
                 "selected policy",

@@ -35,7 +35,19 @@ ADAPT = Params(
     returnPressure=0.94,
     exitRate=0.68,
 )
+SETTLE = replace(
+    ADAPT,
+    bypass=0.61,
+    returnSpeed=4.2,
+    returnPressure=0.9,
+    exitRate=0.9,
+    exitShift=0.055,
+)
 CANDIDATES = {
+    "settle": SETTLE,
+    "smooth": replace(
+        SETTLE, exitRate=0.8, exitShift=0.05, exitLean=0.35, returnSpeed=4.15
+    ),
     "adapt": ADAPT,
     "gentle": replace(ADAPT, exitLean=0.27, exitRate=0.74),
     "balanced": replace(
@@ -309,7 +321,7 @@ def execute(folder, split, n, seed, params, workers, rolling, against=()):
 
 
 SELECTED = "steady"
-HOLDOUTS = ("test2", "stress2")
+HOLDOUTS = ("test3", "stress3")
 
 
 def freeze(path):
@@ -398,7 +410,15 @@ def main():
     run = sub.add_parser("run")
     run.add_argument(
         "--split",
-        choices=["train", "validation", "stress", "train2", "validation2"],
+        choices=[
+            "train",
+            "validation",
+            "stress",
+            "train2",
+            "validation2",
+            "train3",
+            "validation3",
+        ],
         default="train",
     )
     run.add_argument("-n", type=int, default=12)
@@ -434,7 +454,7 @@ def main():
     elif a.command == "run":
         if a.n < 1 or a.j < 1:
             parser.error("positive count and workers required")
-        if a.search and (a.split not in ("train", "train2") or a.rolling):
+        if a.search and (not a.split.startswith("train") or a.rolling):
             parser.error("search uses full training rides")
         seed = a.seed if a.seed is not None else master_seed()
         rng = np.random.default_rng([seed, 1])

@@ -73,7 +73,7 @@ inline void sense(Policy *p, const double *road, const mjData *d) {
         p->path[k] = lane(road, at);
         for (int j = 0; j < 2; j++) {
             double r = bound((at - p->seenX[j]) / 18., 1);
-            p->path[k] += p->side[j] * .362 * (1 + cos(M_PI * r));
+            p->path[k] += p->side[j] * (.5 * p->par.bypass) * (1 + cos(M_PI * r));
         }
     }
 }
