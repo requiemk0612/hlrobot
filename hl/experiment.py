@@ -320,7 +320,9 @@ def execute(folder, split, n, seed, params, workers, rolling, against=()):
     return stats
 
 
-SELECTED = "steady"
+SELECTED = "smooth"
+CANDIDATES["coast"] = replace(CANDIDATES[SELECTED], drive=0)
+CANDIDATES["disabled"] = replace(CANDIDATES[SELECTED], variant=-1)
 HOLDOUTS = ("test3", "stress3")
 
 

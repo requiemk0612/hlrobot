@@ -159,7 +159,7 @@ class Audit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.s = next(generate(846145, "train", 1))
-        cls.t, cls.warning, _, _ = simulate(cls.s)
+        cls.t, cls.warning, _, _ = simulate(cls.s, CANDIDATES[SELECTED])
 
     def test_full_training_regression(self):
         result = judge(self.s, self.t, self.warning)
