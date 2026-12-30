@@ -42,6 +42,7 @@ CANDIDATES = {
         ADAPT, exitLean=0.27, exitRate=0.74, returnSpeed=4.6, returnPressure=1.1
     ),
     "steady": replace(ADAPT, exitRate=0.8, returnSpeed=4.4, returnPressure=1.1),
+    "clear": replace(ADAPT, exitRate=0.8, returnSpeed=0, returnPressure=0),
     "rider": Params(),
     "straight": Params(variant=0, bank=0),
     "no_roll": Params(kroll=0),
