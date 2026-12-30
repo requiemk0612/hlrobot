@@ -1,7 +1,7 @@
 """Run with python -m unittest discover -s tests. All live scenarios are development data."""
 
-from dataclasses import replace
 import unittest
+from dataclasses import replace
 
 import mujoco as mj
 import numpy as np
