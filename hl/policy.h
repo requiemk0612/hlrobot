@@ -33,7 +33,7 @@ constexpr int N = 48;
 constexpr double TAU = 2 * M_PI;
 struct Params {
     double variant, drive, steer, power, rise, kroll, damping, preload, boost, offset, press, shove,
-        lean, grasp, bends, bank, single, hold, cruise, exitShift, exitLean;
+        lean, grasp, bends, bank, single, hold, cruise, exitShift, exitLean, step, back;
 };
 struct Pose {
     V hip = {0, 0, .67};
@@ -182,16 +182,20 @@ struct Policy {
         double lift = smooth((f - 1.4) / .5), cross = smooth((f - 1.7) / .80);
         p.hip[1] -= .004 * cross;
         p.lean += .025 * lift - .065 * cross;
-        p.limbs[1] = p.limbs[1] + V{-.005 * lift, -.2 * cross, .145 * lift};
+        double retreat = mode == Mount ? par.back : 0;
+        p.limbs[1] = p.limbs[1] + V{-(.005 + retreat) * lift, -.2 * cross, .145 * lift};
         double a = d->qpos[47];
         for (int i = 0; i < 2; i++) {
             double lift2 = smooth((f - (i ? 2.26 : 2.65)) / .65);
             double swing = smooth((f - (i ? 2.93 : 3.32)) / .73);
             double lower = smooth((f - (i ? 3.72 : 4.07)) / .48);
             V target = pedal(i, a);
-            p.limbs[i][2] += lift2 * (.325 - p.limbs[i][2]);
+            double top = .325;
+            if (mode == Mount && par.step > 0)
+                top = std::max(top, target[2] + par.step);
+            p.limbs[i][2] += lift2 * (top - p.limbs[i][2]);
             p.limbs[i] = p.limbs[i] * (1 - swing) + target * swing;
-            p.limbs[i][2] += (.325 - target[2]) * swing * (1 - lower);
+            p.limbs[i][2] += (top - target[2]) * swing * (1 - lower);
             p.foot_pitch[i] = .36 * lift2 * (1 - smooth((f - (i ? 3.16 : 3.55)) / .42));
             p.force[i] = {0, 0, -12 * lower};
         }

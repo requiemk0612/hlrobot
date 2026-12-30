@@ -7,7 +7,16 @@ import numpy as np
 
 from .rules import RULES as R
 
-SPLITS = ("train", "validation", "test", "stress")
+SPLITS = (
+    "train",
+    "validation",
+    "test",
+    "stress",
+    "train2",
+    "validation2",
+    "test2",
+    "stress2",
+)
 
 
 @dataclass(frozen=True)
@@ -39,9 +48,12 @@ def generate(master, split, count, rolling=False):
         seed = int(stream.generate_state(1, np.uint64)[0])
         a, b = np.random.SeedSequence(seed).spawn(2)
         u, v = np.random.default_rng(a), np.random.default_rng(b)
-        scale = 1.6 if split == "stress" else 1.0
-        family = 4 * int(u.integers(0, 32)) + part
-        pattern = 4 * int(u.integers(0, 32)) + part
+        scale = 1.6 if split in ("stress", "train2", "validation2", "stress2") else 1.0
+        # Round two uses new apex positions and obstacle waveforms, even
+        # relative to the archived first round. Keep the original range.
+        group = 128 * (part // 4)
+        family = group + 4 * int(u.integers(0, 32)) + part % 4
+        pattern = group + 4 * int(u.integers(0, 32)) + part % 4
         motion = (
             u.uniform(*R.moving_amplitude),
             u.uniform(*R.moving_hz),
@@ -59,7 +71,9 @@ def generate(master, split, count, rolling=False):
                 )
             )
         # Interleaved disjoint bands reserve whole families of approach and sweep.
-        bend = R.bend_range[0] + (family + u.random()) / 128 * np.ptp(R.bend_range)
+        bend = R.bend_range[0] + (family % 128 + u.random()) / 128 * np.ptp(
+            R.bend_range
+        )
         pos = v.uniform(*R.grip_x)
         yield Scenario(
             seed,
@@ -92,7 +106,10 @@ def center(s, x):
     sign = 1 - 2 * u
     k = 1.0 + 0.04 * ((s.family % 4) - 1.5)
     mid = 111.0 + (s.family // 8 % 4 - 1.5)
-    end = 143.0 + (s.family // 32 - 1.5)
+    end = 143.0 + (s.family % 128 // 32 - 1.5)
+    if s.family >= 128:
+        mid += 0.5
+        end -= 0.5
 
     def bend(a, b):
         return 0.5 - 0.5 * np.cos(np.pi * np.clip((x - a) / (b - a), 0.0, 1.0))
@@ -104,10 +121,14 @@ def center(s, x):
     )
 
 
+def waveform(s):
+    return s.pattern % 4 + (0.5 if s.pattern >= 128 else 0)
+
+
 def obstacle(s, o, t):
     x, side, a, f, phase = o
     phi = 2 * np.pi * f * t + phase
-    warp = (s.pattern % 4 - 1.5) * 0.13
+    warp = (waveform(s) - 1.5) * 0.13
     return (
         center(s, x)
         + side * (0.8 if a else 0.49)
@@ -141,9 +162,7 @@ def road_data(s):
     # Simulator-side public geometry. Sensors only disclose obstacles in range.
     points = np.arange(2601) / 10
     route = center(s, points)
-    data = np.array(
-        [x for o in s.obstacles for x in o] + [s.pattern % 4, R.sight], float
-    )
+    data = np.array([x for o in s.obstacles for x in o] + [waveform(s), R.sight], float)
     return np.r_[
         data,
         route,

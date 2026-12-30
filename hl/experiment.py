@@ -29,6 +29,10 @@ CANDIDATES = {
     "straight": Params(variant=0, bank=0),
     "no_roll": Params(kroll=0),
     "mild": Params(kroll=1.0, bends=2.95, bank=2.0),
+    "lift": Params(kroll=1.0, bends=2.95, bank=2.0, step=0.049, back=0.026),
+    "secure": Params(
+        kroll=1.0, bends=2.95, bank=2.0, step=0.060, back=0.028, hold=0.90
+    ),
     "no_bank": Params(bank=0),
     "no_pressure": Params(press=0),
     "no_pedals": Params(drive=0),
@@ -341,7 +345,11 @@ def replay(folder, index, name, output):
     spec = readlines(folder / "scenarios.jsonl")[index]
     s = Scenario(**spec["scenario"])
     if name is None:
-        name = SELECTED if SELECTED in info["candidates"] else "rider"
+        name = next(
+            k
+            for k in (SELECTED, "mild", "rider", *info["candidates"])
+            if k in info["candidates"]
+        )
     p = Params(**info["candidates"][name])
     t, w, _q, poses = simulate(
         s, p, R.drill_seconds if s.speed else R.finish_by, states=True
@@ -369,7 +377,9 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run")
     run.add_argument(
-        "--split", choices=["train", "validation", "stress"], default="train"
+        "--split",
+        choices=["train", "validation", "stress", "train2", "validation2", "stress2"],
+        default="train",
     )
     run.add_argument("-n", type=int, default=12)
     run.add_argument("--seed", type=int)

@@ -37,6 +37,8 @@ class Params:
     cruise: float = 4.1
     exitShift: float = 0.05
     exitLean: float = 0.31
+    step: float = 0
+    back: float = 0
 
 
 def build():
