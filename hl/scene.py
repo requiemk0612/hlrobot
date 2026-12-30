@@ -55,7 +55,7 @@ def robot(root,world):
         def link(part):
             return body(f'{s}_{part}')
         sign = 1 if s=='left' else -1
-        sphere(link('hip_pitch'),s+'_hip',[0,sign*.036,-.03],.048,color=DARK)
+        sphere(link('hip_pitch'),s+'_hip',[0,sign*.036,-.03],.040,color=DARK)
         rod(link('hip_roll'),s+'_thigh_top',[0,0,0],[.019,0,-.115],.045)
         rod(link('hip_yaw'),s+'_thigh',[0,0,0],[-.078,0,-.177],.044,color=SKY)
         rod(link('knee'),s+'_shin',[0,0,0],[0,0,-.282],.039)
@@ -69,7 +69,7 @@ def robot(root,world):
         rod(hand,s+'_wrist',[0,0,0],[.071,0,0],.017)
         sphere(hand,s+'_palm',[.072,0,0],.032,mu=1.25,color=DARK)
         add(hand,'site',name=s+'_hand',size=.004,pos=[.072,0,0])
-    rod(base,'seat_contact',[0,-.053,-.075],[0,.053,-.075],.065,color=DARK)
+    rod(base,'seat_contact',[-.02,-.053,-.075],[-.02,.053,-.075],.065,color=DARK)
     torso=body('torso')
     shape(torso,'chest','box',[.078,.098,.123],[0,0,.15],color=SKY)
     sphere(torso,'head',[.01,0,.366],.096,color=DARK)
@@ -95,8 +95,8 @@ def bike(root,world):
     tube('down',CRANK,[.794,0,.447])
     tube('stem',[.794,0,.447],[.65,0,.878])
     tube('reach',[.65,0,.878],[.333,0,.878],.016)
-    shape(b,'saddle','box',[.051,.067,.024],[-.042,0,SADDLE-.024],FRAME,DARK,mu=1.15)
-    shape(b,'back','box',[.018,.082,.096],[-.083,0,SADDLE+.083],FRAME,DARK,mu=.70)
+    shape(b,'saddle','box',[.050,.038,.024],[-.037,0,SADDLE-.024],FRAME,DARK,mu=1.15)
+    shape(b,'back','box',[.018,.082,.096],[-.103,0,SADDLE+.083],FRAME,DARK,mu=.70)
     eq=add(root,'equality')
     def couple(j1,j2,ratio):
         add(eq,'joint',joint1=j1,joint2=j2,polycoef=[0,ratio,0,0,0],
@@ -123,14 +123,15 @@ def bike(root,world):
     couple('fork','bar',1)
     crank=hinge(b,'crank',CRANK,[0,1,0],.62,[.008,.006,.01],.04)
     couple('rear','crank',GEAR)
-    rod(crank,'spindle',[0,-.076,0],[0,.076,0],.014,DRIVE)
+    rod(crank,'spindle',[0,-.054,0],[0,.054,0],.010,DRIVE)
     for side,i in [('left',1),('right',-1)]:
         y=GRIP_Y*i
         shape(bar,side+'_grip','box',[.049,.046,.012],[0,y,-.044],LINK,AMBER,mu=1.2)
-        for k in [1]:
-            shape(bar,side+'_lip'+str(k),'box',[.009,.047,.014],[k*.043,y,-.026],LINK,DARK)
-        rod(crank,side+'_arm',[0,i*.067,0],[i*ARM,i*.067,0],.012,DRIVE)
+        for k in [-1,1]:
+            shape(bar,side+'_lip'+str(k),'box',[.009,.047,.014],[k*.043,y,-.026 if k==1 else -.037],LINK,DARK)
+        rod(crank,side+'_arm',[0,i*.054,0],[i*ARM,i*.054,0],.010,DRIVE)
         name=side+'_pedal'
+        rod(crank,side+"_axle",[i*ARM,i*.054,0],[i*ARM,i*.080,0],.008,DRIVE)
         h=hinge(crank,name,[i*ARM,i*PEDAL_Y,0],[0,1,0],.21,[.0004,.0007,.001],.002)
         shape(h,side+'_tread','box',[.092,.058,.013],[0,0,0],DRIVE,AMBER,mu=1.4)
         # Passive 1:1 counter-rotation like paired sprockets on a timing belt.

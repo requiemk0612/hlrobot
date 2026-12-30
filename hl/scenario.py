@@ -59,3 +59,43 @@ def generate(master,split,count,rolling=False):
 
 def master_seed():
     return secrets.randbits(128)
+
+def center(s,x):
+    """Smooth linked turns. The asymmetry of the two bends varies by family."""
+    u=(s.family//4)%2
+    sign=1-2*u
+    k=1.+.04*((s.family%4)-1.5)
+    mid=111.+(s.family//8%4-1.5)
+    end=143.+(s.family//32-1.5)
+    def bend(a,b):
+        return .5-.5*np.cos(np.pi*np.clip((x-a)/(b-a),0.,1.))
+    return sign*s.bend*(bend(87.,mid)-(1+k)*bend(mid,end)+k*bend(end,172.))
+
+def obstacle(s,o,t):
+    x,side,a,f,phase=o
+    phi=2*np.pi*f*t+phase
+    warp=(s.pattern%4-1.5)*.13
+    return center(s,x)+side*(.8 if a else .49)+a*np.sin(phi+warp*np.sin(2*phi))
+
+def sightline(s):
+    # Empty road outside the two object volumes. Rider eye at 0.95 m or higher.
+    # Check horizontal clearance across the full swept interval and visibility
+    # over the hill crest from both extremes of the approach.
+    checks=[]
+    for x,side,amp,f,phase in s.obstacles:
+        available=R.half_width+(.8-amp if amp else .49)-R.obstacle_radius
+        # The only occluder is the ridge, lateral boundaries are painted.
+        xx=np.linspace(x-R.sight,x,201)
+        a,b,c=R.hill
+        ground=np.maximum(0,np.minimum(xx-a,c-xx))*s.grade
+        line=np.linspace(ground[0]+.95,ground[-1]+.9,len(xx))
+        checks.append((float(available-2*R.safety_radius),float((line-ground).min()),
+                       (R.sight-1.1-R.obstacle_radius)/R.max_speed))
+    return checks
+
+def road_data(s):
+    # Simulator-side public geometry. Sensors only disclose obstacles in range.
+    points=np.arange(2601)/10
+    route=center(s,points)
+    data=np.array([x for o in s.obstacles for x in o]+[s.pattern%4,R.sight],float)
+    return np.r_[data,route,list(s.gates),list(R.narrow),R.narrow_half,R.gate_half,R.obstacle_radius]

@@ -9,10 +9,24 @@ class Params:
     variant: float=1
     drive: float=1
     steer: float=1
-    power: float=1
+    power: float=1.27
     rise: float=0
-    kroll: float=0
+    kroll: float=.85
     damping: float=.24
+    preload: float=15
+    boost: float=100
+    offset: float=.05
+    press: float=14
+    shove: float=0
+    lean: float=0
+    grasp: float=10
+    bends: float=3.15
+    bank: float=4
+    single: float=130
+    hold: float=.80
+    cruise: float=4.1
+    exitShift: float=.05
+    exitLean: float=.31
 
 def build():
     path=Path(mj.__file__).parent
@@ -62,3 +76,25 @@ class Session:
         mj.mj_forward(m,d)
     def __del__(self):
         if getattr(self,'p',None):lib.destroy(self.p)
+
+COLUMNS="""time x y z vx vy vz yaw roll rate steer phase cadence rear front
+hipx hipy hipz torso ly ry lz rz lc rc lg rg
+backwheel frontwheel lf rf lh rh seat lp rp lw rw illegal
+limit speed saturation mode effort turn edge gate narrow space""".split()
+lib.simulate.argtypes=[ct.c_void_p]*3+[ct.c_int]+[ct.c_void_p]*5
+lib.simulate.restype=ct.c_int
+
+def simulate(s,params=Params(),seconds=26,states=False):
+    sim=Session(s,params)
+    n=round(seconds/R.dt)
+    values=np.zeros((n,len(COLUMNS)))
+    poses=np.empty((n,sim.m.nq)) if states else None
+    limits=SPEED.astype(float)
+    g=np.array(s.grip)
+    from .scenario import road_data
+    road=road_data(s)
+    init=sim.d.qpos.copy()
+    num=lib.simulate(sim.p,sim.m._address,sim.d._address,n,values.ctypes.data,
+                     poses.ctypes.data if states else None,limits.ctypes.data,g.ctypes.data,road.ctypes.data)
+    return (values[:abs(num)].view([(k,'f8') for k in COLUMNS]).reshape(-1).view(np.recarray),
+            num<0,init,poses[:abs(num)] if states else None)

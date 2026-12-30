@@ -20,7 +20,7 @@ constexpr double DT=.002, ARM=.092, RATIO=.564;
 constexpr int N=48;
 constexpr double TAU=2*M_PI;
 struct Params {
-    double variant=1, drive=1, steer=1, power=1, rise=0, kroll=0, damping=1;
+    double variant,drive,steer,power,rise,kroll,damping,preload,boost,offset,press,shove,lean,grasp,bends,bank,single,hold,cruise,exitShift,exitLean;
 };
 struct Pose {
     V hip={0,0,.67};
@@ -128,33 +128,109 @@ struct Policy {
     Pose stand(){
         Pose p;
         p.hip={.046,.143,.765}; p.pitch=.18;
-        p.limbs[0]={.115,.244,-.0001};p.limbs[1]={.115,.068,-.0001};
+        p.limbs[0]={.115,.21,-.0001};p.limbs[1]={.115,.068,-.0001};
         for(int i=0;i<2;i++)p.limbs[2+i]=hand(i,0)+V{0,0,-.0001};
         return p;
     }
+    Pose mount(const mjData*d) {
+        Pose p=stand();
+        auto smooth=[](double x){x=clamp(x,0.,1.);return x*x*(3-2*x);};
+        double t=smooth(age/1.4);
+        p.hip={.046*(1-smooth((age-.6)/.8)),.143-.139*smooth(age/1.1),.765-.095*t};
+        p.pitch=.18-.10*t;
+        p.lean=.04*t;
+        double lift=smooth((age-1.4)/.5), cross=smooth((age-1.7)/.80);
+        p.hip[1]-=.004*cross;
+        p.lean+=.025*lift-.065*cross;
+        p.limbs[1]=p.limbs[1]+V{-.005*lift,-.2*cross,.145*lift};
+        double a=d->qpos[47];
+        for(int i=0;i<2;i++){
+            double lift2=smooth((age-(i?2.26:2.65))/.65);
+            double swing=smooth((age-(i?2.93:3.32))/.73);
+            double lower=smooth((age-(i?3.72:4.07))/.48);
+            V target=pedal(i,a);
+            p.limbs[i][2]+=lift2*(.325-p.limbs[i][2]);
+            p.limbs[i]=p.limbs[i]*(1-swing)+target*swing;
+            p.limbs[i][2]+=(.325-target[2])*swing*(1-lower);
+            p.foot_pitch[i]=.36*lift2*(1-smooth((age-(i?3.16:3.55))/.42));
+            p.force[i]={0,0,-12*lower};
+        }
+        p.pitch-=.06*smooth((age-2.3)/1.7);
+        if(mode==5){
+            double rise=smooth((1.75-age)/.55)*smooth(age/.88);
+            p.hip[1]+=par.exitShift*rise;
+            p.lean-=par.exitLean*rise;
+        }
+        for(int i=0;i<2;i++)p.force[i+2]={0,0,-16};
+        return p;
+    }
+    double path[3]{},seenX[2]={-100,-100},side[2]{};
+    double targetSpeed=6.95,soloTime=0,raised=0,goal=0,still=0;
     Pose ride(const mjData*d){
         Pose p;
         double a=d->qpos[47],v=d->qvel[35],w=d->qvel[45];
         auto rot=d->xmat+9*31;
         double yaw=atan2(rot[3],rot[0]);
         double roll=atan2(rot[7],rot[8]);
-        double desired=par.variant?par.steer*bound(-.057*d->qpos[37]-.5*yaw-par.kroll*roll,.19):0;
+        double aim=atan2(path[2]-path[0],5.);
+        double curve=(path[0]+path[2]-2*path[1])/6.25;
+        double desired=par.variant?par.steer*bound(.075*(path[1]-d->qpos[37])+.56*(aim-yaw)+1.16*curve-par.kroll*(roll+.13*d->qvel[38]),.19):0;
         turn+=bound(desired-turn,.8*DT);
-        effort=par.drive*par.power*bound(260*(6.95-v),205.);
+        if(d->qpos[36]>72)targetSpeed=par.bends;
+        if(d->qpos[36]>161)targetSpeed=par.cruise;
+        if(d->qpos[36]>=175 && d->qpos[36]<188 && v>3.65 && mode==1)mode=2;
+        if(mode==2){
+            raised=std::min(1.,raised+DT*2);
+            if(raised>=1. && v>3.55)soloTime+=DT;
+            if(soloTime>3.16)mode=3;
+        }else if(mode==3)raised=std::max(0.,raised-DT*1.9);
+        double x=d->qpos[36];
+        if(x>=210 && mode<4){
+            mode=4;
+            goal=TAU*round((a+(233.-x)/RATIO)/TAU);
+        }
+        double remaining=(goal-a)*RATIO;
+        if(mode==4)targetSpeed=sqrt(std::max(0.,.88*remaining));
+        effort=par.drive*par.power*bound(260*(targetSpeed-v),205.);
+        if(mode==4){
+            effort=bound(320*(targetSpeed-v)-125.,235.);
+            if(remaining<1.)effort=bound(280*remaining-300*v,235.);
+        }
         p.pitch=.02;
+        p.hip[1]=par.rise;
+        p.lean=bound(-par.bank*curve,.28);
+        double lift=raised*raised*(3-2*raised);
+        if(mode==2)effort=par.single;
         for(int i=0;i<2;i++){
             double s=i?-1:1;
-            p.limbs[i]=pedal(i,a+w*.001);
+            p.limbs[i]=pedal(i,a+w*.001+(mode==4?bound(.3*(goal-a)-.14*v,.11)*clamp(1.-remaining,0.,1.):par.offset*clamp(1.0-v,0.,1.)));
+            double fast=clamp(v-4,0.,1.);
+            if(d->qpos[36]>170)fast=par.hold;
+            p.limbs[i][0]+=par.shove*.001*fast;
+            p.limbs[i][2]-=par.press*.001*fast;
+            p.pitch+=.5*par.lean*fast;
             p.limbs[2+i]=hand(i,turn);
+            p.limbs[2+i][2]-=par.grasp*.001*fast;
             p.force[2+i]={0,0,-13};
             double tangential=std::max(0.,s*effort*(cos(a)-.95*sin(a)));
-            p.force[i]={.96*tangential+15,0,-26-tangential};
+            p.force[i]={.96*tangential+par.preload-s*sin(a)*par.boost*(mode==4?0:clamp(1-v,0.,1.)),0,-11-par.preload-tangential};
+            if(i==1 && lift>0){
+                p.limbs[i]=p.limbs[i]*(1-lift)+V{.305,-.12,.437}*lift;
+                p.force[i]=p.force[i]*(1-lift);
+                p.foot_pitch[i]=.24*lift;
+            }
         }
         return p;
     }
     void action(const mjData*d,double*out){
-        age+=DT;
-        pose=mode==0?stand():ride(d);
+        if(mode!=5)age+=DT;
+        if(mode==0 && age>4.54){mode=1;age=0;}
+        if(mode==4){
+            if(fabs(d->qvel[35])<.03 && fabs(goal-d->qpos[47])<.32)still+=DT;else still=0;
+            if(still>.45){mode=5;age=4.55;}
+        }
+        if(mode==5)age=std::max(0.,age-DT*.8);
+        pose=mode==0||mode==5?mount(d):ride(d);
         ik.command(d,pose,out,par);
         if(par.variant<0)mju_zero(out,29);
     }
