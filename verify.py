@@ -3,12 +3,14 @@
 import argparse
 import json
 import subprocess
+from concurrent.futures import ProcessPoolExecutor
 
 from hl.experiment import (
     HOLDOUTS,
     SELECTED,
     digest,
     encode,
+    evaluate,
     isolate,
     plan,
     readlines,
@@ -16,6 +18,7 @@ from hl.experiment import (
     revision,
 )
 from hl.judge import PHASES
+from hl.native import Params
 from hl.rules import RULES as R
 from hl.scenario import Scenario
 from hl.scene import ROOT
@@ -92,6 +95,11 @@ def check_folder(path, history):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--replay-failures",
+        action="store_true",
+        help="replay every final failure and verify the exact trace and outcome",
+    )
+    parser.add_argument(
         "--history",
         action="store_true",
         help="also check every revision against Git history",
@@ -156,9 +164,25 @@ def main():
             )
             if name in HOLDOUTS:
                 check(min(rates) >= lock["threshold"], (name, "below threshold"))
-    print(
-        "Record audit passed. Use hl.experiment replay to verify individual trace hashes."
-    )
+    if args.replay_failures:
+        pending = []
+        for split in HOLDOUTS:
+            info, _ = manifests[split]
+            cases = readlines(base / split / "scenarios.jsonl")
+            rows = readlines(base / split / "episodes.jsonl")
+            for case, row in zip(cases, rows, strict=True):
+                if not row["success"]:
+                    job = (case, SELECTED, Params(**info["candidates"][SELECTED]))
+                    pending.append((job, row))
+        with ProcessPoolExecutor(max_workers=8) as pool:
+            for (_, saved), actual in zip(
+                pending, pool.map(evaluate, [job for job, _ in pending]), strict=True
+            ):
+                check(
+                    encode(saved) == encode(actual), (saved["seed"], "replay mismatch")
+                )
+        print(f"{len(pending)} final failures replayed exactly")
+    print("Record audit passed.")
 
 
 if __name__ == "__main__":

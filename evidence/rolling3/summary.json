@@ -1,0 +1,200 @@
+{
+  "coast": {
+    "ci": [
+      0,
+      0.16112515805281938
+    ],
+    "difficulty": {
+      "hard": {
+        "ci": [
+          0,
+          0.22809537235419838
+        ],
+        "distance": 42.628038322175456,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {
+          "short": 13
+        },
+        "fast": 0.0,
+        "final_speed": 2.322085903178613,
+        "n": 13,
+        "rate": 0.0,
+        "riding": 16.0,
+        "wins": 0,
+        "work": 0.0009719066479333421
+      },
+      "moderate": {
+        "ci": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ],
+        "distance": 42.14862033219456,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {
+          "short": 7
+        },
+        "fast": 0.0,
+        "final_speed": 2.296156339143494,
+        "n": 7,
+        "rate": 0.0,
+        "riding": 16.0,
+        "wins": 0,
+        "work": -0.04314877403531774
+      }
+    },
+    "distance": 42.46024202568215,
+    "errors": {
+      "divergence": 0,
+      "nonfinite": 0,
+      "simulation_error": 0
+    },
+    "failures": {
+      "short": 20
+    },
+    "fast": 0.0,
+    "final_speed": 2.313010555766321,
+    "n": 20,
+    "rate": 0.0,
+    "riding": 16.0,
+    "wins": 0,
+    "work": -0.014470331591204536
+  },
+  "disabled": {
+    "ci": [
+      0,
+      0.16112515805281938
+    ],
+    "difficulty": {
+      "hard": {
+        "ci": [
+          0,
+          0.22809537235419838
+        ],
+        "distance": 0.6392275647579402,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {
+          "joint_angle": 13
+        },
+        "fast": 0.0,
+        "final_speed": 2.858541290840684,
+        "n": 13,
+        "rate": 0.0,
+        "riding": 0.2163846153846154,
+        "wins": 0,
+        "work": -0.2303131197067986
+      },
+      "moderate": {
+        "ci": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ],
+        "distance": 0.6384953033923667,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {
+          "joint_angle": 7
+        },
+        "fast": 0.0,
+        "final_speed": 2.819242759308932,
+        "n": 7,
+        "rate": 0.0,
+        "riding": 0.21914285714285714,
+        "wins": 0,
+        "work": -0.27563393783082385
+      }
+    },
+    "distance": 0.6389712732799895,
+    "errors": {
+      "divergence": 0,
+      "nonfinite": 0,
+      "simulation_error": 0
+    },
+    "failures": {
+      "joint_angle": 20
+    },
+    "fast": 0.0,
+    "final_speed": 2.8447868048045715,
+    "n": 20,
+    "rate": 0.0,
+    "riding": 0.21735000000000002,
+    "wins": 0,
+    "work": -0.24617540605020743
+  },
+  "smooth": {
+    "ci": [
+      0.8388748419471806,
+      1
+    ],
+    "difficulty": {
+      "hard": {
+        "ci": [
+          0.7719046276458016,
+          0.9999999999999999
+        ],
+        "distance": 92.33021458995778,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {},
+        "fast": 10.122923076923078,
+        "final_speed": 6.3708933391809035,
+        "n": 13,
+        "rate": 1.0,
+        "riding": 16.0,
+        "wins": 13,
+        "work": 1178.6270903685295
+      },
+      "moderate": {
+        "ci": [
+          0.6456695649333126,
+          1
+        ],
+        "distance": 92.45665841888457,
+        "errors": {
+          "divergence": 0,
+          "nonfinite": 0,
+          "simulation_error": 0
+        },
+        "failures": {},
+        "fast": 10.068857142857143,
+        "final_speed": 6.370497909943517,
+        "n": 7,
+        "rate": 1.0,
+        "riding": 16.0,
+        "wins": 7,
+        "work": 1183.9817765690702
+      }
+    },
+    "distance": 92.37446993008216,
+    "errors": {
+      "divergence": 0,
+      "nonfinite": 0,
+      "simulation_error": 0
+    },
+    "failures": {},
+    "fast": 10.104000000000001,
+    "final_speed": 6.370754938947819,
+    "n": 20,
+    "rate": 1.0,
+    "riding": 16.0,
+    "wins": 20,
+    "work": 1180.5012305387188
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 骑行回放 · MuJoCo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#162d36;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:20px 24px}header,nav,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:24px;letter-spacing:.02em}h1 span{color:#0b8176;font-size:14px;margin-left:10px}
+button{font:inherit;border:1px solid #cedbd8;color:#28464b;background:white;padding:6px 13px;border-radius:8px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#08766c}button[aria-pressed=true]{color:white;background:#096c63;border-color:transparent}
+article{margin:18px 0 14px;display:grid;grid-template-columns:minmax(0,2.45fr) minmax(250px,1fr);border-radius:13px;overflow:hidden;background:#10232c}
+video{width:100%;align-self:center;display:block;background:#091b25;aspect-ratio:16/9}
+aside{padding:18px 22px;color:#ecf6f7;display:flex;flex-direction:column;justify-content:center}
+h2{font-size:18px;margin:0 0 6px}aside p{font-size:14px;line-height:1.75;color:#bacdd1;margin:5px 0 13px}
+#data{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px 0;border-top:1px solid #3a4e54}
+small{font-size:12px;color:#94b9ba}output{display:block;font:600 22px/1.4 ui-monospace,monospace}
+#stage{color:#60e3ca}#seed{color:#a6bfc3;font:12px/1.5 monospace}
+#jump{display:flex;gap:6px;flex-wrap:wrap}#jump button{font-size:13px;padding:4px 9px}
+section{border-radius:13px;background:white;padding:15px 18px;margin-top:14px;border:1px solid #dae4e1}
+canvas{width:100%;height:154px;display:block;cursor:crosshair}footer{font-size:13px;color:#466265;margin-top:8px}
+#clock{font:16px monospace;color:#096c63}a{color:#11655f}strong{font-weight:650}
+@media(max-width:790px){article{grid-template-columns:1fr}main{padding:12px}#data{grid-template-columns:1fr 1fr 1fr 1fr}output{font-size:16px}aside{padding:14px}section{padding:10px}}
+@media(max-width:470px){#data{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><h1>G1 骑行回放<span>MuJoCo · HL</span></h1>
+<nav><button id="ok">全程成功</button><button id="fail">接踏失败</button></nav></header>
+<article><video id="movie" controls muted playsinline preload="auto"></video>
+<aside><h2 id="stage"></h2><p id="note"></p><div id="data">
+<div><small>沿路距离 / m</small><output></output></div><div><small>沿路速度 / m/s</small><output></output></div>
+<div><small>车身侧倾 / °</small><output></output></div><div><small>踏频 / rpm</small><output></output></div>
+</div><div id="seed"></div></aside></article>
+<div id="jump"></div>
+<section><div class="row"><strong>车架速度与踩踏接触</strong><span id="clock"></span></div>
+<canvas aria-label="车速曲线和左右脚踏板接触时间，点击可跳转"></canvas>
+<footer>点击图表可跳转。绿色表示鞋底对踏板有压力，橙色表示没有。每次中断至少绘制一个像素，包括视频中看不见的 1 毫秒中断。测速要求只在平路测速区生效。</footer></section>
+<footer>数据来自同一个冻结控制器的两次独立仿真。速度曲线每 20 毫秒取样，接触逐毫秒检查。<a href="../docs/measurements.md">所有实验成绩</a></footer>
+</main>
+<script>
+const traces= /*TRACES*/[];
+const by=id=>document.getElementById(id), video=by('movie'), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const outputs=document.querySelectorAll('output');
+let current,plot,chapters;
+function select(j){
+ current=traces[j]; video.pause();video.src=current.src;
+ by('ok').setAttribute('aria-pressed',j===0);by('fail').setAttribute('aria-pressed',j===1);
+ by('note').textContent=j?'右脚已经回到踏板。60.698 秒时，左脚接触中断了 1 毫秒。此段最长连续恢复为 2.59 秒，未达到 3 秒。':'从车旁静止起步，靠踩踏驱动车轮。平路连续 5.83 秒达到 6 m/s，经过八道门，单脚驱动后重新接踏，停车并下车站稳。';
+ by('seed').textContent='Seed  '+current.seed;
+ chapters=j?[[56,'单脚驱动'],[57.8,'重新接踏'],[60.698,'左脚失去接触'],[62.473,'再次中断']]:[[0,'扶车上车'],[4.55,'踩踏起步'],[18.74,'平路测速'],[29.04,'坡道避障'],[42.28,'连续弯道'],[51.32,'窄道'],[54.9,'单脚驱动'],[57.82,'双脚恢复'],[62.71,'反向制动'],[74.70,'下车站立']];
+ by('jump').replaceChildren(...chapters.map(([t,name])=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{video.currentTime=t-current.offset;video.pause();paint()};return b}));
+ draw();paint();
+}
+function draw(){
+ const width=canvas.clientWidth, dpr=window.devicePixelRatio||1;
+ canvas.width=Math.round(width*dpr);canvas.height=154*dpr;ctx.scale(dpr,dpr);
+ const w=width-60,x=t=>48+w*t/current.ms;
+ ctx.font='12px system-ui';ctx.fillStyle='#496668';
+ for(const [val,y] of [['6 m/s',21],['0',87],['左脚',108],['右脚',131]] )ctx.fillText(val,1,y);
+ ctx.fillStyle='#ecf4f3';ctx.fillRect(48,8,w,77);
+ ctx.strokeStyle='#94a9a8';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(48,19);ctx.lineTo(48+w,19);ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#126f92';ctx.lineWidth=2;ctx.beginPath();current.rows.forEach((r,i)=>ctx.lineTo(x(i*20),85-11*r[1]));ctx.stroke();
+ current.gaps.forEach((series,i)=>{ctx.fillStyle='#148775';ctx.fillRect(48,96+23*i,w,15);ctx.fillStyle='#ee9250';for(const [a,b] of series)ctx.fillRect(x(a),96+23*i,Math.max(1,x(b)-x(a)),15)});
+ ctx.fillStyle='#496668';ctx.textAlign='center';
+ const divisions=w>520?8:4;
+ for(let i=0;i<=divisions;i++){const ms=i*current.ms/divisions;ctx.fillText((current.offset+ms/1000).toFixed(1),x(ms)-5,151)}
+ plot=ctx.getImageData(0,0,canvas.width,canvas.height)
+}
+function paint(){
+ const t=video.currentTime, a=t+current.offset,w=canvas.clientWidth-60;
+ const values=current.rows[Math.min(current.rows.length-1,Math.round(t*50))];
+ values.forEach((v,i)=>outputs[i].value=v.toFixed([1,2,2,0][i]));
+ by('clock').textContent=a.toFixed(3)+' s';
+ const now=chapters.filter(([at])=>a>=at-.0001).length-1;
+ by('stage').textContent=chapters[Math.max(0,now)][1];
+ [...by('jump').children].forEach((b,i)=>b.setAttribute('aria-pressed',now===i));
+ ctx.putImageData(plot,0,0);const x=48+w*Math.min(1,t*1000/current.ms);
+ ctx.fillStyle='#11222e';ctx.fillRect(x-1,5,2,88);ctx.fillRect(x-1,113,2,4);ctx.fillRect(x-1,135,2,4)
+}
+canvas.onclick=e=>{const f=(e.offsetX-48)/(canvas.clientWidth-60);video.currentTime=Math.max(0,Math.min(1,f))*current.ms/1000;paint()};
+by('ok').onclick=()=>select(0);by('fail').onclick=()=>select(1);
+window.onresize=()=>{draw();paint()};video.onseeked=video.ontimeupdate=paint;
+select(0);function tick(){if(!video.paused)paint();requestAnimationFrame(tick)}tick();
+</script></html>
