@@ -24,7 +24,24 @@ from .rules import RULES as R
 from .scenario import Scenario, generate, master_seed, sightline
 from .scene import ROOT
 
+ADAPT = Params(
+    kroll=1,
+    bends=2.95,
+    bank=2,
+    step=0.06,
+    back=0.012,
+    liftAdvance=0.45,
+    returnSpeed=4.40,
+    returnPressure=0.94,
+    exitRate=0.68,
+)
 CANDIDATES = {
+    "adapt": ADAPT,
+    "gentle": replace(ADAPT, exitLean=0.27, exitRate=0.74),
+    "balanced": replace(
+        ADAPT, exitLean=0.27, exitRate=0.74, returnSpeed=4.6, returnPressure=1.1
+    ),
+    "steady": replace(ADAPT, exitRate=0.8, returnSpeed=4.4, returnPressure=1.1),
     "rider": Params(),
     "straight": Params(variant=0, bank=0),
     "no_roll": Params(kroll=0),
@@ -291,6 +308,7 @@ def execute(folder, split, n, seed, params, workers, rolling, against=()):
 
 
 SELECTED = "mild"
+HOLDOUTS = ("test2", "stress2")
 
 
 def freeze(path):
@@ -304,12 +322,12 @@ def freeze(path):
             "policy": asdict(CANDIDATES[SELECTED]),
             "count": R.test_count,
             "threshold": R.pass_rate,
-            "split": "test",
+            "splits": HOLDOUTS,
         },
     )
 
 
-def accept(folder, lock, workers, against):
+def accept(folder, lock, workers, against, split=HOLDOUTS[0]):
     f = json.loads(lock.read_text())
     if (
         encode(f["revision"]) != encode(revision())
@@ -317,12 +335,13 @@ def accept(folder, lock, workers, against):
         or f["policy"] != asdict(CANDIDATES[SELECTED])
         or f["count"] != R.test_count
         or f["threshold"] != R.pass_rate
-        or f["split"] != "test"
+        or f["splits"] != list(HOLDOUTS)
+        or split not in HOLDOUTS
     ):
         raise ValueError("frozen sources, environment or parameters changed")
     stats = execute(
         folder,
-        "test",
+        split,
         f["count"],
         master_seed(),
         {SELECTED: CANDIDATES[SELECTED]},
@@ -378,7 +397,7 @@ def main():
     run = sub.add_parser("run")
     run.add_argument(
         "--split",
-        choices=["train", "validation", "stress", "train2", "validation2", "stress2"],
+        choices=["train", "validation", "stress", "train2", "validation2"],
         default="train",
     )
     run.add_argument("-n", type=int, default=12)
@@ -394,6 +413,7 @@ def main():
         "--policies", nargs="+", choices=sorted(CANDIDATES), default=[SELECTED]
     )
     test = sub.add_parser("test")
+    test.add_argument("--split", choices=HOLDOUTS, default=HOLDOUTS[0])
     for p in (run, test):
         p.add_argument("folder", type=Path)
         p.add_argument("--against", nargs="*", type=Path, default=[])
@@ -409,11 +429,11 @@ def main():
     if a.command == "freeze":
         freeze(a.lock)
     elif a.command == "test":
-        sys.exit(0 if accept(a.folder, a.lock, a.j, a.against) else 1)
+        sys.exit(0 if accept(a.folder, a.lock, a.j, a.against, a.split) else 1)
     elif a.command == "run":
         if a.n < 1 or a.j < 1:
             parser.error("positive count and workers required")
-        if a.search and (a.split != "train" or a.rolling):
+        if a.search and (a.split not in ("train", "train2") or a.rolling):
             parser.error("search uses full training rides")
         seed = a.seed if a.seed is not None else master_seed()
         rng = np.random.default_rng([seed, 1])

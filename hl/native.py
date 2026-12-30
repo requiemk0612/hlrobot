@@ -39,6 +39,10 @@ class Params:
     exitLean: float = 0.31
     step: float = 0
     back: float = 0
+    liftAdvance: float = 0
+    returnSpeed: float = 0
+    returnPressure: float = 0
+    exitRate: float = 0.8
 
 
 def build():

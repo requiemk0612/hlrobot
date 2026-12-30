@@ -33,7 +33,8 @@ constexpr int N = 48;
 constexpr double TAU = 2 * M_PI;
 struct Params {
     double variant, drive, steer, power, rise, kroll, damping, preload, boost, offset, press, shove,
-        lean, grasp, bends, bank, single, hold, cruise, exitShift, exitLean, step, back;
+        lean, grasp, bends, bank, single, hold, cruise, exitShift, exitLean, step, back,
+        liftAdvance, returnSpeed, returnPressure, exitRate;
 };
 struct Pose {
     V hip = {0, 0, .67};
@@ -186,7 +187,10 @@ struct Policy {
         p.limbs[1] = p.limbs[1] + V{-(.005 + retreat) * lift, -.2 * cross, .145 * lift};
         double a = d->qpos[47];
         for (int i = 0; i < 2; i++) {
-            double lift2 = smooth((f - (i ? 2.26 : 2.65)) / .65);
+            // Start the second lift while crossing, before the shin reaches
+            // the high pedal. Allow toe clearance above the actual tread.
+            double early = (mode == Mount && i) ? par.liftAdvance : 0;
+            double lift2 = smooth((f - (i ? 2.26 - early : 2.65)) / .65);
             double swing = smooth((f - (i ? 2.93 : 3.32)) / .73);
             double lower = smooth((f - (i ? 3.72 : 4.07)) / .48);
             V target = pedal(i, a);
@@ -251,6 +255,8 @@ struct Policy {
         // Negative pedal work slows the fixed-gear drivetrain. Approach
         // the nearest level crank at the stop point with v² = 2 a s.
         double remaining = (goal - a) * RATIO;
+        if (mode == Recover && par.returnSpeed > 0)
+            targetSpeed = par.returnSpeed;
         if (mode == Brake)
             targetSpeed = sqrt(std::max(0., .88 * remaining));
         effort = par.drive * par.power * bound(260 * (targetSpeed - v), 205.);
@@ -276,6 +282,8 @@ struct Policy {
             double fast = clamp(v - 4, 0., 1.);
             if (d->qpos[36] > 170)
                 fast = par.hold;
+            if (mode == Recover && par.returnPressure > 0)
+                fast += (par.returnPressure - fast) * (1 - lift);
             p.limbs[i][0] += par.shove * .001 * fast;
             p.limbs[i][2] -= par.press * .001 * fast;
             p.pitch += .5 * par.lean * fast;
@@ -346,7 +354,7 @@ struct Policy {
             if (phaseAlongMount <= 1.4 && phaseAlongMount > 1.38 &&
                 (feet[1][1] < .04 || feet[1][2] > .015))
                 return;
-            phaseAlongMount = std::max(0., phaseAlongMount - DT * .8);
+            phaseAlongMount = std::max(0., phaseAlongMount - DT * par.exitRate);
         }
     }
     void action(const mjData *d, double *out) {
