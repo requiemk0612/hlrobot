@@ -1,0 +1,439 @@
+{
+  "configs": [
+    [
+      {
+        "footBias": 0
+      },
+      {
+        "returnSpeed": 4.25
+      }
+    ],
+    [
+      {
+        "footBias": -1.5
+      },
+      {
+        "returnSpeed": 4.25
+      }
+    ],
+    [
+      {
+        "footBias": -3.0
+      },
+      {
+        "returnSpeed": 4.25
+      }
+    ],
+    [
+      {
+        "footBias": 1.5
+      },
+      {
+        "returnSpeed": 4.25
+      }
+    ],
+    [
+      {
+        "footBias": 0
+      },
+      {
+        "returnSpeed": 4.0
+      }
+    ],
+    [
+      {
+        "footBias": -1.5
+      },
+      {
+        "returnSpeed": 4.0
+      }
+    ],
+    [
+      {
+        "footBias": -3.0
+      },
+      {
+        "returnSpeed": 4.0
+      }
+    ],
+    [
+      {
+        "footBias": 1.5
+      },
+      {
+        "returnSpeed": 4.0
+      }
+    ],
+    [
+      {
+        "footBias": 0
+      },
+      {
+        "returnSpeed": 3.8
+      }
+    ],
+    [
+      {
+        "footBias": -1.5
+      },
+      {
+        "returnSpeed": 3.8
+      }
+    ],
+    [
+      {
+        "footBias": -3.0
+      },
+      {
+        "returnSpeed": 3.8
+      }
+    ],
+    [
+      {
+        "footBias": 1.5
+      },
+      {
+        "returnSpeed": 3.8
+      }
+    ],
+    [
+      {
+        "supportDamping": 0.65
+      },
+      {}
+    ],
+    [
+      {
+        "supportDamping": 0.35
+      },
+      {
+        "returnSpeed": 4.0
+      }
+    ]
+  ],
+  "source": {
+    "practice_tail.cpp": "634b98d8886faf4ec373da58c0ccbca4a560db23f99cbbd362c8c675f6ab8776",
+    "practice_tail.py": "5b1b25ad43cc12c505ac914ba4440968bf237744d94fdfe2afdebb4192a535a7"
+  },
+  "train": "train3",
+  "version": {
+    "asset": "cda5236f98383f6fbaa4820c6b18dba892cd087f",
+    "compiler": "15.2.0",
+    "dependencies": {
+      "glfw": "2.11.1",
+      "mujoco": "4.2.0",
+      "mujoco-core": "4.2.0",
+      "mujoco-studio": "4.2.0",
+      "mujoco-studio-wasm": "4.2.0",
+      "numpy": "2.6.0",
+      "pyopengl": "4.0.0",
+      "websockets": "17.4"
+    },
+    "git": "f23d8925128151bc86e6c10ac31ea3064c1c2199",
+    "mujoco": "4.2.0",
+    "policies": {
+      "medium": [
+        {
+          "aimPad": 1.0,
+          "anticipate": 1.0,
+          "balance": 0.0,
+          "bank": 1.6,
+          "brakeAt": 60.0,
+          "corner": 1.85,
+          "cross": 0.2,
+          "exitDamping": 0.4,
+          "feed": 1.32,
+          "footBias": 0.0,
+          "holdTime": 3.16,
+          "ledge": 2.15,
+          "preview": 0.45,
+          "returnLead": 0.0,
+          "sensing": 1.0,
+          "supportDamping": 0.5,
+          "sync": 4.35,
+          "traverse": 2.75,
+          "yaw": 0.94
+        },
+        {
+          "back": 0.012,
+          "bank": 2,
+          "bends": 2.95,
+          "boost": 100,
+          "bypass": 0.61,
+          "cruise": 4.1,
+          "damping": 0.24,
+          "drive": 1,
+          "exitLean": 0.35,
+          "exitRate": 0.8,
+          "exitShift": 0.05,
+          "grasp": 10,
+          "hold": 0.8,
+          "kroll": 1,
+          "lean": 0,
+          "liftAdvance": 0.45,
+          "offset": 0.05,
+          "power": 1.27,
+          "preload": 15,
+          "press": 14,
+          "returnPressure": 1.0,
+          "returnSpeed": 4.25,
+          "rise": 0,
+          "shove": 0,
+          "single": 130,
+          "steer": 1,
+          "step": 0.06,
+          "variant": 1
+        }
+      ]
+    },
+    "python": "3.12.16",
+    "rules": {
+      "angle_deg": [
+        110.0,
+        134.0
+      ],
+      "barrier_half": 0.14,
+      "bend_range": [
+        1.85,
+        2.55
+      ],
+      "bend_speed": 1.5,
+      "bins": 16,
+      "brake_travel": 5.0,
+      "brake_work": 60.0,
+      "cadence_min": 1.5,
+      "change_side": 0.55,
+      "control_steps": 2,
+      "course_by": 198.0,
+      "drill_max_offset": 1.2,
+      "drill_min": 74.0,
+      "drill_rolling": [
+        2.6,
+        3.4
+      ],
+      "drill_seconds": 16.0,
+      "drill_turns": 10.0,
+      "drill_work": 600.0,
+      "dt": 0.001,
+      "finish_by": 225.0,
+      "foot_side": 0.035,
+      "force": [
+        12.0,
+        22.0
+      ],
+      "fork_angle": 0.08,
+      "fork_duration": 0.6,
+      "free_distance": 0.11,
+      "free_height": 0.08,
+      "gate_half": 1.25,
+      "gate_jitter": 1.5,
+      "gate_x": [
+        18.0,
+        55.0,
+        92.0,
+        0.5,
+        11.0,
+        141.0,
+        184.0,
+        207.0,
+        0.5,
+        5.0,
+        27.0,
+        56.0
+      ],
+      "grade_range": [
+        0.042,
+        0.065
+      ],
+      "grid_step": 0.05,
+      "grip": [
+        0.6,
+        0.92
+      ],
+      "grip_length": [
+        6.0,
+        14.0
+      ],
+      "grip_x": [
+        31.0,
+        119.0
+      ],
+      "guard": 0.012,
+      "half_width": 2.4,
+      "heading": 0.055,
+      "heading_limit": 0.62,
+      "hill": [
+        144.0,
+        162.0,
+        180.0
+      ],
+      "impulse_time": [
+        0.14,
+        0.19
+      ],
+      "initial_phase": 0.4,
+      "initial_tilt": 0.006,
+      "land_by": 10.0,
+      "land_time": 0.5,
+      "launch_speed": 1.0,
+      "launch_travel": 1.0,
+      "launch_turn": 1.0,
+      "launch_work": 24.0,
+      "level": [
+        35.0,
+        87.0
+      ],
+      "limit_tol": 1e-05,
+      "loaded_fraction": 0.8,
+      "max_backtrack": 0.5,
+      "max_coast": 2.5,
+      "max_premount": 0.6,
+      "max_speed": 9.0,
+      "max_station": 520.0,
+      "middle": 214.0,
+      "min_height": 0.46,
+      "min_turns": 70.0,
+      "mount_by": 17.0,
+      "moving_amplitude": [
+        0.98,
+        1.22
+      ],
+      "moving_hz": [
+        0.125,
+        0.205
+      ],
+      "narrow": [
+        11.0,
+        18.0
+      ],
+      "narrow_half": 0.72,
+      "obstacle_jitter": 0.7,
+      "obstacle_radius": 0.34,
+      "obstacle_x": [
+        29.0,
+        54.0,
+        79.0,
+        104.0,
+        129.0
+      ],
+      "offset": 0.45,
+      "one_foot": 3.0,
+      "parts": 16,
+      "pass_rate": 0.9,
+      "pedal_fraction": 0.7,
+      "push_sites": [
+        [
+          6.0,
+          9.0
+        ],
+        [
+          151.0,
+          157.0
+        ]
+      ],
+      "radius": [
+        7.6,
+        9.4
+      ],
+      "ramp": [
+        4.6,
+        6.2
+      ],
+      "reaction": 2.0,
+      "recover": 3.0,
+      "recovery_by": 4.0,
+      "riser": [
+        191.0,
+        194.0
+      ],
+      "roll_limit": 0.52,
+      "safety_radius": 0.5,
+      "settled": 0.5,
+      "settled_error": 0.55,
+      "settled_heading": 0.14,
+      "settled_roll": 0.1,
+      "sight": 23.0,
+      "single_turns": 1.5,
+      "single_work": 42.0,
+      "slip_limit": 0.22,
+      "spare": 0.12,
+      "speed": 6.0,
+      "speed_by": 40.0,
+      "stand": 3.0,
+      "stand_height": 0.72,
+      "stand_roll": 0.085,
+      "stand_speed": 0.075,
+      "stand_torso": 0.38,
+      "start_side": 0.115,
+      "start_turn": [
+        101.0,
+        105.0
+      ],
+      "start_x": [
+        -0.25,
+        0.25
+      ],
+      "static_center": [
+        1.12,
+        1.27
+      ],
+      "stone_height": [
+        0.035,
+        0.05
+      ],
+      "stone_length": [
+        4.0,
+        5.5
+      ],
+      "stop": [
+        74.0,
+        86.0
+      ],
+      "stop_speed": 0.12,
+      "stopped": 0.3,
+      "stress": 1.6,
+      "stress_force": [
+        23.0,
+        32.0
+      ],
+      "sustain": 5.0,
+      "test_count": 100,
+      "top_time": 0.15,
+      "torso_limit": 0.9,
+      "trick": [
+        22.0,
+        62.0
+      ],
+      "trick_by": 202.0,
+      "trick_roll": 0.16,
+      "trick_speed": 3.5,
+      "wheel_tolerance": 0.012,
+      "window": 1.02,
+      "yaw_change": 90.0
+    },
+    "sources": {
+      "assets/g1/g1.xml": "3c2616550a31f33e84d3c80b8e913ac5618c8888019b0c9490dae93493e647f3",
+      "hl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hl/core.cpp": "a60013a2fccf798a779bffa719f0d7df740dbd5003e01b8104c06e03d334d45f",
+      "hl/experiment.py": "3991d13b8535f557c1845814df1c1973772d5e33e60bbe54b9b93dc9b7592d19",
+      "hl/judge.py": "5cf367c2fede1385629b0939c46e71b730435c7dca8dfa6010bd46cd96ad6fdb",
+      "hl/meshes.py": "bcb62f2ee5847b804482ec25baaf03636298a12e7a882655580d5e450bda0bc1",
+      "hl/native.py": "7be18cd43729085a5fdb55a5e972530888376975e1891666bfc1129cf85fc755",
+      "hl/policy.h": "61cd614fa411b81123d36d26dd87deb26a00691c6289b737944e2c2172ad4a36",
+      "hl/rules.py": "fcc5e539e36d8047aed83d508e8770dd913b73a5d09eede306e461ec99534b44",
+      "hl/scenario.py": "de42af2a6e3631bb980e49cabfc279664774eed8dc8911e35da5008507de4543",
+      "hl/scene.py": "e5f48ce051f09d3a3fd86d0432308f2c50d20fbf1259365009d0c8468bc27115",
+      "requirements.txt": "1cba83cfeb77c50df765618a6e98c57cf4f0b1bdbb5e5ce98cfaf41f620e7274",
+      "trail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trail/course.py": "5586cb4f18e989d04960afceb9b9e5a832507717237fb768b63d131f7e7d1aca",
+      "trail/experiment.py": "7c1e5adda0770b27f608364dd147779b3497b4ad27538253965b08d97137fc95",
+      "trail/judge.py": "11fd09ab56e4309a495bc0c072749c6699bb9a0240a53ac3d1d8944f10e069e3",
+      "trail/native.py": "6d925d853a8b0f3d789ab820cf2e76c463428972e80e4ff93fc12443bea616c9",
+      "trail/policy.h": "5e1aaf8fc93cbc8c1f2d50d1e940f96b5383160ad14b17110fc1d6b2cc15c18b",
+      "trail/rules.py": "3593d8b193fbed17c1d6b3b3a07be7a7d586cd1348e733c8cbd387866dbd8e0f",
+      "trail/signals.py": "eb92b0ea6d45095ceb9dc06d7364759f920fbdf2740050e8bcf7b2b313122e4b",
+      "trail/sim.cpp": "0dc3e62638fd2ec129a62f19ae92671591b8c10e29d1b6e4968ebd699d6cd6ef",
+      "trail/world.py": "e59338bd9662815040fd16d27fb714b7c49fd63f50cdbb5cb98b87e0d47d80f9"
+    }
+  }
+}

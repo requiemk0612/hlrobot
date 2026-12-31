@@ -118,6 +118,22 @@ class Trail(unittest.TestCase):
         self.assertGreater(result["rear_difference"], 0.4)
         self.assertGreater(result["identical_steps"], 1200)
 
+    def test_terminal_requires_full_stand_and_matches_extended_simulation(self):
+        s = next(generate(297953604499147911871551204593776261631, "train3", 1))
+        params = RIDERS["damped"]
+        t, w, *_ = simulate(s, *params)
+        full, warning, *_ = simulate(s, *params, stop_early=False)
+        self.assertFalse(w or warning)
+        self.assertLess(len(t), len(full))
+        np.testing.assert_array_equal(t, full[: len(t)])
+        result = judge(s, t)
+        self.assertTrue(result["success"])
+        self.assertEqual(result["stand"], R.stand)
+        self.assertEqual(encode(result), encode(judge(s, full)))
+        self.assertFalse(judge(s, t[:-1])["success"])
+        t.rf[-1] = 0
+        self.assertFalse(judge(s, t)["success"])
+
     def test_lights_and_actual_tire_crossing(self):
         s = next(generate(35483464923598105939952123214435371422, "train2", 1))
         self.assertEqual(len(lights(s)), 3)

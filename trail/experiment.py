@@ -32,7 +32,12 @@ PHASED = replace(SIGNAL, sync=4.35)
 RETURN = replace(BASE, returnSpeed=4.25, returnPressure=0.95)
 DAMPED = replace(PHASED, supportDamping=0.65)
 LOADED = replace(RETURN, returnPressure=1.0)
+TRANSFER = replace(DAMPED, supportDamping=0.50, footBias=1.5)
+REJOIN = replace(LOADED, returnSpeed=4.0)
 RIDERS = {
+    "transfer": (TRANSFER, REJOIN),
+    "offset": (replace(TRANSFER, footBias=2.5), REJOIN),
+    "level": (replace(TRANSFER, footBias=0.0), REJOIN),
     "damped": (DAMPED, LOADED),
     "medium": (replace(DAMPED, supportDamping=0.5), LOADED),
     "quiet": (
