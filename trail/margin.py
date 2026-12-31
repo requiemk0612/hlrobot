@@ -78,6 +78,17 @@ def settings(name):
             for s in (-1.0, 1.0, 2.5, 4.35)
             for p in (0.9, 1.10)
         ]
+    if name == "damping":
+        return [
+            ({"supportDamping": d}, {"returnPressure": p})
+            for p in (0.8, 1.0)
+            for d in (0.24, 0.35, 0.50, 0.65)
+        ]
+    if name == "bias":
+        return [
+            ({"footBias": f}, {"returnPressure": 0.85})
+            for f in (-2, -1, 0.0, 1.0, 2.0, 3.0)
+        ]
     raise ValueError(name)
 
 

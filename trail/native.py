@@ -37,6 +37,8 @@ class Gains:
     exitDamping: float = 0.0
     returnLead: float = 0.0
     holdTime: float = 3.16
+    supportDamping: float = 0.0
+    footBias: float = 0.0
 
 
 DEFAULT = Gains()
@@ -96,7 +98,10 @@ def build():
         tmp.replace(so)
     lib = ct.CDLL(str(so))
     lib.runtrail.argtypes = (
-        [ct.c_void_p] * 3 + [ct.c_int] + [ct.c_void_p] * 6 + [ct.c_double, ct.c_int]
+        [ct.c_void_p] * 3
+        + [ct.c_int]
+        + [ct.c_void_p] * 6
+        + [ct.c_double, ct.c_int, ct.c_void_p]
     )
     lib.runtrail.restype = ct.c_int
     return lib
@@ -149,11 +154,33 @@ def simulate(
     assert (
         len(road) == 67
         and len(FIELDS) == 64
-        and len(law) == 17
+        and len(law) == 19
         and R.control_steps == 2
         and R.dt == 0.001
     )
     init = np.r_[sim.d.qpos, sim.d.qvel]
+    # End the new evaluations when the measured braking and standing
+    # windows are complete. Archived v1/v2 runs retained a diagnostic tail.
+    terminal = np.array(
+        [
+            s.final + R.trick[1],
+            s.final + R.stop[0],
+            s.final + R.stop[1],
+            R.brake_work,
+            R.brake_travel,
+            R.stop_speed,
+            round(R.stopped / R.dt),
+            R.foot_side,
+            R.start_side,
+            R.stand_height,
+            R.stand_speed,
+            R.stand_torso,
+            R.stand_roll,
+            round(R.stand / R.dt),
+        ],
+        dtype=float,
+    )
+    trim = stop_early and s.split.endswith(("3", "4")) and not s.speed
     num = lib.runtrail(
         sim.p,
         sim.m._address,
@@ -167,6 +194,7 @@ def simulate(
         law.ctypes.data,
         s.x if initial_station is None else initial_station,
         stop_early,
+        terminal.ctypes.data if trim else None,
     )
     trace = (
         table[: abs(num)]

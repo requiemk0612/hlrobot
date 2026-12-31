@@ -12,7 +12,7 @@ struct Vision {
 };
 struct Gains {
     double corner, traverse, ledge, feed, bank, preview, cross, yaw, anticipate, sensing, sync,
-        balance, aimPad, brakeAt, exitDamping, returnLead, holdTime;
+        balance, aimPad, brakeAt, exitDamping, returnLead, holdTime, supportDamping, footBias;
 };
 
 struct Rider {
@@ -171,7 +171,7 @@ struct Rider {
             p.limbs[i][2] -= par.press * .001 * fast;
             // The straight lower leg is stiffer than the folded upper one.
             if (mode == Recover)
-                p.limbs[i][2] += .001 * g.balance * s * sin(a) * (1 - lift);
+                p.limbs[i][2] += .001 * (g.balance * sin(a) - g.footBias) * s * (1 - lift);
             p.pitch += .5 * par.lean * fast;
             p.limbs[2 + i] = hand(i, turn);
             p.limbs[2 + i][2] -= par.grasp * .001 * fast;
@@ -192,6 +192,10 @@ struct Rider {
                 p.limbs[i] = pedal(i, a) * (1 - unload) + V{.335, s * .12, .375} * unload;
             }
         }
-        base.ik.command(d, p, out, par);
+        Params feedback = par;
+        if (mode == Recover && g.supportDamping > 0) {
+            feedback.damping += (g.supportDamping - par.damping) * (1 - lift);
+        }
+        base.ik.command(d, p, out, feedback);
     }
 };

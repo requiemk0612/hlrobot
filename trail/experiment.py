@@ -30,7 +30,16 @@ FIRM = replace(BASE, returnSpeed=4.32, returnPressure=1.05)
 SIGNAL = replace(SLOW, aimPad=1.0, brakeAt=60.0, exitDamping=0.4)
 PHASED = replace(SIGNAL, sync=4.35)
 RETURN = replace(BASE, returnSpeed=4.25, returnPressure=0.95)
+DAMPED = replace(PHASED, supportDamping=0.65)
+LOADED = replace(RETURN, returnPressure=1.0)
 RIDERS = {
+    "damped": (DAMPED, LOADED),
+    "medium": (replace(DAMPED, supportDamping=0.5), LOADED),
+    "quiet": (
+        replace(DAMPED, supportDamping=0.50),
+        replace(RETURN, returnPressure=0.8),
+    ),
+    "biased": (replace(DAMPED, supportDamping=0.50, footBias=1.5), LOADED),
     "signal": (SIGNAL, FIRM),
     "phased": (PHASED, RETURN),
     "no_lamp": (replace(PHASED, aimPad=0.0), RETURN),

@@ -120,9 +120,50 @@ struct Path {
     }
 };
 
+// This only bounds the rollout cost. The offline judge independently
+// evaluates the entire prefix and can reject a stopped ride at any phase.
+struct Terminal {
+    double start, lo, hi, work, travel, slow, slowSteps, footSide, hipSide, height, still, torso,
+        roll, standSteps;
+};
+struct StopWatch {
+    int slowing = 0, standing = 0;
+    double from = 0, net = 0;
+    bool complete(const Terminal &test, const Row &row) {
+        auto &r = row.r;
+        if (!from && row.station < test.start)
+            return false;
+        if (!from)
+            from = row.station;
+        else
+            net -= r.work[0] + r.work[1];
+        bool zone = row.station >= test.lo && row.station <= test.hi;
+        double v = std::hypot(r.vx, r.vy);
+        if (slowing < test.slowSteps) {
+            slowing =
+                zone && v <= test.slow && row.station - from >= test.travel && net >= test.work
+                    ? slowing + 1
+                    : 0;
+            return false;
+        }
+        double hip = (r.hipy - r.hipz * sin(r.roll)) / cos(r.roll);
+        bool beside = hip >= test.hipSide && r.hipz >= test.height &&
+                      r.sole_y[0] >= test.footSide && r.sole_y[1] >= test.footSide &&
+                      r.foot[0] > 0 && r.foot[1] > 0 && r.palm[0] + r.palm[1] > 0 && !r.seat &&
+                      r.wheel[0] > 0 && r.wheel[1] > 0;
+        standing =
+            zone && beside && v <= test.still && r.torso <= test.torso && fabs(r.roll) <= test.roll
+                ? standing + 1
+                : 0;
+        return standing >= test.standSteps;
+    }
+};
+static_assert(sizeof(Terminal) == 14 * sizeof(double));
+
 extern "C" int runtrail(Policy *p, mjModel *m, mjData *d, int count, Row *out, double *states,
                         const double *limits, const Map *map, const Knot *grid, const Gains *g,
-                        double initialS, int stopEarly) {
+                        double initialS, int stopEarly, const Terminal *terminal) {
+    StopWatch finish;
     Rider rider{*p, *g};
     Record record(m);
     int stone = mj_name2id(m, mjOBJ_GEOM, "stone");
@@ -186,6 +227,8 @@ extern "C" int runtrail(Policy *p, mjModel *m, mjData *d, int count, Row *out, d
         if (!std::isfinite(r.x) || !std::isfinite(r.vx))
             return -i - 1;
         if (fabs(r.roll) > .55 || r.hipz < .43 || r.illegal > 0)
+            return i + 1;
+        if (terminal && finish.complete(*terminal, row))
             return i + 1;
         if (stopEarly &&
             (r.space <= 0 || r.edge > 2.4 || r.gate < 0 || r.speed > 1.00001 || r.limit < -.00001))

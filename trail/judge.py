@@ -323,6 +323,8 @@ def judge(s, t, warning=False):
         brake_j = 0.0
     if reason == "success" and any(i >= finish for i in phases.values()):
         reason = "incomplete"
+    if s.split.endswith(("3", "4")):
+        stood = longest(stable[:finish])
     last = max(0, finish - 1)
     return {
         **(
