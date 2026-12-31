@@ -24,10 +24,15 @@ STEADY = replace(DEFAULT, cross=0.20, yaw=0.94, feed=1.32, bank=1.3, corner=2.02
 SYNC = replace(STEADY, sync=2.5)
 PRESS = replace(BASE, returnPressure=1.0)
 RIDGE = replace(STEADY, bank=1.60, corner=1.85, balance=3.0)
+SLOW = replace(RIDGE, balance=0.0)
+FIRM = replace(BASE, returnSpeed=4.32, returnPressure=1.05)
 RIDERS = {
     "ridge": (RIDGE, BASE),
     "equal": (replace(RIDGE, balance=5.0), BASE),
-    "slower": (replace(RIDGE, balance=0.0), BASE),
+    "slower": (SLOW, BASE),
+    "firm": (SLOW, FIRM),
+    "firm_blind": (replace(SLOW, sensing=0), FIRM),
+    "firm_reactive": (replace(SLOW, anticipate=0), FIRM),
     "initial": (DEFAULT, BASE),
     "moderate": (
         replace(DEFAULT, cross=0.16, yaw=0.74, feed=1.3, bank=1.6, corner=2.08),
@@ -39,11 +44,11 @@ RIDERS = {
     ),
     "steady": (STEADY, BASE),
     "sync": (SYNC, PRESS),
-    "blind": (replace(STEADY, sensing=0), BASE),
-    "reactive": (replace(STEADY, anticipate=0), BASE),
-    "no_steering": (STEADY, replace(BASE, steer=0, bank=0)),
-    "no_pedals": (STEADY, replace(BASE, drive=0)),
-    "off": (STEADY, replace(BASE, variant=-1)),
+    "blind": (replace(SLOW, sensing=0), BASE),
+    "reactive": (replace(SLOW, anticipate=0), BASE),
+    "no_steering": (replace(SLOW, bank=0), replace(BASE, steer=0)),
+    "no_pedals": (SLOW, replace(BASE, drive=0)),
+    "off": (SLOW, replace(BASE, variant=-1)),
 }
 
 
