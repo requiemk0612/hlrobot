@@ -151,6 +151,11 @@ def read(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
+def judged_prefix(trace, result):
+    """Include the first invalid sample for failure analysis, never the tail."""
+    return trace[: 1 + round(result["seconds"] / R.dt)]
+
+
 def score(task, output=None):
     j, row, name, params = task
     s = Course(**row["course"])
@@ -169,14 +174,16 @@ def score(task, output=None):
         if digest(init.round(10).tobytes()) != row["state"]:
             raise ValueError("state mismatch")
         result = judge(s, t, warning)
+        prefix = judged_prefix(t, result)
+        info["trace_sha256"] = digest(memoryview(prefix).cast("B"))
         if output:
-            n = min(len(t), 1 + round(result["seconds"] / R.dt))
+            output.parent.mkdir(exist_ok=True, parents=True)
             np.savez_compressed(
                 output,
                 course=encode(row["course"]),
                 result=encode(result),
-                trace=t[:n],
-                poses=poses[:n],
+                trace=prefix,
+                poses=poses[: len(prefix)],
             )
         info.update(result)
         encode(info)
@@ -304,6 +311,8 @@ def replay(args):
         for x in read(args.dir / "results.jsonl")
         if x["index"] == args.index and x["policy"] == name
     )
+    if "trace_sha256" not in expected:  # Older archives predate per-sample hashing.
+        row.pop("trace_sha256", None)
     if encode(row) != encode(expected):
         raise ValueError("replay differs from saved outcome")
     print(encode(row))

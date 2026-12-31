@@ -2,10 +2,10 @@
 
 import argparse
 import ctypes as ct
+import subprocess
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import astuple, replace
 from pathlib import Path
-import subprocess
 
 import mujoco as mj
 import numpy as np
@@ -14,6 +14,7 @@ from hl.experiment import digest, encode, write_json
 from hl.judge import longest
 from hl.native import Session
 from hl.scene import ROOT, SPEED
+
 from .course import Course
 from .experiment import LOADED, RIDERS, read, snapshot
 from .native import FIELDS, data, lib
@@ -114,17 +115,17 @@ def variants(task):
             else 0
         )
         results.append(
-            dict(
-                index=i,
-                seed=s.seed,
-                variant=j,
-                seconds=longest(contact > 0),
-                minimum=margin,
-                minimum_speed=float(np.min(b.along, initial=10)),
-                met=bool(margin > 0),
-                left_gaps=int(np.sum(b.lp[700:] <= 0)),
-                right_gaps=int(np.sum(b.rp[700:] <= 0)),
-            )
+            {
+                "index": i,
+                "seed": s.seed,
+                "variant": j,
+                "seconds": longest(contact > 0),
+                "minimum": margin,
+                "minimum_speed": float(np.min(b.along, initial=10)),
+                "met": bool(margin > 0),
+                "left_gaps": int(np.sum(b.lp[700:] <= 0)),
+                "right_gaps": int(np.sum(b.rp[700:] <= 0)),
+            }
         )
     return results
 
@@ -140,15 +141,15 @@ def main():
     samples = read(TRAIN / "scenarios.jsonl")
     write_json(
         args.folder / "setup.json",
-        dict(
-            train=TRAIN.name,
-            source={
+        {
+            "train": TRAIN.name,
+            "source": {
                 f.name: digest(f.read_bytes())
                 for f in [HERE / "practice_tail.py", HERE / "practice_tail.cpp"]
             },
-            version=snapshot(["medium"]),
-            configs=configs,
-        ),
+            "version": snapshot(["medium"]),
+            "configs": configs,
+        },
     )
     with ProcessPoolExecutor(args.jobs) as pool:
         rows = [

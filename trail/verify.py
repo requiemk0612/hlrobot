@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
@@ -11,13 +12,13 @@ from hl.experiment import digest, encode
 from hl.scene import ROOT
 
 from .course import SPLITS
-from .experiment import manifest, read, report, snapshot
+from .experiment import manifest, read, report, score, snapshot
 from .judge import PHASES
 from .rules import R
 from .signals import MIN_PAD_LOAD, PAD_HALF, PATTERNS
 
 
-def verify(root, round_no):
+def verify(root, round_no, replay_failures=False, jobs=4):
     frozen = json.loads((root / f"frozen{round_no}.json").read_text())
     assert (
         frozen["count"] == R.test_count >= 100
@@ -42,6 +43,8 @@ def verify(root, round_no):
         previous.update({k: old for k in old["splits"]})
     seen = set()
     buckets = {}
+    reruns = []
+    successes = {}
     for p in sorted(root.glob("*/manifest.json")):
         folder = p.parent
         meta = json.loads(p.read_text())
@@ -112,6 +115,17 @@ def verify(root, round_no):
             s = sample["course"]
             assert entry["state"] == sample["state"] and entry["seed"] == s["seed"]
             assert entry["success"] == (entry["reason"] == "success")
+            if name in frozen["splits"]:
+                if round_no >= 3 and entry["reason"] != "simulation_error":
+                    assert len(bytes.fromhex(entry["trace_sha256"])) == 32
+                if replay_failures and not entry["success"]:
+                    policy = entry["policy"]
+                    reruns.append(
+                        (
+                            (entry["index"], sample, policy, meta["policies"][policy]),
+                            entry,
+                        )
+                    )
             if entry["success"]:
                 assert all(entry["phases"][k] for k in PHASES)
                 if not name.endswith("1"):
@@ -152,8 +166,13 @@ def verify(root, round_no):
                 assert (
                     entry["max_actuator_fraction"] <= 1 + R.limit_tol
                     and entry["max_joint_fraction"] <= 1 + R.limit_tol
+                    and entry["min_joint_margin"] >= -R.limit_tol
+                    and entry["brake_work"] >= R.brake_work
+                    and entry["seconds"] <= R.finish_by
                 )
         out = report(results)
+        if name in frozen["splits"]:
+            successes[name] = next(iter(out.values()))["rate"]
         assert encode(out) == encode(json.loads((folder / "summary.json").read_text()))
         print(
             folder.name, ", ".join(f"{k} {r['wins']}/{r['n']}" for k, r in out.items())
@@ -162,6 +181,22 @@ def verify(root, round_no):
     print(
         len(seen) // 4,
         "unique seeds, initial states, bend layouts and obstacle patterns",
+    )
+    if replay_failures:
+        with ProcessPoolExecutor(jobs) as pool:
+            for row, (_, expected) in zip(
+                pool.map(score, (x[0] for x in reruns)), reruns, strict=True
+            ):
+                if "trace_sha256" not in expected:
+                    row.pop("trace_sha256", None)
+                assert encode(row) == encode(expected), (
+                    expected["seed"],
+                    expected["index"],
+                )
+        print(len(reruns), "failure replays verified")
+    primary = successes[f"test{round_no}"]
+    print(
+        "Standard ride criterion", "PASS" if primary >= R.pass_rate else "FAIL", primary
     )
 
 
@@ -174,5 +209,7 @@ if __name__ == "__main__":
             int(p.stem[-1]) for p in (ROOT / "trail_evidence").glob("frozen*.json")
         ),
     )
+    parser.add_argument("--replay-failures", action="store_true")
+    parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    verify(ROOT / "trail_evidence", args.round)
+    verify(ROOT / "trail_evidence", args.round, args.replay_failures, args.jobs)

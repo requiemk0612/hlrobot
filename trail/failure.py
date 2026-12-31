@@ -13,12 +13,12 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import ImageDraw
 
-from hl.experiment import encode, write_json
+from hl.experiment import digest, encode, write_json
 from hl.judge import first, longest
 from hl.native import Params
 
 from .course import Course
-from .experiment import read
+from .experiment import judged_prefix, read
 from .judge import judge
 from .native import Gains, simulate
 from .render import font, render_frames
@@ -42,8 +42,13 @@ def inspect(folder, index, output, policy=None):
     actual = judge(s, t, w)
     if any(encode(expected[k]) != encode(v) for k, v in actual.items()):
         raise RuntimeError("replay did not reproduce the archived episode")
-    end = min(len(t), round(actual["seconds"] / R.dt) + 1)
-    t = t[:end]
+    t = judged_prefix(t, actual)
+    if (
+        "trace_sha256" in expected
+        and digest(memoryview(t).cast("B")) != expected["trace_sha256"]
+    ):
+        raise RuntimeError("1 ms trace mismatch")
+    end = len(t)
     reason = actual["reason"]
     cause = {
         "fall": "摔倒",
@@ -77,6 +82,10 @@ def inspect(folder, index, output, policy=None):
         count = np.arange(end) + 1
         continuous = (count - np.maximum.accumulate(np.where(good, 0, count))) * R.dt
         assert longest(good) < R.recover
+    elif reason == "one_foot":
+        start = max(0, first(t.mode == 2) - 450)
+        end = min(end, first(t.mode == 3) + 650)
+        t = t[:end]
     else:
         start = max(0, end - 5000)
     diagnostics = []
