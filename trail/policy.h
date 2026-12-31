@@ -3,7 +3,7 @@
 
 // Public onboard observations, with all distances in the local route frame.
 struct Window {
-    double distance, center, velocity, omega;
+    double distance, center, velocity, omega, light;
 };
 struct Vision {
     double station, cross, heading, curvature, untilBend, afterBend, toLedge;
@@ -11,16 +11,18 @@ struct Vision {
     int count = 0;
 };
 struct Gains {
-    double corner, traverse, ledge, feed, bank, preview, cross, yaw, anticipate, sensing, sync, balance;
+    double corner, traverse, ledge, feed, bank, preview, cross, yaw, anticipate, sensing, sync,
+        balance, aimPad, brakeAt, exitDamping, returnLead, holdTime;
 };
 
 struct Rider {
     Policy &base;
     const Gains &g;
+    double waist = 0;
     double lastBarrier = -1000, lastTarget = 0, filtered = 0, lateral = 0;
     double intercept(const Window &w, double speed) {
         if (!w.omega)
-            return w.center;
+            return w.center + g.aimPad * w.light;
         // Integrate the measured harmonic motion over estimated time to arrival.
         double phase = w.omega * g.anticipate * w.distance / speed;
         return w.center * cos(phase) + w.velocity / w.omega * sin(phase);
@@ -56,6 +58,21 @@ struct Rider {
     void act(const Vision &obs, const mjData *d, double *out) {
         auto &par = base.par;
         auto &mode = base.mode;
+        if (mode == Dismount && g.exitDamping > 0) {
+            base.transfer(d);
+            Pose target = base.mount(d);
+            // Shift the torso back over the feet if the bike starts to tip
+            // during the final transfer. Avoid feeding high-frequency rate
+            // changes directly into the derivative term in the joint PD.
+            const double *rot = d->xmat + 9 * 31;
+            double roll = atan2(rot[7], rot[8]);
+            double ramp = clamp((1.7 - base.phaseAlongMount) / .55, 0., 1.);
+            double correction = bound(g.exitDamping * (roll + .26 * d->qvel[38]), .13);
+            waist += .025 * (ramp * correction - waist);
+            target.lean -= waist;
+            base.ik.command(d, target, out, par);
+            return;
+        }
         if (par.variant < 0 || mode == Mount || mode == Dismount) {
             base.action(d, out);
             return;
@@ -109,11 +126,11 @@ struct Rider {
             raised = std::min(1., raised + DT * 2);
             if (raised >= 1. && v > 3.55)
                 soloTime += DT;
-            if (soloTime > 3.16)
+            if (soloTime > g.holdTime)
                 mode = Recover;
         } else if (mode == Recover)
             raised = std::max(0., raised - DT * 1.9);
-        if (x >= 57 && mode < Brake) {
+        if (x >= g.brakeAt && mode < Brake) {
             mode = Brake;
             goal = TAU * round((a + (80. - x) / RATIO) / TAU);
         }
@@ -140,10 +157,11 @@ struct Rider {
             effort = par.single;
         for (int i = 0; i < 2; i++) {
             double s = i ? -1 : 1;
-            p.limbs[i] = pedal(i, a + w * .001 +
-                                      (mode == Brake ? bound(.3 * (goal - a) - .14 * v, .11) *
-                                                           clamp(1. - remaining, 0., 1.)
-                                                     : par.offset * clamp(1.0 - v, 0., 1.)));
+            p.limbs[i] = pedal(
+                i, a + w * .001 + (mode == Recover ? g.returnLead * .001 * w * (1 - lift) : 0.) +
+                       (mode == Brake
+                            ? bound(.3 * (goal - a) - .14 * v, .11) * clamp(1. - remaining, 0., 1.)
+                            : par.offset * clamp(1.0 - v, 0., 1.)));
             double fast = clamp(v - 4, 0., 1.);
             if (x > 17)
                 fast = par.hold;

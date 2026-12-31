@@ -8,7 +8,7 @@ struct Barrier {
     double at, base, amplitude, hz, phase;
     Window observe(double s, double time) const {
         double omega = TAU * hz, theta = phase + time * omega;
-        return {at - s, base + amplitude * sin(theta), amplitude * omega * cos(theta), omega};
+        return {at - s, base + amplitude * sin(theta), amplitude * omega * cos(theta), omega, 0.};
     }
 };
 struct Push {
@@ -20,13 +20,15 @@ struct Map {
     Push pulses[2];
     double grip[3], sight, narrowA, narrowB, narrowHalf, gateHalf, opening, thick, guard, spacing,
         maxS;
+    double pads[3], visibility;
 };
 struct Row {
     Signals r;
     double station, cross, heading, along, frontZ, rearZ, frontStone, rearStone, push, mu, target;
+    double frontStation, frontCross, rearStation, rearCross;
 };
-static_assert(sizeof(Row) == 60 * sizeof(double));
-static_assert(sizeof(Map) == 63 * sizeof(double));
+static_assert(sizeof(Row) == 64 * sizeof(double));
+static_assert(sizeof(Map) == 67 * sizeof(double));
 
 struct Path {
     const Map &map;
@@ -59,9 +61,15 @@ struct Path {
         double ahead = s < b[1] ? b[0] - s : (s < b[3] ? b[2] - s : -1);
         double after = s < b[1] ? -1 : (s < b[2] ? s - b[1] : s - b[3]);
         Vision v{s, r.cross, r.heading, point(s + preview).k, ahead, after, map.stone[0] - s};
-        for (auto &o : map.barriers)
-            if (o.at >= s && o.at - s <= map.sight)
-                v.seen[v.count++] = o.observe(s, time);
+        for (int j = 0; j < 5; j++) {
+            const auto &o = map.barriers[j];
+            if (o.at < s || o.at - s > map.sight)
+                continue;
+            Window &w = v.seen[v.count++];
+            w = o.observe(s, time);
+            if (j % 2 == 0 && w.distance <= map.visibility)
+                w.light = map.pads[j / 2];
+        }
         return v;
     }
     void judgeGeometry(const mjModel *m, const mjData *d, Knot p, Signals &r) const {
@@ -142,6 +150,15 @@ extern "C" int runtrail(Policy *p, mjModel *m, mjData *d, int count, Row *out, d
         row.target = rider.lateral;
         row.frontZ = d->geom_xpos[3 * record.front + 2];
         row.rearZ = d->geom_xpos[3 * record.rear + 2];
+        // Exact in the straight containing all pads. Use the actual tire
+        // centres rather than assuming a rigid front wheel with zero steer.
+        auto wheel = [&](int id, double &along, double &across) {
+            double x = d->geom_xpos[3 * id] - local.x, y = d->geom_xpos[3 * id + 1] - local.y;
+            along = path.s + x * local.c + y * local.t;
+            across = y * local.c - x * local.t;
+        };
+        wheel(record.front, row.frontStation, row.frontCross);
+        wheel(record.rear, row.rearStation, row.rearCross);
         path.judgeGeometry(m, d, local, r);
         if (states)
             mju_copy(states + i * m->nq, d->qpos, m->nq);

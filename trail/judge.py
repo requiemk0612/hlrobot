@@ -6,6 +6,7 @@ from hl.judge import achieved, first, longest, spans, within
 from hl.scene import RADIUS
 
 from .rules import R
+from .signals import MIN_PAD_LOAD, PAD_HALF, lights
 
 PHASES = (
     "mount",
@@ -136,6 +137,30 @@ def judge(s, t, warning=False):
                     },
                 )
             )
+    pad_log = []
+    signals = lights(s)
+    if signals:
+        phases["signals"] = n
+        for offset, block in zip(signals, s.obstacles[::2], strict=True):
+            at, base = block[:2]
+            samples = []
+            for pos, cross, load in [
+                (t.frontStation, t.frontCross, t.frontwheel),
+                (t.rearStation, t.rearCross, t.backwheel),
+            ]:
+                k = first(pos >= at)
+                if k >= n:
+                    break
+                err = cross[k] - base - offset
+                if abs(err) > PAD_HALF or load[k] <= MIN_PAD_LOAD:
+                    fail(k, "wrong_pad")
+                samples.append((k, err, float(load[k])))
+            if len(samples) == 2:
+                if samples[0][0] >= samples[1][0]:
+                    fail(samples[0][0], "pad_order")
+                pad_log.append(samples)
+        if len(pad_log) == len(signals):
+            phases["signals"] = pad_log[-1][-1][0]
     avoidance = []
     for x, base, *_ in s.obstacles:
         at = first(station >= x)
@@ -300,6 +325,20 @@ def judge(s, t, warning=False):
         reason = "incomplete"
     last = max(0, finish - 1)
     return {
+        **(
+            {
+                "pads": [
+                    {
+                        "errors": [z[1] for z in samples],
+                        "loads": [z[2] for z in samples],
+                    }
+                    for samples in pad_log
+                    if samples[1][0] < finish
+                ]
+            }
+            if signals
+            else {}
+        ),
         "bends": [row for i, row in bends if i < finish],
         "barrier_positions": [x for i, x in avoidance if i < finish],
         "pushes": [row for i, row in pushes if i < finish],

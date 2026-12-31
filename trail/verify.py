@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 from collections import Counter
 
 import numpy as np
@@ -13,9 +14,10 @@ from .course import SPLITS
 from .experiment import manifest, read, report, snapshot
 from .judge import PHASES
 from .rules import R
+from .signals import MIN_PAD_LOAD, PAD_HALF, PATTERNS
 
 
-def verify(root, round_no=1):
+def verify(root, round_no):
     frozen = json.loads((root / f"frozen{round_no}.json").read_text())
     assert (
         frozen["count"] == R.test_count >= 100
@@ -24,6 +26,20 @@ def verify(root, round_no=1):
     current = snapshot(list(frozen["policies"]))
     for key in ("sources", "policies", "rules", "compiler", "dependencies", "mujoco"):
         assert encode(current[key]) == encode(frozen[key]), key
+    previous = {}
+    for path in sorted(root.glob("frozen*.json")):
+        old = json.loads(path.read_text())
+        if old["git"] != frozen["git"]:
+            for name, expected in old["sources"].items():
+                assert (
+                    digest(
+                        subprocess.check_output(
+                            ["git", "show", old["git"] + ":" + name], cwd=ROOT
+                        )
+                    )
+                    == expected
+                )
+        previous.update({k: old for k in old["splits"]})
     seen = set()
     buckets = {}
     for p in sorted(root.glob("*/manifest.json")):
@@ -31,7 +47,7 @@ def verify(root, round_no=1):
         meta = json.loads(p.read_text())
         name = meta["split"]
         n = meta["count"]
-        lock = name in frozen["splits"]
+        lock = previous.get(name)
         if lock:
             assert n == R.test_count
             for key in (
@@ -43,7 +59,7 @@ def verify(root, round_no=1):
                 "mujoco",
                 "git",
             ):
-                assert meta[key] == frozen[key]
+                assert meta[key] == lock[key]
         assert (
             digest((folder / "scenarios.jsonl").read_bytes())
             == meta["scenarios_sha256"]
@@ -54,6 +70,10 @@ def verify(root, round_no=1):
         assert encode(samples) == encode(manifest(meta["master"], name, n))
         for row in samples:
             course = row["course"]
+            if not name.endswith("1"):
+                seq = sum(1 << j for j, x in enumerate(row["signals"]) if x > 0)
+                assert seq in PATTERNS[SPLITS.index(name) % 4]
+
             token = (
                 course["seed"],
                 row["state"],
@@ -74,6 +94,14 @@ def verify(root, round_no=1):
             ]:
                 tag = int((value - bounds[0]) / np.ptp(bounds) * R.parts * R.bins)
                 assert tag % R.parts == SPLITS.index(name)
+        for path in folder.glob("resume-*.json"):
+            history = json.loads(path.read_text())
+            prefix = (folder / "results.jsonl").read_bytes().splitlines(keepends=True)
+            assert (
+                digest(b"".join(prefix[: history["retained"]]))
+                == history["prefix_sha256"]
+            )
+            assert history["retained"] + history["pending"] == n
         results = read(folder / "results.jsonl")
         assert len(results) == n * len(meta["policies"])
         assert Counter((r["index"], r["policy"]) for r in results) == Counter(
@@ -86,6 +114,13 @@ def verify(root, round_no=1):
             assert entry["success"] == (entry["reason"] == "success")
             if entry["success"]:
                 assert all(entry["phases"][k] for k in PHASES)
+                if not name.endswith("1"):
+                    assert entry["phases"]["signals"] and len(entry["pads"]) == 3
+                    for pad in entry["pads"]:
+                        assert (
+                            max(map(abs, pad["errors"])) <= PAD_HALF
+                            and min(pad["loads"]) > MIN_PAD_LOAD
+                        )
                 assert entry["distance"] >= s["bends"][-1] + R.stop[0] - s["x"]
                 assert entry["fast"] >= R.sustain and entry["stand"] >= R.stand
                 assert len(entry["bends"]) == 2 and all(
@@ -132,6 +167,12 @@ def verify(root, round_no=1):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--round", type=int, default=1)
+    parser.add_argument(
+        "--round",
+        type=int,
+        default=max(
+            int(p.stem[-1]) for p in (ROOT / "trail_evidence").glob("frozen*.json")
+        ),
+    )
     args = parser.parse_args()
     verify(ROOT / "trail_evidence", args.round)

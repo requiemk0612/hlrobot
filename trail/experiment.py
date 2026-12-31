@@ -18,6 +18,7 @@ from .course import SPLITS, Course, check, generate
 from .judge import PHASES, judge
 from .native import BASE, DEFAULT, Gains, simulate
 from .rules import R
+from .signals import lights
 from .world import model
 
 STEADY = replace(DEFAULT, cross=0.20, yaw=0.94, feed=1.32, bank=1.3, corner=2.02)
@@ -26,7 +27,13 @@ PRESS = replace(BASE, returnPressure=1.0)
 RIDGE = replace(STEADY, bank=1.60, corner=1.85, balance=3.0)
 SLOW = replace(RIDGE, balance=0.0)
 FIRM = replace(BASE, returnSpeed=4.32, returnPressure=1.05)
+SIGNAL = replace(SLOW, aimPad=1.0, brakeAt=60.0, exitDamping=0.4)
+PHASED = replace(SIGNAL, sync=4.35)
+RETURN = replace(BASE, returnSpeed=4.25, returnPressure=0.95)
 RIDERS = {
+    "signal": (SIGNAL, FIRM),
+    "phased": (PHASED, RETURN),
+    "no_lamp": (replace(PHASED, aimPad=0.0), RETURN),
     "ridge": (RIDGE, BASE),
     "equal": (replace(RIDGE, balance=5.0), BASE),
     "slower": (SLOW, BASE),
@@ -63,6 +70,7 @@ def snapshot(names):
         "policy.h",
         "rules.py",
         "sim.cpp",
+        "signals.py",
         "world.py",
     ):
         meta["sources"]["trail/" + f] = digest((ROOT / "trail" / f).read_bytes())
@@ -99,7 +107,10 @@ def initial(s):
 def summary_all(rows):
     out = summary(rows)
     out["phases"] = {}
-    for k in PHASES:
+    for k in (
+        *PHASES,
+        *(["signals"] if any("signals" in r.get("phases", {}) for r in rows) else []),
+    ):
         wins = sum(r.get("phases", {}).get(k, False) for r in rows)
         out["phases"][k] = {
             "wins": wins,
@@ -179,7 +190,13 @@ def manifest(master, split, count):
         if s.seed in seen or init["state"] in seen:
             raise ValueError("duplicate seed or state")
         seen.update([s.seed, init["state"]])
-        rows.append(dict(course=asdict(s), **init))
+        rows.append(
+            dict(
+                course=asdict(s),
+                **init,
+                **({"signals": lights(s)} if lights(s) else {}),
+            )
+        )
     return rows
 
 

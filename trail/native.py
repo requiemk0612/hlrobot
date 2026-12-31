@@ -14,6 +14,7 @@ from hl.native import COLUMNS, Session
 from hl.scene import ROOT, SPEED
 
 from .rules import R
+from .signals import LIGHT_RANGE, lights
 from .world import model
 
 
@@ -31,6 +32,11 @@ class Gains:
     sensing: float = 1.0
     sync: float = -1.0
     balance: float = 0.0
+    aimPad: float = 0.0
+    brakeAt: float = 57.0
+    exitDamping: float = 0.0
+    returnLead: float = 0.0
+    holdTime: float = 3.16
 
 
 DEFAULT = Gains()
@@ -47,6 +53,10 @@ FIELDS = COLUMNS + [
     "push",
     "mu",
     "target",
+    "frontStation",
+    "frontCross",
+    "rearStation",
+    "rearCross",
 ]
 
 
@@ -114,6 +124,8 @@ def data(s):
             R.guard,
             R.grid_step,
             R.max_station,
+            *(lights(s) or (0.0, 0.0, 0.0)),
+            LIGHT_RANGE,
         ],
         dtype=float,
     )
@@ -135,9 +147,9 @@ def simulate(
     limits = SPEED.astype(float)
     road, grid, law = data(s), s.grid(), np.array(astuple(gains), float)
     assert (
-        len(road) == 63
-        and len(FIELDS) == 60
-        and len(law) == 12
+        len(road) == 67
+        and len(FIELDS) == 64
+        and len(law) == 17
         and R.control_steps == 2
         and R.dt == 0.001
     )
