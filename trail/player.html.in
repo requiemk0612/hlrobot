@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 山路骑行 · 轨迹回放</title>
+<style>
+:root{color-scheme:dark;--bg:#0b171b;--panel:#14252a;--faint:#a9bfc2;--line:#2d4448;--mint:#66edcc;--gold:#ffca71}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f0f6f7;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1280px,95%);margin:0 auto;padding:25px 0 50px}
+header,.top,.pair,.row,.metrics,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,35px);letter-spacing:-.03em}h2{font-size:18px}
+header{margin:0 0 20px}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.15em;font-weight:750}
+small,.note,footer{color:var(--faint);font-size:13px}a{color:var(--mint);text-underline-offset:.25em}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(236px,1fr);gap:14px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);min-width:0;overflow:hidden}
+video{display:block;background:#000;width:100%;aspect-ratio:16/9}
+.pad{padding:18px}.video .pad{padding:13px}
+button{font:inherit;font-size:13px;line-height:1.5;background:#21383d;color:#dbe9ea;border:1px solid #335054;border-radius:7px;padding:6px 11px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--mint)}button.active{background:var(--mint);color:#102729;border-color:transparent;font-weight:700}
+nav{justify-content:start;gap:6px}
+#map{width:100%;height:clamp(180px,21vw,267px);display:block;margin:.6rem 0}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+#stats b,.metrics b,#clock{display:block;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--mint)}
+#stats b{font-size:18px}.metrics b{font-size:22px;color:#fff}.metrics{gap:24px}.metrics div{white-space:nowrap}
+.lower{margin-top:14px;display:grid;gap:14px;grid-template-columns:minmax(0,1.65fr) minmax(308px,1fr)}
+#tabs{margin:10px 0}canvas{display:block;width:100%;height:160px;cursor:crosshair;touch-action:pan-y}
+.pair{justify-content:start;gap:20px}.a{color:var(--mint)}.b{color:var(--gold)}
+.grid{display:grid;grid-template-columns:1.05fr repeat(3,1fr);align-items:center;text-align:right;gap:7px;margin:14px 0}
+.grid span:nth-child(4n+1){text-align:left}.grid button{text-align:left}.grid span{font:14px ui-monospace,monospace}
+footer{margin:16px 2px}#err{color:var(--gold)}.row{margin-top:10px}
+@media(max-width:900px){.layout,.lower{grid-template-columns:1fr}#map{height:215px}.pad{padding:14px}main{padding:16px 0}#stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.metrics{gap:15px}.metrics b{font-size:17px}#stats{grid-template-columns:1fr 1fr}.note{font-size:12px}button{padding:5px 8px}}
+</style>
+<main>
+<header><div><div class="eyebrow">HEURISTIC LEARNING　/　MUJOCO</div><h1>G1 山路骑行</h1><p id="id" class="note"></p></div><div class="metrics" id="metrics"></div></header>
+<div class="layout">
+<section class="panel video">
+<video id="ride" controls playsinline preload="auto" src="ride.mp4"></video>
+<div class="pad"><nav id="chapters" aria-label="跳转至路段"></nav>
+<div class="row"><small>同一趟连续仿真，画面右上角标注播放倍速。点路段可跳转。</small><a href="ride.mp4">打开视频</a></div>
+<div id="err"></div></div></section>
+<aside class="panel pad"><div class="top"><h2>车架轨迹</h2><span id="clock"></span></div>
+<canvas id="map" aria-label="沿车架轨迹跳转"></canvas>
+<div id="stats"></div>
+</aside></div>
+<div class="lower">
+<section class="panel pad">
+<div class="top"><h2>分段传感记录</h2><small>点击曲线定位画面</small></div>
+<nav id="tabs"></nav><div class="pair"><span class="a" id="a"></span><span class="b" id="b"></span></div>
+<canvas id="chart" aria-label="分段传感记录"></canvas>
+<p class="note" id="hint"></p>
+</section>
+<section class="panel pad">
+<div class="top"><h2>五次避障</h2><small>单位为米</small></div>
+<div class="grid" id="windows"><small>障碍</small><small>开口中心</small><small>车架</small><small>最小余量</small></div>
+<p class="note">以道路中线为零，左正右负。开口与车架位置取车架过障碍平面的时刻。余量取整车和人体通过期间的最小值，已扣除采样余量。</p>
+</section>
+</div>
+<footer>绿色轨迹为已经驶过的部分。图表按视频帧采样，坐标轴分别标度。正式判分使用每毫秒的原始数据。橙色箭头显示对躯干的实际横推方向。<br><span id="seed"></span>　<a href="../../docs/trail-protocol.md">判分规则</a>　<a href="../../README.md">完整实验</a></footer>
+</main>
+<script>
+const D=__RIDE__, A=D.samples, el=id=>document.getElementById(id), movie=el('ride'),
+money='#66edcc',gold='#ffca71',chalk='#a9bfc2',muted='#45636a';
+const fmt=(x,n=2)=>Number(x).toFixed(n);
+const cells=xs=>xs.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+el('metrics').innerHTML=cells([['实测转角',D.turns.join('° / ')+'°'],['台阶',D.height+' mm'],['最小避障余量',D.clearance+' cm']]);
+el('id').textContent=(D.split.startsWith('stress')?'压力组':'标准组')+'　/　'+D.split+' #'+D.index+'　/　仿真 '+fmt(D.duration,1)+' 秒';
+el('seed').textContent='回合种子 '+D.seed;
+let frame=0,layer=0,locked=false,playing=false;
+function seek(i){frame=Math.min(A.length-1,Math.max(0,Math.round(i)));movie.currentTime=frame/D.fps;paint()}
+function button(parent,title,fn){const b=document.createElement('button');b.textContent=title;b.onclick=fn;el(parent).appendChild(b);return b}
+const chapters=D.chapters.map(([title,i])=>button('chapters',title,()=>{locked=false;seek(i)}));
+const tabs=D.traces.map(([title,lo],k)=>button('tabs',title,()=>{layer=k;locked=true;seek(lo)}));
+const gates=D.windows.map(([i,moving,c,d,r],k)=>{
+ const b=button('windows',(k+1)+' '+(moving?'横移':'固定'),()=>{locked=false;seek(i)});
+ for(const v of [c,d,r]){const a=document.createElement('span');a.textContent=fmt(v,3);el('windows').append(a)}
+ return b;
+});
+function canvas(id){
+ const cv=el(id),w=cv.clientWidth,h=cv.clientHeight,scale=window.devicePixelRatio||1;
+ if(cv.width!==Math.round(w*scale)||cv.height!==Math.round(h*scale)){cv.width=Math.round(w*scale);cv.height=Math.round(h*scale)}
+ const c=cv.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);
+ c.lineJoin='round';c.lineCap='round';c.font='11px monospace';
+ function line(points,color,l=1.6){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=l;c.stroke()}
+ function dot(pt,r,color){c.fillStyle=color;c.beginPath();c.arc(...pt,r,0,7);c.fill()}
+ return {cv,w,h,c,line,dot};
+}
+const xs=A.map(p=>p[2]),ys=A.map(p=>p[3]);
+function route(){
+ const {cv,w,h,c,line,dot}=canvas('map');
+ const minx=Math.min(...xs),miny=Math.min(...ys),dx=Math.max(...xs)-minx,dy=Math.max(...ys)-miny;
+ const k=Math.min((w-38)/dx,(h-22)/dy);
+ const points=A.map(p=>[w/2+(p[2]-minx-dx/2)*k,h/2-(p[3]-miny-dy/2)*k]);
+ line(points,muted,5);line(points.slice(0,frame+1),money,4);
+ for(const [i,moving] of D.windows)dot(points[i],3.5,moving?'#52d0fa':'#fe8757');
+ dot(points[frame],6,'#103339');dot(points[frame],4.4,gold);
+ c.fillStyle=chalk;c.fillText('N ↑',5,16);
+ cv.onclick=e=>{let best=Infinity,idx=0;points.forEach(([x,y],i)=>{const d=(x-e.offsetX)**2+(y-e.offsetY)**2;if(d<best){idx=i;best=d}});locked=false;seek(idx)};
+}
+function traces(){
+ const {cv,w,h,c,line,dot}=canvas('chart'),[tag,lo,hi,label1,label2,u,v,first,second]=D.traces[layer];
+ const x=i=>12+(w-24)*i/(hi-lo),idx=Math.max(0,Math.min(hi-lo,frame-lo));
+ [16,h/2,h-24].forEach(y=>line([[12,y],[w-12,y]],muted,.55));
+ for(const [k,series,label,unit,color] of [['a',first,label1,u,money],['b',second,label2,v,gold]]){
+  const scaleData=u===v?[...first,...second]:series;const max=Math.max(...scaleData.map(Math.abs),.001),negative=Math.min(...scaleData)<-.1*max;
+  const y=z=>negative?(h-8)/2-z/max*(h-42)/2:h-24-Math.max(z,-.1*max)/max*(h-40);
+  const points=series.map((z,i)=>[x(i),y(z)]);
+  line(points,color);dot(points[idx],3.5,color);el(k).textContent=label+' '+fmt(series[idx])+' '+unit;
+ }
+ line([[x(idx),7],[x(idx),h-21]],'#eaf4f4',1);
+ c.fillStyle=chalk;c.fillText(fmt(A[lo][0],1)+' s',10,h-6);c.textAlign='right';c.fillText(fmt(A[hi][0],1)+' s',w-10,h-6);c.textAlign='left';
+ cv.onclick=e=>{locked=true;seek(lo+(hi-lo)*Math.max(0,Math.min(1,(e.offsetX-12)/(w-24))))};
+ el('hint').textContent=['实测车头转动角度与前叉偏转角不同。','横推持续约 0.14 至 0.19 秒，之后检查双轮接地与姿态恢复。','目标随开口运动变化，控制器在 23 米内感知障碍。','此段在上坡中受到横推。','抬升量相对平地轮心高度 240 mm，是否过坎还要看台面载荷。','第二个弯的转向与第一个相反。','右脚离开踏板，左脚继续做功。'][layer];
+}
+function paint(){
+ const [time,s,x,y,speed,angle,off,push,front,rear,mu,roll]=A[frame];
+ el('clock').textContent=fmt(time)+' s';
+ el('stats').innerHTML=cells([['路线位置',fmt(s,1)+' m'],['沿程速度',fmt(speed)+' m/s'],['航向',fmt(angle,1)+'°'],['侧倾',fmt(roll)+'°'],['横向偏移',fmt(off)+' m'],['摩擦系数',fmt(mu)],['前轮台面载荷',Math.round(front)+' N'],['后轮台面载荷',Math.round(rear)+' N']]);
+ if(!locked || frame>D.traces[layer][2]+1) {
+  locked=false;
+  let min=Infinity;
+  D.traces.forEach(([,lo,hi],i)=>{let dist=Math.max(0,lo-frame,frame-hi);if(dist<min){layer=i;min=dist}});
+ }
+ const id=D.chapters.filter(item=>item[1]<=frame).length-1;
+ chapters.forEach((b,i)=>b.classList.toggle('active',i===id));
+ tabs.forEach((b,i)=>b.classList.toggle('active',i===layer));
+ gates.forEach((b,i)=>b.classList.toggle('active',Math.abs(s-D.windows[i][5][0])<=3));
+ route();traces()
+}
+function tick(){let i=Math.min(A.length-1,Math.round(movie.currentTime*D.fps));if(i!==frame){frame=i;paint()}if(!movie.paused&&!movie.ended)requestAnimationFrame(tick);else playing=false}
+movie.addEventListener('play',()=>{if(!playing){playing=true;tick()}});
+movie.addEventListener('seeked',()=>{if(movie.paused)tick()});
+movie.addEventListener('seeking',()=>{if(movie.currentTime*D.fps<D.traces[layer][1]-1)locked=false});
+movie.addEventListener('error',()=>{el('err').textContent='浏览器无法载入视频。请用支持 H.264 的播放器打开同目录的 ride.mp4。'});
+window.addEventListener('resize',paint);paint();
+</script>
+</html>
