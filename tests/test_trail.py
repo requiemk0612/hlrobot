@@ -9,10 +9,12 @@ from hl.experiment import encode
 from hl.scene import TORQUE
 from trail.checks import coast
 from trail.course import SPLITS, gap, generate, point
+from trail.decision import pair
 from trail.experiment import BASE, RIDERS, SLOW, initial
 from trail.judge import PHASES, judge
 from trail.native import simulate
 from trail.rules import R
+from trail.signals import PAD_HALF, lights
 from trail.world import model
 
 
@@ -106,6 +108,33 @@ class Trail(unittest.TestCase):
             y = gap(block, times)
             self.assertGreater(np.ptp(y), 1.9)
             self.assertLess(max(abs(y)) + R.window, R.half_width)
+
+    def test_lamp_response_and_hidden_signal(self):
+        s = next(generate(35483464923598105939952123214435371422, "train2", 1))
+        result = pair(s)
+        a, b, blind = result["outcomes"]
+        self.assertTrue(a["hit"] and b["hit"])
+        self.assertFalse(blind["hit"])
+        self.assertGreater(result["rear_difference"], 0.4)
+        self.assertGreater(result["identical_steps"], 1200)
+
+    def test_lights_and_actual_tire_crossing(self):
+        s = next(generate(35483464923598105939952123214435371422, "train2", 1))
+        self.assertEqual(len(lights(s)), 3)
+        t, w, _, _ = simulate(s, *RIDERS["phased"])
+        result = judge(s, t, w)
+        self.assertTrue(result["success"], result)
+        self.assertEqual(len(result["pads"]), 3)
+        self.assertLess(
+            max(abs(v) for row in result["pads"] for v in row["errors"]), PAD_HALF
+        )
+        for axle, force in (("front", "frontwheel"), ("rear", "backwheel")):
+            i = int(np.argmax(t[axle + "Station"] >= s.obstacles[0][0]))
+            for name in (axle + "Cross", force):
+                before = t[name][i]
+                t[name][i] = 0.0
+                self.assertEqual(judge(s, t)["reason"], "wrong_pad")
+                t[name][i] = before
 
     def test_continuous_ride_and_counterexamples(self):
         s = self.s

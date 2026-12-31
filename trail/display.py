@@ -12,6 +12,7 @@ from replay import BLACK, GOLD, WHITE, item, style_rider
 
 from .course import gap, point
 from .rules import R
+from .signals import LIGHT_RANGE, PAD_HALF, PAD_LENGTH, lights
 from .world import xml
 
 PINE = ".08 .28 .21 1"
@@ -163,6 +164,31 @@ def scene_model(s, width, height):
         color = TEAL if obs[2] else RED
         for side in (-1, 1):
             inner = R.window * side
+            if lights(s) and not j % 2:
+                y = side * abs(lights(s)[j // 2])
+                item(
+                    body,
+                    "box",
+                    [PAD_LENGTH / 2, PAD_HALF, 0.003],
+                    BLACK,
+                    pos=[0, y, 0.009],
+                    name=f"pad{j}_{side}",
+                )
+                item(
+                    body,
+                    "box",
+                    [0.07, 0.15, 0.11],
+                    BLACK,
+                    pos=[0, inner + side * 0.17, 1.27],
+                )
+                item(
+                    body,
+                    "sphere",
+                    0.095,
+                    BLACK,
+                    pos=[-0.063, inner + side * 0.17, 1.27],
+                    name=f"lamp{j}_{side}",
+                )
             item(
                 body,
                 "box",
@@ -267,6 +293,11 @@ def place(m, d, s, grid, pose, a):
     for i, b in enumerate(s.obstacles):
         x, y, _ = point(grid, b[0], gap(b, a.time))
         d.mocap_pos[i] = [x, y, 0]
+    for j, offset in enumerate(lights(s)):
+        if s.obstacles[2 * j][0] - a.station <= LIGHT_RANGE:
+            side = 1 if offset > 0 else -1
+            for name in ("pad", "lamp"):
+                m.geom(f"{name}{2 * j}_{side}").rgba[:] = [0.02, 0.99, 0.32, 1]
     m.light_pos[0] = [a.x, a.y, a.z + 5]
     m.stat.center[:] = [a.x, a.y, a.z + 0.55]
     mj.mj_forward(m, d)

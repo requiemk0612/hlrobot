@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 from .course import Course, gap
 from .display import place, scene_model
 from .rules import R
+from .signals import LIGHT_RANGE, lights
 
 
 def load(file):
@@ -190,6 +191,11 @@ def overlay(frame, s, a, tag, rate, t):
         metric("横向偏移", f"{a.cross:+.2f} m")
         if -1.6 < b[0] - a.station <= R.sight:
             metric("开口位置", f"{gap(b, a.time):+.2f} m")
+        if not j % 2 and lights(s) and -1.6 < b[0] - a.station <= LIGHT_RANGE:
+            offset = lights(s)[j // 2]
+            box(20, 69, 250, 109)
+            label(35, 89, ("左侧" if offset > 0 else "右侧") + "感应垫亮灯", GREEN, 18)
+            label(234, 89, f"{b[1] + offset:+.2f} m", LIGHT, 15, "mono", "rm")
         if a.mu < 1:
             metric("湿滑段", f"μ {a.mu:.2f}", GOLD)
     elif tag.startswith("push"):
@@ -325,6 +331,12 @@ def schedule(s, t, fps, mode):
                 and min(abs(o[0] - a.station) for o in s.obstacles) > 5
             ):
                 rate = 4
+            if (
+                tag == "barriers"
+                and lights(s)
+                and min(abs(b[0] - a.station) for b in s.obstacles[::2]) < 2
+            ):
+                rate = 0.75
         frames.append((i, rate))
         time += rate * 1000 / fps
     return frames

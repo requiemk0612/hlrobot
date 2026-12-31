@@ -8,6 +8,7 @@ import numpy as np
 
 from .course import gap
 from .render import load, schedule
+from .signals import lights
 
 
 def export(source, split, index, output, fps=24):
@@ -37,8 +38,8 @@ def export(source, split, index, output, fps=24):
         timed("反向弯", back - 2),
         timed("窄道", end + 6),
         timed("单脚", end + 22),
-        timed("制动", end + 57),
-        timed("下车", end + 77),
+        ["制动", int(np.argmax(a.mode == 4))],
+        ["下车", int(np.argmax(a.mode == 5))],
     ]
     windows = []
     for block in s.obstacles:
@@ -134,6 +135,8 @@ def export(source, split, index, output, fps=24):
         "chapters": chapters,
         "traces": traces,
         "windows": windows,
+        "signals": list(lights(s)),
+        "pads": result.get("pads", []),
         "height": round(s.stone[2] * 1000, 1),
         "turns": [round(b["yaw"], 1) for b in result["bends"]],
         "clearance": round(result["clearance"] * 100, 1),

@@ -1,0 +1,658 @@
+[
+  {
+    "identical_steps": 2472,
+    "other_lamp_seed": 12904710780887981734,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.03906938184262565,
+        "offset": 0.3222585540295456,
+        "policy": "phased",
+        "positions": [
+          -0.808176138502473,
+          -0.799583927601641
+        ],
+        "state": "ee4f58b4ef66ae4ff94572b7d99429aff14b7df12d96543dc9e93f689eb0d928"
+      },
+      {
+        "hit": true,
+        "max_error": 0.022488923809389383,
+        "offset": -0.31705707139411776,
+        "policy": "phased",
+        "positions": [
+          -1.5004578586773194,
+          -1.4789843150584805
+        ],
+        "state": "ee4f58b4ef66ae4ff94572b7d99429aff14b7df12d96543dc9e93f689eb0d928"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3257939904857251,
+        "offset": 0.3222585540295456,
+        "policy": "no_lamp",
+        "positions": [
+          -1.1644472999299917,
+          -1.149282787219374
+        ],
+        "state": "ee4f58b4ef66ae4ff94572b7d99429aff14b7df12d96543dc9e93f689eb0d928"
+      }
+    ],
+    "rear_difference": 0.6794003874568395,
+    "seed": 12904710780887981731
+  },
+  {
+    "identical_steps": 2434,
+    "other_lamp_seed": 11619669116282968349,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.02060826107203506,
+        "offset": -0.3392882168214746,
+        "policy": "phased",
+        "positions": [
+          -1.5805845224857578,
+          -1.5586971413090407
+        ],
+        "state": "e1119a704bd71c321391e6cb30c068dec35b35c295bcf6b424fa5526dbffa85b"
+      },
+      {
+        "hit": true,
+        "max_error": 0.005293446098974475,
+        "offset": 0.3397789235952026,
+        "policy": "phased",
+        "positions": [
+          -0.8853700194222044,
+          -0.875615674898071
+        ],
+        "state": "e1119a704bd71c321391e6cb30c068dec35b35c295bcf6b424fa5526dbffa85b"
+      },
+      {
+        "hit": false,
+        "max_error": 0.35812090335869917,
+        "offset": -0.3392882168214746,
+        "policy": "no_lamp",
+        "positions": [
+          -1.2169014107190117,
+          -1.2018553580550235
+        ],
+        "state": "e1119a704bd71c321391e6cb30c068dec35b35c295bcf6b424fa5526dbffa85b"
+      }
+    ],
+    "rear_difference": 0.6830814664109697,
+    "seed": 11619669116282968347
+  },
+  {
+    "identical_steps": 2500,
+    "other_lamp_seed": 8704761019856390588,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.057205528245846515,
+        "offset": -0.3298508002812926,
+        "policy": "phased",
+        "positions": [
+          0.8608970793545845,
+          0.8492543328258111
+        ],
+        "state": "e1aeb12e2b0a989e53c7ed02f1a4eb885ce62981313ef2854680db71a97a35bd"
+      },
+      {
+        "hit": true,
+        "max_error": 0.016299076172080096,
+        "offset": 0.3350703085420526,
+        "policy": "phased",
+        "positions": [
+          1.5757225394668741,
+          1.5550818937229227
+        ],
+        "state": "e1aeb12e2b0a989e53c7ed02f1a4eb885ce62981313ef2854680db71a97a35bd"
+      },
+      {
+        "hit": false,
+        "max_error": 0.309410242721669,
+        "offset": -0.3298508002812926,
+        "policy": "no_lamp",
+        "positions": [
+          1.2158701037933266,
+          1.2001610917960805
+        ],
+        "state": "e1aeb12e2b0a989e53c7ed02f1a4eb885ce62981313ef2854680db71a97a35bd"
+      }
+    ],
+    "rear_difference": 0.7058275608971116,
+    "seed": 8704761019856390587
+  },
+  {
+    "identical_steps": 2262,
+    "other_lamp_seed": 17818322519522903486,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.029079343995082052,
+        "offset": 0.3136804686554542,
+        "policy": "phased",
+        "positions": [
+          1.5015042524723157,
+          1.480362675524342
+        ],
+        "state": "edbe18707debae612a7fcde5eb07d2bbbb096de9448efb306c794218d17c814d"
+      },
+      {
+        "hit": true,
+        "max_error": 0.025720503245008852,
+        "offset": -0.32426514105893045,
+        "policy": "phased",
+        "positions": [
+          0.8570694857719658,
+          0.8457759065600305
+        ],
+        "state": "edbe18707debae612a7fcde5eb07d2bbbb096de9448efb306c794218d17c814d"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3630555312104473,
+        "offset": 0.3136804686554542,
+        "policy": "no_lamp",
+        "positions": [
+          1.1606616851888178,
+          1.1463864883089767
+        ],
+        "state": "edbe18707debae612a7fcde5eb07d2bbbb096de9448efb306c794218d17c814d"
+      }
+    ],
+    "rear_difference": 0.6345867689643114,
+    "seed": 17818322519522903485
+  },
+  {
+    "identical_steps": 2464,
+    "other_lamp_seed": 17090608474135937788,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.019430526521382385,
+        "offset": -0.3149942719270927,
+        "policy": "phased",
+        "positions": [
+          -1.4498215803975658,
+          -1.4312201467209582
+        ],
+        "state": "0f05fca3730630d3253333ba1c54577c5ed07c1d9ef29f9ae03badcc9e1a3e8e"
+      },
+      {
+        "hit": true,
+        "max_error": 0.035705812075514654,
+        "offset": 0.3148775062690395,
+        "policy": "phased",
+        "positions": [
+          -0.7953597870224648,
+          -0.7850730829706938
+        ],
+        "state": "0f05fca3730630d3253333ba1c54577c5ed07c1d9ef29f9ae03badcc9e1a3e8e"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3528008939476746,
+        "offset": -0.3149942719270927,
+        "policy": "no_lamp",
+        "positions": [
+          -1.1112493964935755,
+          -1.097849779294666
+        ],
+        "state": "0f05fca3730630d3253333ba1c54577c5ed07c1d9ef29f9ae03badcc9e1a3e8e"
+      }
+    ],
+    "rear_difference": 0.6461470637502644,
+    "seed": 17090608474135937786
+  },
+  {
+    "identical_steps": 2477,
+    "other_lamp_seed": 9883372195225754648,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.028177915489689676,
+        "offset": -0.32690465496183513,
+        "policy": "phased",
+        "positions": [
+          -1.5134561007921348,
+          -1.4931230705156222
+        ],
+        "state": "28e644b5c218463af9c4b894974a60ca9fa64c6e6afb2ac2898c4e8627a34cd7"
+      },
+      {
+        "hit": true,
+        "max_error": 0.016504647552270324,
+        "offset": 0.32394870795050557,
+        "policy": "phased",
+        "positions": [
+          -0.8509294699423747,
+          -0.8429515787377785
+        ],
+        "state": "28e644b5c218463af9c4b894974a60ca9fa64c6e6afb2ac2898c4e8627a34cd7"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3375523833245078,
+        "offset": -0.32690465496183513,
+        "policy": "no_lamp",
+        "positions": [
+          -1.162280963610058,
+          -1.1477258019779373
+        ],
+        "state": "28e644b5c218463af9c4b894974a60ca9fa64c6e6afb2ac2898c4e8627a34cd7"
+      }
+    ],
+    "rear_difference": 0.6501714917778437,
+    "seed": 9883372195225754646
+  },
+  {
+    "identical_steps": 2273,
+    "other_lamp_seed": 18252929311981196684,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.037293167347507095,
+        "offset": -0.339569896894084,
+        "policy": "phased",
+        "positions": [
+          0.8390024360206013,
+          0.8316004886649226
+        ],
+        "state": "d5e0923b9f2a159bdc3c91062e0c4eeb53a34a6e7c2a59746575e217734bb3bd"
+      },
+      {
+        "hit": true,
+        "max_error": 0.018255501492538795,
+        "offset": 0.33257807239212606,
+        "policy": "phased",
+        "positions": [
+          1.5592971267911786,
+          1.5374912457185634
+        ],
+        "state": "d5e0923b9f2a159bdc3c91062e0c4eeb53a34a6e7c2a59746575e217734bb3bd"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3534852098020821,
+        "offset": -0.339569896894084,
+        "policy": "no_lamp",
+        "positions": [
+          1.2223788658145118,
+          1.2056435709201159
+        ],
+        "state": "d5e0923b9f2a159bdc3c91062e0c4eeb53a34a6e7c2a59746575e217734bb3bd"
+      }
+    ],
+    "rear_difference": 0.7058907570536408,
+    "seed": 18252929311981196681
+  },
+  {
+    "identical_steps": 2323,
+    "other_lamp_seed": 10643876858290709696,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.03835836454474523,
+        "offset": -0.3461934605502956,
+        "policy": "phased",
+        "positions": [
+          0.7946800201607697,
+          0.7872493589842715
+        ],
+        "state": "8ebb9aae78e9b17a97cb1766b31f7beeffb575803d62d0f3a8e8cf8dee45cf22"
+      },
+      {
+        "hit": true,
+        "max_error": 0.01777679241697311,
+        "offset": 0.32818865146719606,
+        "policy": "phased",
+        "positions": [
+          1.5029592846217912,
+          1.4822130431295353
+        ],
+        "state": "8ebb9aae78e9b17a97cb1766b31f7beeffb575803d62d0f3a8e8cf8dee45cf22"
+      },
+      {
+        "hit": false,
+        "max_error": 0.36221030357298484,
+        "offset": -0.3461934605502956,
+        "policy": "no_lamp",
+        "positions": [
+          1.1878180271020016,
+          1.1708248449110412
+        ],
+        "state": "8ebb9aae78e9b17a97cb1766b31f7beeffb575803d62d0f3a8e8cf8dee45cf22"
+      }
+    ],
+    "rear_difference": 0.6949636841452638,
+    "seed": 10643876858290709693
+  },
+  {
+    "identical_steps": 2282,
+    "other_lamp_seed": 14334947850770188352,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.046346128931980535,
+        "offset": -0.3397164307622681,
+        "policy": "phased",
+        "positions": [
+          0.8646862202060771,
+          0.8545482446897477
+        ],
+        "state": "3dce89ec400123d429dff288f63124d457d1312733996685b4e6013fb9df0ac9"
+      },
+      {
+        "hit": true,
+        "max_error": 0.02475083886385704,
+        "offset": 0.3219584626454092,
+        "policy": "phased",
+        "positions": [
+          1.5601134992431525,
+          1.5378184281655485
+        ],
+        "state": "3dce89ec400123d429dff288f63124d457d1312733996685b4e6013fb9df0ac9"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3047747868734799,
+        "offset": -0.3397164307622681,
+        "policy": "no_lamp",
+        "positions": [
+          1.2056691604952081,
+          1.1896841585640345
+        ],
+        "state": "3dce89ec400123d429dff288f63124d457d1312733996685b4e6013fb9df0ac9"
+      }
+    ],
+    "rear_difference": 0.6832701834758008,
+    "seed": 14334947850770188351
+  },
+  {
+    "identical_steps": 2611,
+    "other_lamp_seed": 16117426873051958820,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.044979637493333335,
+        "offset": -0.3145787587446165,
+        "policy": "phased",
+        "positions": [
+          0.7770935107199964,
+          0.7675085854043255
+        ],
+        "state": "7ed6daff94ce03a8981f45f4c4c10f3688a1098f137e9e64a01503f43850e0a3"
+      },
+      {
+        "hit": true,
+        "max_error": 0.02222399068545805,
+        "offset": 0.31561812724444965,
+        "policy": "phased",
+        "positions": [
+          1.4396175567614147,
+          1.420461118201267
+        ],
+        "state": "7ed6daff94ce03a8981f45f4c4c10f3688a1098f137e9e64a01503f43850e0a3"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3552957276204285,
+        "offset": -0.3145787587446165,
+        "policy": "no_lamp",
+        "positions": [
+          1.1677839505180874,
+          1.1511965107249869
+        ],
+        "state": "7ed6daff94ce03a8981f45f4c4c10f3688a1098f137e9e64a01503f43850e0a3"
+      }
+    ],
+    "rear_difference": 0.6529525327969414,
+    "seed": 16117426873051958819
+  },
+  {
+    "identical_steps": 2453,
+    "other_lamp_seed": 13867443743934469859,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.04079168678250211,
+        "offset": 0.34463041838116026,
+        "policy": "phased",
+        "positions": [
+          -0.8071164548297954,
+          -0.796953828091741
+        ],
+        "state": "e479e6b0bfbc1c0477c2b2dccfdc90d93b73b72f7473c362cb5d0cbf2d9222e4"
+      },
+      {
+        "hit": true,
+        "max_error": 0.011319104904333355,
+        "offset": -0.343009349861984,
+        "policy": "phased",
+        "positions": [
+          -1.5347997449483048,
+          -1.514066178213054
+        ],
+        "state": "e479e6b0bfbc1c0477c2b2dccfdc90d93b73b72f7473c362cb5d0cbf2d9222e4"
+      },
+      {
+        "hit": false,
+        "max_error": 0.33220259544712716,
+        "offset": 0.34463041838116026,
+        "policy": "no_lamp",
+        "positions": [
+          -1.1699481103213702,
+          -1.1534081839256694
+        ],
+        "state": "e479e6b0bfbc1c0477c2b2dccfdc90d93b73b72f7473c362cb5d0cbf2d9222e4"
+      }
+    ],
+    "rear_difference": 0.717112350121313,
+    "seed": 13867443743934469858
+  },
+  {
+    "identical_steps": 2352,
+    "other_lamp_seed": 7913286086583304897,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.02355997334844062,
+        "offset": -0.31653201971096334,
+        "policy": "phased",
+        "positions": [
+          -1.5416471602993267,
+          -1.5199722362467882
+        ],
+        "state": "0842e894fbea0c0943a41c2d39030224666f43f32b7d83f3a2f8615ce447bfdf"
+      },
+      {
+        "hit": true,
+        "max_error": 0.02655598867620529,
+        "offset": 0.32588273897186787,
+        "policy": "phased",
+        "positions": [
+          -0.8570867359893705,
+          -0.8491164395918496
+        ],
+        "state": "0842e894fbea0c0943a41c2d39030224666f43f32b7d83f3a2f8615ce447bfdf"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3439612643916492,
+        "offset": -0.31653201971096334,
+        "policy": "no_lamp",
+        "positions": [
+          -1.1884677302817548,
+          -1.1741259225592369
+        ],
+        "state": "0842e894fbea0c0943a41c2d39030224666f43f32b7d83f3a2f8615ce447bfdf"
+      }
+    ],
+    "rear_difference": 0.6708557966549387,
+    "seed": 7913286086583304895
+  },
+  {
+    "identical_steps": 2535,
+    "other_lamp_seed": 12506521394402708246,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.019496641619036137,
+        "offset": 0.3299293936574699,
+        "policy": "phased",
+        "positions": [
+          -0.8523242797187074,
+          -0.8425463374690648
+        ],
+        "state": "4daba0b4f975e46a70fc3939b0428027310f0c2d6b3ba45aadfe8552ca76dfe0"
+      },
+      {
+        "hit": true,
+        "max_error": 0.017828211456182685,
+        "offset": -0.3304410817281574,
+        "policy": "phased",
+        "positions": [
+          -1.540241665929911,
+          -1.5186925925325867
+        ],
+        "state": "4daba0b4f975e46a70fc3939b0428027310f0c2d6b3ba45aadfe8552ca76dfe0"
+      },
+      {
+        "hit": false,
+        "max_error": 0.33588455655725974,
+        "offset": 0.3299293936574699,
+        "policy": "no_lamp",
+        "positions": [
+          -1.1979275356453607,
+          -1.182145604351506
+        ],
+        "state": "4daba0b4f975e46a70fc3939b0428027310f0c2d6b3ba45aadfe8552ca76dfe0"
+      }
+    ],
+    "rear_difference": 0.6761462550635219,
+    "seed": 12506521394402708244
+  },
+  {
+    "identical_steps": 2313,
+    "other_lamp_seed": 531898157195566562,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.007385424784072614,
+        "offset": -0.3366004138301933,
+        "policy": "phased",
+        "positions": [
+          0.8790600940324362,
+          0.8707790836470575
+        ],
+        "state": "67af114a1664cc0671ff9e5a97986648e6a96219be5b77748c8cce415f720353"
+      },
+      {
+        "hit": true,
+        "max_error": 0.02932306708068394,
+        "offset": 0.3242303050080177,
+        "policy": "phased",
+        "positions": [
+          1.5618284551672585,
+          1.540261764022305
+        ],
+        "state": "67af114a1664cc0671ff9e5a97986648e6a96219be5b77748c8cce415f720353"
+      },
+      {
+        "hit": false,
+        "max_error": 0.34533372598611184,
+        "offset": -0.3366004138301933,
+        "policy": "no_lamp",
+        "positions": [
+          1.2170083952344755,
+          1.2007148589611178
+        ],
+        "state": "67af114a1664cc0671ff9e5a97986648e6a96219be5b77748c8cce415f720353"
+      }
+    ],
+    "rear_difference": 0.6694826803752476,
+    "seed": 531898157195566559
+  },
+  {
+    "identical_steps": 2282,
+    "other_lamp_seed": 1883870778735330168,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.021204253271698725,
+        "offset": -0.32573157560039234,
+        "policy": "phased",
+        "positions": [
+          0.8634479593454835,
+          0.8564853286338178
+        ],
+        "state": "b5b3384514c4b488b251a19511b2c8110f4c281cec020aaf61a6d0a04c328e05"
+      },
+      {
+        "hit": true,
+        "max_error": 0.05515639569905728,
+        "offset": 0.33944612095641835,
+        "policy": "phased",
+        "positions": [
+          1.5980236741613845,
+          1.5772752526721883
+        ],
+        "state": "b5b3384514c4b488b251a19511b2c8110f4c281cec020aaf61a6d0a04c328e05"
+      },
+      {
+        "hit": false,
+        "max_error": 0.3996882228857589,
+        "offset": -0.32573157560039234,
+        "policy": "no_lamp",
+        "positions": [
+          1.2773778047912754,
+          1.2604879610509476
+        ],
+        "state": "b5b3384514c4b488b251a19511b2c8110f4c281cec020aaf61a6d0a04c328e05"
+      }
+    ],
+    "rear_difference": 0.7207899240383705,
+    "seed": 1883870778735330161
+  },
+  {
+    "identical_steps": 2344,
+    "other_lamp_seed": 10761083912565306174,
+    "outcomes": [
+      {
+        "hit": true,
+        "max_error": 0.05084089929988406,
+        "offset": 0.3222847206534058,
+        "policy": "phased",
+        "positions": [
+          1.518643116518799,
+          1.5005342927069136
+        ],
+        "state": "71744817d7084fff00b5db65f604c0cc102091e8bb690517c22a15ac0bd6b31d"
+      },
+      {
+        "hit": true,
+        "max_error": 0.03393849165077201,
+        "offset": -0.34931069621933075,
+        "policy": "phased",
+        "positions": [
+          0.854049390996943,
+          0.8458412834832891
+        ],
+        "state": "71744817d7084fff00b5db65f604c0cc102091e8bb690517c22a15ac0bd6b31d"
+      },
+      {
+        "hit": false,
+        "max_error": 0.32874154080600765,
+        "offset": 0.3222847206534058,
+        "policy": "no_lamp",
+        "positions": [
+          1.240568954922553,
+          1.22263365120079
+        ],
+        "state": "71744817d7084fff00b5db65f604c0cc102091e8bb690517c22a15ac0bd6b31d"
+      }
+    ],
+    "rear_difference": 0.6546930092236245,
+    "seed": 10761083912565306173
+  }
+]
