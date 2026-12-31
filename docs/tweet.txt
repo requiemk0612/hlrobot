@@ -1,8 +1,8 @@
-试了下 @Trinkle23897 的 Heuristic Learning，让 G1 在 MuJoCo 里骑了 约 445 米山路🚲
+试了下 @Trinkle23897 的 Heuristic Learning，让 G1 在 MuJoCo 里骑了约 445 米山路🚲
 
 从上车到下车只用一套控制器，没用 RL 和神经网络。
 
-标准组 89/100，压力组 96/100。15 次失败里，13 次栽在单脚骑完后没踩稳踏板🤣
+标准组 89/100，压力组 96/100。15 次失败里有 13 次，都是单脚骑完后没踩稳踏板🤣
 
 G1 模型配置参考了 Thinking Faster
 源码 https://github.com/requiemk0612/hlrobot
