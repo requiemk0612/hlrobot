@@ -14,14 +14,15 @@ import numpy as np
 from PIL import ImageDraw
 
 from hl.experiment import digest, encode, write_json
-from hl.judge import first, longest
+from hl.judge import first, longest, within
 from hl.native import Params
+from hl.scene import RADIUS
 
 from .course import Course
 from .experiment import judged_prefix, read
 from .judge import judge
 from .native import Gains, simulate
-from .render import font, render_frames
+from .render import mixed_label, render_frames
 from .rules import R
 
 
@@ -54,6 +55,7 @@ def inspect(folder, index, output, policy=None):
         "fall": "摔倒",
         "recovery": "双脚连续接踏不足 3 秒",
         "one_foot": "单脚动作未达标",
+        "speed": "高速不足 5 秒",
         "collision": "侵入障碍物",
         "wrong_pad": "未压中指定感应垫",
     }.get(reason, reason)
@@ -86,6 +88,57 @@ def inspect(folder, index, output, policy=None):
         start = max(0, first(t.mode == 2) - 450)
         end = min(end, first(t.mode == 3) + 650)
         t = t[:end]
+        free = (
+            within(t.station, np.array(R.trick) + s.final)
+            & (t.frontwheel > 0)
+            & (t.backwheel > 0)
+            & (t.along >= R.trick_speed)
+            & (abs(t.roll) <= R.trick_roll)
+            & (t.rp == 0)
+            & (t.rc >= R.free_height)
+            & (t.rg >= R.free_distance)
+        )
+        info["longest_free"] = longest(free)
+        n = round(R.one_foot / R.dt)
+
+        def sliding_sum(values):
+            sums = np.r_[0, np.cumsum(values)]
+            return sums[n:] - sums[:-n]
+
+        eligible = (
+            (sliding_sum(free) == n)
+            & (sliding_sum(t.lp > 0) >= n * R.loaded_fraction)
+            & (sliding_sum(t.cadence) * R.dt >= R.single_turns * 2 * np.pi)
+        )
+        work = sliding_sum(t.lw)
+        info["max_eligible_work"] = (
+            float(max(work[eligible])) if eligible.any() else None
+        )
+        count = np.arange(end) + 1
+        continuous = (count - np.maximum.accumulate(np.where(free, 0, count))) * R.dt
+    elif reason == "speed":
+        start = max(0, first(t.station >= R.level[0]) - 200)
+        speed = t.along
+        slip = np.maximum(abs(t.rear * RADIUS - speed), abs(t.front * RADIUS - speed))
+        flags = {
+            "in_section": within(t.station, R.level),
+            "enough_speed": speed >= R.speed,
+            "no_slip": slip <= R.slip_limit * speed,
+            "working": (t.lp + t.rp > 0) & (t.cadence >= R.cadence_min),
+            "loaded": (t.frontwheel > 0) & (t.backwheel > 0),
+        }
+        good = np.logical_and.reduce(list(flags.values()))
+        assert longest(good) == actual["fast"]
+        count = np.arange(end) + 1
+        continuous = (count - np.maximum.accumulate(np.where(good, 0, count))) * R.dt
+        info["longest_fast"] = actual["fast"]
+        info["interruptions"] = [
+            {
+                "time": float(t.time[j]),
+                "violations": [k for k, v in flags.items() if not v[j]],
+            }
+            for j in np.flatnonzero(good[:-1] & ~good[1:]) + 1
+        ]
     else:
         start = max(0, end - 5000)
     diagnostics = []
@@ -116,14 +169,14 @@ def inspect(folder, index, output, policy=None):
                 show = f"侧倾 {np.degrees(a.roll):+.1f}°"
                 if reason == "recovery":
                     show = f"连续接踏 {continuous[i]:.3f} s"
+                elif reason == "speed":
+                    show = f"连续高速 {continuous[i]:.3f} s"
+                elif reason == "one_foot":
+                    show = f"连续离踏 {continuous[i]:.3f} s"
                 ui = ImageDraw.Draw(frame, "RGBA")
                 ui.rounded_rectangle((20, 67, 495, 109), 10, fill=(57, 19, 10, 223))
-                ui.text(
-                    (34, 88),
-                    f"失败回放   {cause}    /    {show}",
-                    fill="#ffc185",
-                    font=font("zh", 18),
-                    anchor="lm",
+                mixed_label(
+                    ui, (34, 88), f"失败回放   {cause}    /    {show}", "#ffc185", 18
                 )
                 pipe.send(frame.tobytes())
                 diagnostics.append(

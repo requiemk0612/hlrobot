@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -130,6 +131,21 @@ def font(kind, size):
         if (folder / file).exists()
         else ImageFont.load_default(size)
     )
+
+
+def mixed_label(draw, xy, message, color, size, anchor="lm"):
+    """Droid Sans Fallback omits Latin letters, digits and most SI symbols."""
+    runs = []
+    for latin, group in groupby(message, lambda c: ord(c) < 256):
+        face = font("bold" if latin else "zh", round(size * 0.92) if latin else size)
+        chunk = "".join(group)
+        runs.append((face, chunk, draw.textlength(chunk, font=face)))
+    x, y = xy
+    if anchor == "rm":
+        x -= sum(run[2] for run in runs)
+    for face, chunk, width in runs:
+        draw.text((x, y), chunk, fill=color, font=face, anchor="lm")
+        x += width
 
 
 INK = (9, 26, 33, 222)

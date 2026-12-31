@@ -1,0 +1,1874 @@
+{
+  "original": "dac750f0f17eb2cbdb8699347300b1cd127cfe1fa5bbfaa0e36117171b1f28cf",
+  "rows": [
+    {
+      "active": 0.9979218160979854,
+      "barrier_positions": [
+        1.570705615851249,
+        -0.42868028359631427,
+        -1.6552794767591277,
+        0.8032124135733889,
+        1.5448519396525164
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.223,
+          "peak_fork": 7.673552321019361,
+          "speed": 1.9758776401723026,
+          "yaw": 123.48275126350775
+        },
+        {
+          "fork_seconds": 9.182,
+          "peak_fork": 7.6811234228089225,
+          "speed": 1.971020646449266,
+          "yaw": 123.1935094045596
+        }
+      ],
+      "brake_work": 300.07869355073785,
+      "clearance": 0.3536992213487923,
+      "difficulty": "hard",
+      "distance": 445.9261851815667,
+      "fast": 5.674,
+      "final_speed": 0.004006745073307139,
+      "gate_clearance": 0.8065495436402392,
+      "gates": 12,
+      "index": 7,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2735682253090401,
+      "min_joint_margin": 0.010618147745949214,
+      "narrow_clearance": 0.27353746077840596,
+      "pads": [
+        {
+          "errors": [
+            0.008606839558613855,
+            -0.01424937318725128
+          ],
+          "loads": [
+            189.913439003692,
+            265.45749862369235
+          ]
+        },
+        {
+          "errors": [
+            -0.06200098879867039,
+            -0.03923852141268852
+          ],
+          "loads": [
+            194.75825652098922,
+            257.64664082867563
+          ]
+        },
+        {
+          "errors": [
+            0.02292961851068709,
+            0.0011629503245560446
+          ],
+          "loads": [
+            192.62964034189997,
+            255.5990897675497
+          ]
+        }
+      ],
+      "peak_roll": 0.04848516384358114,
+      "peak_speed": 6.603816727660682,
+      "phase_times": {
+        "avoid": 89.964,
+        "course": 151.18,
+        "disturbance": 99.978,
+        "hill": 107.9,
+        "mount": 7.709,
+        "signals": 89.566,
+        "speed": 24.002,
+        "step": 115.345,
+        "stop": 171.755,
+        "trick": 149.771,
+        "turn1": 46.229,
+        "turn2": 136.318
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": -2.3848552875666273,
+          "peak_offset": 0.14625517135934615,
+          "peak_roll": 0.0010403795736413331,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.13714391438496,
+          "peak_offset": 0.1790955995060135,
+          "peak_roll": 0.0008667963842082766,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.839,
+      "seconds": 171.756,
+      "seed": 8518794022065328075,
+      "single_duration": 3.516,
+      "single_work": 42.154302447385156,
+      "stand": 56.244,
+      "state": "7efdf11009b7ec0eb36b601388c196e2cb729e8fd485f2c13e2889a56e7ea64a",
+      "step_load_seconds": [
+        1.622,
+        2.141
+      ],
+      "success": true,
+      "turns": 126.0677444902967,
+      "work": 1282.216774299607
+    },
+    {
+      "active": 0.997893263293578,
+      "barrier_positions": [
+        -1.4705130211893236,
+        0.8144937560951063,
+        1.6405284005005576,
+        0.7217533068210245,
+        -1.5002929896709005
+      ],
+      "bends": [
+        {
+          "fork_seconds": 8.855,
+          "peak_fork": 8.647093409075502,
+          "speed": 1.9555669744257096,
+          "yaw": 129.42125198505266
+        },
+        {
+          "fork_seconds": 9.006,
+          "peak_fork": 8.8635071337842,
+          "speed": 1.8920012538916968,
+          "yaw": 129.17102523632752
+        }
+      ],
+      "brake_work": 272.6870826523693,
+      "clearance": 0.34237550735747746,
+      "difficulty": "hard",
+      "distance": 442.4713972613557,
+      "fast": 5.7330000000000005,
+      "final_speed": -0.00058190923706462,
+      "gate_clearance": 0.45692409666075373,
+      "gates": 12,
+      "index": 9,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.27524692613973095,
+      "min_joint_margin": 0.01059649355921971,
+      "narrow_clearance": 0.28160227270183424,
+      "pads": [
+        {
+          "errors": [
+            -0.005936077663433403,
+            0.01600917808513813
+          ],
+          "loads": [
+            193.18802515170947,
+            278.4060845595832
+          ]
+        },
+        {
+          "errors": [
+            0.09542486649566978,
+            0.07581470576543586
+          ],
+          "loads": [
+            190.31881738727023,
+            259.054706716616
+          ]
+        },
+        {
+          "errors": [
+            -0.020423459389886878,
+            0.00023067687540878623
+          ],
+          "loads": [
+            180.31849667411046,
+            251.94108885901767
+          ]
+        }
+      ],
+      "peak_roll": 0.05717218320702147,
+      "peak_speed": 6.627924399884938,
+      "phase_times": {
+        "avoid": 89.919,
+        "course": 150.242,
+        "disturbance": 99.834,
+        "hill": 107.657,
+        "mount": 7.53,
+        "signals": 89.525,
+        "speed": 23.637,
+        "step": 114.769,
+        "stop": 169.936,
+        "trick": 149.427,
+        "turn1": 45.966,
+        "turn2": 135.53
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 1.969316233697272,
+          "peak_offset": 0.13824344093825222,
+          "peak_roll": 0.00224262103668795,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.6820454623972956,
+          "peak_offset": 0.08837508983624884,
+          "peak_roll": 0.003929562547342365,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 156.279,
+      "seconds": 169.937,
+      "seed": 9563299531499592363,
+      "single_duration": 3.511,
+      "single_work": 42.29176356441827,
+      "stand": 58.063,
+      "state": "9003d0bb4b213f32eaa81549a66f63c846115badad10687358164176f766c234",
+      "step_load_seconds": [
+        1.6360000000000001,
+        1.676
+      ],
+      "success": true,
+      "turns": 125.05968952906315,
+      "work": 1272.9876096392359
+    },
+    {
+      "active": 0.997869723270181,
+      "barrier_positions": [
+        -0.7872683589569835,
+        1.005097004069542,
+        0.8743538118334531,
+        -0.9623703399426657,
+        -0.7820658809515393
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.182,
+          "peak_fork": 8.295340065215896,
+          "speed": 1.9757768302175283,
+          "yaw": 132.11284530204318
+        },
+        {
+          "fork_seconds": 9.856,
+          "peak_fork": 7.553974381302522,
+          "speed": 1.9711917008585222,
+          "yaw": 131.88895751717425
+        }
+      ],
+      "brake_work": 267.42653310048377,
+      "clearance": 0.34065877938933115,
+      "difficulty": "hard",
+      "distance": 449.5008900988614,
+      "fast": 5.898,
+      "final_speed": 0.006076007142961158,
+      "gate_clearance": 0.7766945838685823,
+      "gates": 12,
+      "index": 18,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2703256162489235,
+      "min_joint_margin": 0.010445421798819743,
+      "narrow_clearance": 0.31845837639760166,
+      "pads": [
+        {
+          "errors": [
+            0.0405768716680695,
+            0.04980197291229643
+          ],
+          "loads": [
+            186.16342488206496,
+            258.6934673206502
+          ]
+        },
+        {
+          "errors": [
+            -0.04320370795004164,
+            -0.054795017556116765
+          ],
+          "loads": [
+            191.75536844309582,
+            254.64005959979903
+          ]
+        },
+        {
+          "errors": [
+            0.03838633268676428,
+            0.04802135840127897
+          ],
+          "loads": [
+            188.62802213840533,
+            260.30742235836806
+          ]
+        }
+      ],
+      "peak_roll": 0.05552512059834159,
+      "peak_speed": 6.673402478385963,
+      "phase_times": {
+        "avoid": 91.174,
+        "course": 153.628,
+        "disturbance": 99.311,
+        "hill": 109.293,
+        "mount": 9.013,
+        "signals": 90.78,
+        "speed": 24.931,
+        "step": 117.636,
+        "stop": 173.832,
+        "trick": 152.253,
+        "turn1": 47.754,
+        "turn2": 138.535
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.054465087645668,
+          "peak_offset": 0.19393322123385406,
+          "peak_roll": 0.0026843351534532696,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.5751724549523933,
+          "peak_offset": 0.08097063335273043,
+          "peak_roll": 0.005982175830501966,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 159.579,
+      "seconds": 173.833,
+      "seed": 12320213246232857964,
+      "single_duration": 3.493,
+      "single_work": 42.06766627565902,
+      "stand": 54.167,
+      "state": "0499ff4ce50f6a7b092d492eee318934e1e4e01d9373ff889bb73a6a85e147d3",
+      "step_load_seconds": [
+        2.539,
+        2.5460000000000003
+      ],
+      "success": true,
+      "turns": 126.9636954526969,
+      "work": 1287.6188630410074
+    },
+    {
+      "active": 0.9975598395472842,
+      "barrier_positions": [
+        1.5041247443098529,
+        0.229919602998329,
+        -1.5033332347344088,
+        -0.8276053470949134,
+        1.514657984493617
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.753,
+          "peak_fork": 7.6145804266199795,
+          "speed": 1.9766857510311056,
+          "yaw": 129.69886696411896
+        },
+        {
+          "fork_seconds": 9.774000000000001,
+          "peak_fork": 7.607415539469558,
+          "speed": 1.959484018266718,
+          "yaw": 129.46949926852747
+        }
+      ],
+      "brake_work": 282.0154359556152,
+      "clearance": 0.40354409748236103,
+      "difficulty": "hard",
+      "distance": 445.7180889374934,
+      "fast": 5.851,
+      "final_speed": 0.000116259178493147,
+      "gate_clearance": 0.5587658879946088,
+      "gates": 12,
+      "index": 22,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.27406696642247963,
+      "min_joint_margin": 0.010299400289850325,
+      "narrow_clearance": 0.3105581816201164,
+      "pads": [
+        {
+          "errors": [
+            0.019986122768724024,
+            -0.0012492971228120764
+          ],
+          "loads": [
+            200.8170822709755,
+            270.3172698724013
+          ]
+        },
+        {
+          "errors": [
+            0.03287480157791817,
+            0.05161728810633265
+          ],
+          "loads": [
+            175.84936217218112,
+            259.0615234768671
+          ]
+        },
+        {
+          "errors": [
+            0.014455803467267825,
+            -0.005479431679013547
+          ],
+          "loads": [
+            198.77974177767356,
+            258.38351818893256
+          ]
+        }
+      ],
+      "peak_roll": 0.07740886669754492,
+      "peak_speed": 6.648779608169065,
+      "phase_times": {
+        "avoid": 90.901,
+        "course": 151.593,
+        "disturbance": 100.535,
+        "hill": 108.266,
+        "mount": 9.272,
+        "signals": 90.502,
+        "speed": 25.155,
+        "step": 116.322,
+        "stop": 172.537,
+        "trick": 150.143,
+        "turn1": 46.989,
+        "turn2": 137.013
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.4384427274722613,
+          "peak_offset": 0.08119248904811241,
+          "peak_roll": 0.006801856174558279,
+          "seconds": 0.5
+        },
+        {
+          "impulse": -2.494472942208153,
+          "peak_offset": 0.0634823591187824,
+          "peak_roll": 0.0021117731849754815,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.633,
+      "seconds": 172.538,
+      "seed": 9960653938081347965,
+      "single_duration": 3.485,
+      "single_work": 42.260057636500214,
+      "stand": 55.462,
+      "state": "39475ea34640699593cd223a0f3ab9d18087cc8a097030be37a37acbd7ab6e7e",
+      "step_load_seconds": [
+        2.341,
+        2.015
+      ],
+      "success": true,
+      "turns": 125.95160030479452,
+      "work": 1292.2614229032968
+    },
+    {
+      "active": 0.9977405397980907,
+      "barrier_positions": [
+        -1.5849591739467606,
+        -1.0983066424566035,
+        1.5360681888052259,
+        0.3977843492791481,
+        -1.4339986797407813
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.292,
+          "peak_fork": 8.404516882104678,
+          "speed": 1.9595405231386689,
+          "yaw": 132.9836187878964
+        },
+        {
+          "fork_seconds": 9.549,
+          "peak_fork": 8.025451030807702,
+          "speed": 1.9456988446490182,
+          "yaw": 131.8472872259061
+        }
+      ],
+      "brake_work": 259.1061824643898,
+      "clearance": 0.40926650511386353,
+      "difficulty": "hard",
+      "distance": 446.0905098968955,
+      "fast": 5.73,
+      "final_speed": -0.0013778972757353745,
+      "gate_clearance": 0.7140116223224685,
+      "gates": 12,
+      "index": 32,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2724085693095747,
+      "min_joint_margin": 0.009986243795593042,
+      "narrow_clearance": 0.2992734115417601,
+      "pads": [
+        {
+          "errors": [
+            -0.018552265054383732,
+            0.003159224194061394
+          ],
+          "loads": [
+            197.4951352661227,
+            275.3772899634215
+          ]
+        },
+        {
+          "errors": [
+            -0.00022531110859036474,
+            -0.021188253955713776
+          ],
+          "loads": [
+            191.24696383476183,
+            255.86201511830768
+          ]
+        },
+        {
+          "errors": [
+            -0.0008648667616881767,
+            0.01876461293159304
+          ],
+          "loads": [
+            175.78964396080067,
+            262.6377908422553
+          ]
+        }
+      ],
+      "peak_roll": 0.05666490943683535,
+      "peak_speed": 6.664336835852947,
+      "phase_times": {
+        "avoid": 89.371,
+        "course": 151.783,
+        "disturbance": 97.797,
+        "hill": 107.334,
+        "mount": 7.165,
+        "signals": 88.976,
+        "speed": 23.229,
+        "step": 114.94,
+        "stop": 171.459,
+        "trick": 150.5,
+        "turn1": 45.644,
+        "turn2": 136.521
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 2.8804150255548175,
+          "peak_offset": 0.09913006232010832,
+          "peak_roll": 0.00466812498223785,
+          "seconds": 0.5
+        },
+        {
+          "impulse": -3.5490021694499108,
+          "peak_offset": 0.053981668161464894,
+          "peak_roll": 0.004202134014291376,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.415,
+      "seconds": 171.46,
+      "seed": 541043225420045200,
+      "single_duration": 3.5060000000000002,
+      "single_work": 42.31504741084076,
+      "stand": 56.54,
+      "state": "bc71061424408965512e18e62de0cb93855ea46ea50a6a39c3efedcc522cdb8f",
+      "step_load_seconds": [
+        2.313,
+        2.311
+      ],
+      "success": true,
+      "turns": 126.03193827511903,
+      "work": 1284.3808572784476
+    },
+    {
+      "active": 0.998227809544907,
+      "barrier_positions": [
+        1.5267018472341785,
+        0.004578619663149006,
+        -1.5023118633527703,
+        -0.28591831976724247,
+        1.5012129413627036
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.779,
+          "peak_fork": 7.540239814233595,
+          "speed": 1.9813066599082245,
+          "yaw": 129.97675587877723
+        },
+        {
+          "fork_seconds": 9.344,
+          "peak_fork": 7.846658937197905,
+          "speed": 1.9792642539112937,
+          "yaw": 128.71567459501293
+        }
+      ],
+      "brake_work": 273.9851922179937,
+      "clearance": 0.3949828541572011,
+      "difficulty": "hard",
+      "distance": 445.9669969246427,
+      "fast": 5.713,
+      "final_speed": -0.0017412763409818041,
+      "gate_clearance": 0.5915200002078912,
+      "gates": 12,
+      "index": 35,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2911203199101889,
+      "min_joint_margin": 0.010536671784950935,
+      "narrow_clearance": 0.31680660096217594,
+      "pads": [
+        {
+          "errors": [
+            0.017604143652205972,
+            -0.004585950683425932
+          ],
+          "loads": [
+            176.54480391558843,
+            259.2954607326407
+          ]
+        },
+        {
+          "errors": [
+            0.02731913106396955,
+            0.0473392300372244
+          ],
+          "loads": [
+            191.66601204812994,
+            270.9624230765923
+          ]
+        },
+        {
+          "errors": [
+            0.009140034427437327,
+            -0.011569281084685856
+          ],
+          "loads": [
+            193.36073330267754,
+            261.75152587738853
+          ]
+        }
+      ],
+      "peak_roll": 0.09488768502924523,
+      "peak_speed": 6.661933719749061,
+      "phase_times": {
+        "avoid": 90.576,
+        "course": 150.963,
+        "disturbance": 100.084,
+        "hill": 108.232,
+        "mount": 8.02,
+        "signals": 90.179,
+        "speed": 24.636,
+        "step": 115.979,
+        "stop": 172.241,
+        "trick": 150.3,
+        "turn1": 46.685,
+        "turn2": 136.486
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.567309702272573,
+          "peak_offset": 0.0858857157936477,
+          "peak_roll": 0.003341645996025552,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.922235532844123,
+          "peak_offset": 0.059698622788434755,
+          "peak_roll": 0.0020021187301706264,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.22,
+      "seconds": 172.242,
+      "seed": 6972592817328626967,
+      "single_duration": 3.486,
+      "single_work": 42.06619307778595,
+      "stand": 55.758,
+      "state": "94ad370606f7f81defe615a2a4c0c230edf494c054de36744836e4ca3a00d54e",
+      "step_load_seconds": [
+        2.129,
+        2.593
+      ],
+      "success": true,
+      "turns": 126.02733721776214,
+      "work": 1277.1242153210308
+    },
+    {
+      "active": 0.9974466838282999,
+      "barrier_positions": [
+        -1.531516917216063,
+        -0.9603538443131181,
+        1.4729518832369406,
+        0.6769115074123594,
+        -1.474449166641541
+      ],
+      "bends": [
+        {
+          "fork_seconds": 8.988,
+          "peak_fork": 8.867427780756127,
+          "speed": 1.9212325917276463,
+          "yaw": 130.90610362754063
+        },
+        {
+          "fork_seconds": 8.925,
+          "peak_fork": 8.486195060624498,
+          "speed": 1.970789649452692,
+          "yaw": 130.52490895292252
+        }
+      ],
+      "brake_work": 313.72411213228634,
+      "clearance": 0.4096194528952368,
+      "difficulty": "hard",
+      "distance": 445.69263373649767,
+      "fast": 5.774,
+      "final_speed": 0.0017959879198275485,
+      "gate_clearance": 0.736407165976312,
+      "gates": 12,
+      "index": 38,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.27198307271521915,
+      "min_joint_margin": 0.011024310577136931,
+      "narrow_clearance": 0.2884722731800431,
+      "pads": [
+        {
+          "errors": [
+            -0.013692923790000089,
+            0.008475996237750083
+          ],
+          "loads": [
+            204.78298519368724,
+            240.91729098118
+          ]
+        },
+        {
+          "errors": [
+            0.025821849658695772,
+            0.00562284271948893
+          ],
+          "loads": [
+            184.41293970151176,
+            259.07692250788426
+          ]
+        },
+        {
+          "errors": [
+            -0.02481668358607575,
+            -0.004534331066950836
+          ],
+          "loads": [
+            193.1113931779131,
+            262.51169130087766
+          ]
+        }
+      ],
+      "peak_roll": 0.06863070927967414,
+      "peak_speed": 6.619981309186368,
+      "phase_times": {
+        "avoid": 91.161,
+        "course": 151.841,
+        "disturbance": 99.827,
+        "hill": 108.722,
+        "mount": 9.29,
+        "signals": 90.763,
+        "speed": 24.867,
+        "step": 115.919,
+        "stop": 171.903,
+        "trick": 149.858,
+        "turn1": 47.446,
+        "turn2": 136.596
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": -3.316284387700595,
+          "peak_offset": 0.1912811514946796,
+          "peak_roll": 0.007565730677434096,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.531837527145708,
+          "peak_offset": 0.1524833635306021,
+          "peak_roll": 0.004106582459966156,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 158.171,
+      "seconds": 171.904,
+      "seed": 1948139867331373403,
+      "single_duration": 3.495,
+      "single_work": 42.37647063941049,
+      "stand": 56.096000000000004,
+      "state": "9cee9925666ebeb7c329ea9e4fa1d2e63f6976257ec4e50c2b5fd083761ff9ce",
+      "step_load_seconds": [
+        2.169,
+        1.732
+      ],
+      "success": true,
+      "turns": 125.96438611053203,
+      "work": 1292.0609443321027
+    },
+    {
+      "active": 0.9983015506980213,
+      "barrier_positions": [
+        -1.5546009603373936,
+        0.9805524543363549,
+        1.4965973346271446,
+        -1.0166402297039028,
+        -1.575624054546665
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.705,
+          "peak_fork": 7.630819347408411,
+          "speed": 1.9857896849666004,
+          "yaw": 129.29678161672265
+        },
+        {
+          "fork_seconds": 9.558,
+          "peak_fork": 7.744784543484719,
+          "speed": 1.9500597835520803,
+          "yaw": 129.72723835323495
+        }
+      ],
+      "brake_work": 301.3985818110184,
+      "clearance": 0.4133657388107744,
+      "difficulty": "hard",
+      "distance": 449.00471886859617,
+      "fast": 5.947,
+      "final_speed": -1.801862325301855e-05,
+      "gate_clearance": 0.6062386135221604,
+      "gates": 12,
+      "index": 41,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.27295796816296225,
+      "min_joint_margin": 0.011320846872132861,
+      "narrow_clearance": 0.2855692519893369,
+      "pads": [
+        {
+          "errors": [
+            0.006266182403958764,
+            0.026676690076785026
+          ],
+          "loads": [
+            198.16101695326586,
+            290.1556435149627
+          ]
+        },
+        {
+          "errors": [
+            0.00956160950129381,
+            -0.010296162029487688
+          ],
+          "loads": [
+            193.9704757348257,
+            258.5135137484532
+          ]
+        },
+        {
+          "errors": [
+            -0.029275942795090437,
+            -0.00692782780601614
+          ],
+          "loads": [
+            190.31789066728933,
+            257.0815265203398
+          ]
+        }
+      ],
+      "peak_roll": 0.09934865114240282,
+      "peak_speed": 6.665632706032401,
+      "phase_times": {
+        "avoid": 90.145,
+        "course": 151.575,
+        "disturbance": 98.533,
+        "hill": 107.787,
+        "mount": 8.187,
+        "signals": 89.747,
+        "speed": 24.155,
+        "step": 115.799,
+        "stop": 173.803,
+        "trick": 150.483,
+        "turn1": 46.402,
+        "turn2": 136.87
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": -3.065481231199456,
+          "peak_offset": 0.17524241037105767,
+          "peak_roll": 0.0055101698723072695,
+          "seconds": 0.5
+        },
+        {
+          "impulse": -2.5784841354147847,
+          "peak_offset": 0.14572560652797223,
+          "peak_roll": 0.0009120843581429696,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 158.547,
+      "seconds": 173.804,
+      "seed": 398328568925884007,
+      "single_duration": 3.395,
+      "single_work": 42.21361825418735,
+      "stand": 54.196,
+      "state": "f53c9023d23abcbf50a6fb89baae3b3fcf023843ab22b8ed180bbc6fc8cd66af",
+      "step_load_seconds": [
+        2.223,
+        2.219
+      ],
+      "success": true,
+      "turns": 127.00078217786093,
+      "work": 1288.4777986232905
+    },
+    {
+      "active": 0.9974743619988621,
+      "barrier_positions": [
+        1.57430756796581,
+        0.4763608435167447,
+        -1.4881883387793913,
+        -0.4507359140384057,
+        1.483473589908139
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.370000000000001,
+          "peak_fork": 8.02741612201665,
+          "speed": 1.980838536766976,
+          "yaw": 129.0908766175679
+        },
+        {
+          "fork_seconds": 9.841000000000001,
+          "peak_fork": 7.54951474658601,
+          "speed": 1.9472979131723767,
+          "yaw": 129.21641172572015
+        }
+      ],
+      "brake_work": 282.2331077863719,
+      "clearance": 0.3888740514754369,
+      "difficulty": "hard",
+      "distance": 445.6704690779518,
+      "fast": 5.769,
+      "final_speed": 0.0011134114697149045,
+      "gate_clearance": 0.7167809052366891,
+      "gates": 12,
+      "index": 43,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2721664291447309,
+      "min_joint_margin": 0.009490692721067562,
+      "narrow_clearance": 0.28387278775713043,
+      "pads": [
+        {
+          "errors": [
+            0.021519638129625318,
+            -0.0020535020878552634
+          ],
+          "loads": [
+            192.4045906435997,
+            207.4413988351873
+          ]
+        },
+        {
+          "errors": [
+            0.08977255089615782,
+            0.10526315504483824
+          ],
+          "loads": [
+            190.19672766917506,
+            282.57138424455695
+          ]
+        },
+        {
+          "errors": [
+            0.016254354067805732,
+            -0.004711254920262364
+          ],
+          "loads": [
+            185.17734901570822,
+            269.04789100473715
+          ]
+        }
+      ],
+      "peak_roll": 0.05524341839184477,
+      "peak_speed": 6.608808318386482,
+      "phase_times": {
+        "avoid": 90.242,
+        "course": 152.672,
+        "disturbance": 98.402,
+        "hill": 108.069,
+        "mount": 9.669,
+        "signals": 89.845,
+        "speed": 25.297,
+        "step": 115.79,
+        "stop": 172.434,
+        "trick": 150.846,
+        "turn1": 46.598,
+        "turn2": 137.562
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.2057721210022496,
+          "peak_offset": 0.18007882356448449,
+          "peak_roll": 0.0024303811722190317,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.7999181077496798,
+          "peak_offset": 0.14513558317836017,
+          "peak_roll": 0.002198300059676075,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 158.471,
+      "seconds": 172.435,
+      "seed": 8943791591214004514,
+      "single_duration": 3.387,
+      "single_work": 42.18728742092248,
+      "stand": 55.565,
+      "state": "6b39af7c68115b453db48342e4ecb973b79284a5c9315a85aff1fdc57daf351a",
+      "step_load_seconds": [
+        2.326,
+        2.344
+      ],
+      "success": true,
+      "turns": 125.9582855040634,
+      "work": 1290.0963829511961
+    },
+    {
+      "active": 0.9985539542714235,
+      "barrier_positions": [
+        -1.5368846825636693,
+        1.262872494494153,
+        1.5141962369307373,
+        -1.0463590115532593,
+        -1.5863686416671898
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.396,
+          "peak_fork": 7.407794083296572,
+          "speed": 1.9864283305099748,
+          "yaw": 123.219854324697
+        },
+        {
+          "fork_seconds": 9.225,
+          "peak_fork": 7.597900999177546,
+          "speed": 1.9766280001198484,
+          "yaw": 123.58624671246622
+        }
+      ],
+      "brake_work": 280.1105498925192,
+      "clearance": 0.3905360939366761,
+      "difficulty": "hard",
+      "distance": 445.33276150897524,
+      "fast": 5.801,
+      "final_speed": 0.0031525316979665154,
+      "gate_clearance": 0.7008684615100109,
+      "gates": 12,
+      "index": 69,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2748509266164362,
+      "min_joint_margin": 0.01000527030601861,
+      "narrow_clearance": 0.31377949196553645,
+      "pads": [
+        {
+          "errors": [
+            -0.0016135457910131934,
+            0.020713870700492965
+          ],
+          "loads": [
+            195.0024785460014,
+            250.74628978714367
+          ]
+        },
+        {
+          "errors": [
+            0.03668845240437968,
+            0.015755706378492218
+          ],
+          "loads": [
+            188.65139768367538,
+            220.20613867948882
+          ]
+        },
+        {
+          "errors": [
+            -0.00916717485106322,
+            0.013816107761058016
+          ],
+          "loads": [
+            189.27660576647077,
+            225.86988110119785
+          ]
+        }
+      ],
+      "peak_roll": 0.051518751183973865,
+      "peak_speed": 6.632619809343958,
+      "phase_times": {
+        "avoid": 89.959,
+        "course": 150.89,
+        "disturbance": 98.578,
+        "hill": 107.722,
+        "mount": 9.158,
+        "signals": 89.562,
+        "speed": 24.49,
+        "step": 115.598,
+        "stop": 171.153,
+        "trick": 149.371,
+        "turn1": 46.175,
+        "turn2": 136.078
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.823099497046757,
+          "peak_offset": 0.17843759968112627,
+          "peak_roll": 0.006816083810227327,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 2.027849860689641,
+          "peak_offset": 0.1360617698763567,
+          "peak_roll": 0.003208767593041047,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.26,
+      "seconds": 171.154,
+      "seed": 11695906159895553867,
+      "single_duration": 3.382,
+      "single_work": 42.32083909492593,
+      "stand": 56.846000000000004,
+      "state": "efaacc7a468566cce4e1d0ae79075cb02ae4fe1eeb066df5eef64146e93b0e1c",
+      "step_load_seconds": [
+        2.114,
+        2.566
+      ],
+      "success": true,
+      "turns": 125.96043001583158,
+      "work": 1282.1710071438326
+    },
+    {
+      "active": 0.9978800557880055,
+      "barrier_positions": [
+        -1.4631051399074084,
+        0.2960510473383981,
+        1.4715264813483624,
+        -1.073151907052594,
+        -1.597111438476138
+      ],
+      "bends": [
+        {
+          "fork_seconds": 8.407,
+          "peak_fork": 8.360460027343661,
+          "speed": 1.974892702476916,
+          "yaw": 120.00213065139573
+        },
+        {
+          "fork_seconds": 9.057,
+          "peak_fork": 7.978810591646954,
+          "speed": 1.9047339758099242,
+          "yaw": 119.74975132659029
+        }
+      ],
+      "brake_work": 297.6046388054908,
+      "clearance": 0.3810895107419288,
+      "difficulty": "moderate",
+      "distance": 442.2142252483648,
+      "fast": 5.783,
+      "final_speed": -0.0013252497021729703,
+      "gate_clearance": 0.570073406696663,
+      "gates": 12,
+      "index": 74,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.27418830928210264,
+      "min_joint_margin": 0.010079778548525431,
+      "narrow_clearance": 0.32194697798761684,
+      "pads": [
+        {
+          "errors": [
+            -0.004563810606057039,
+            0.016581314935608882
+          ],
+          "loads": [
+            181.15134186501936,
+            237.16897514373372
+          ]
+        },
+        {
+          "errors": [
+            -0.008649120447536296,
+            -0.027772868891085878
+          ],
+          "loads": [
+            191.1715976229139,
+            262.13461618048086
+          ]
+        },
+        {
+          "errors": [
+            -0.03959047682968142,
+            -0.01868381454550383
+          ],
+          "loads": [
+            195.41781756010397,
+            262.34578758405263
+          ]
+        }
+      ],
+      "peak_roll": 0.05614342423803187,
+      "peak_speed": 6.61352176973988,
+      "phase_times": {
+        "avoid": 88.885,
+        "course": 150.602,
+        "disturbance": 99.357,
+        "hill": 106.841,
+        "mount": 8.505,
+        "signals": 88.485,
+        "speed": 24.696,
+        "step": 115.157,
+        "stop": 171.085,
+        "trick": 149.018,
+        "turn1": 45.195,
+        "turn2": 135.622
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": -2.235219212945462,
+          "peak_offset": 0.180125963447532,
+          "peak_roll": 0.0009252308305566701,
+          "seconds": 0.5
+        },
+        {
+          "impulse": -2.2924017080188146,
+          "peak_offset": 0.18355787677492272,
+          "peak_roll": 0.0010548348344711766,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.172,
+      "seconds": 171.086,
+      "seed": 10157940117155841729,
+      "single_duration": 3.535,
+      "single_work": 42.15025284767037,
+      "stand": 56.914,
+      "state": "9a15891146a4f967908b92d5baa858bb633a96c794772c5848373b5127b2cb91",
+      "step_load_seconds": [
+        2.364,
+        1.9020000000000001
+      ],
+      "success": true,
+      "turns": 125.00818167420964,
+      "work": 1270.0637393974375
+    },
+    {
+      "active": 0.9975742874469375,
+      "barrier_positions": [
+        -0.7891726668925979,
+        0.9963686064083163,
+        0.8702631429449255,
+        0.9747123210689337,
+        -0.9498289442663576
+      ],
+      "bends": [
+        {
+          "fork_seconds": 9.251,
+          "peak_fork": 7.542826321888516,
+          "speed": 1.9795611895807186,
+          "yaw": 123.14079707293143
+        },
+        {
+          "fork_seconds": 8.801,
+          "peak_fork": 8.03326966928716,
+          "speed": 1.9557159734460676,
+          "yaw": 122.65473995795266
+        }
+      ],
+      "brake_work": 309.72218596408493,
+      "clearance": 0.349419996561596,
+      "difficulty": "hard",
+      "distance": 445.98860663242317,
+      "fast": 5.726,
+      "final_speed": -0.01004049559943417,
+      "gate_clearance": 0.6451860043932038,
+      "gates": 12,
+      "index": 75,
+      "max_actuator_fraction": 1.0,
+      "max_joint_fraction": 0.2913777575549787,
+      "min_joint_margin": 0.010096678241066803,
+      "narrow_clearance": 0.317026926365312,
+      "pads": [
+        {
+          "errors": [
+            0.02476129470018379,
+            0.032127825401803534
+          ],
+          "loads": [
+            190.99712501448172,
+            262.10300913204486
+          ]
+        },
+        {
+          "errors": [
+            -0.025115352614163977,
+            -0.035501320311277396
+          ],
+          "loads": [
+            189.01260671069923,
+            260.36575288138135
+          ]
+        },
+        {
+          "errors": [
+            -0.036271504126702936,
+            -0.022977259955090423
+          ],
+          "loads": [
+            195.33198406492866,
+            258.82349458880606
+          ]
+        }
+      ],
+      "peak_roll": 0.06736810276247225,
+      "peak_speed": 6.6759192180012965,
+      "phase_times": {
+        "avoid": 90.823,
+        "course": 151.508,
+        "disturbance": 98.819,
+        "hill": 108.177,
+        "mount": 9.03,
+        "signals": 90.428,
+        "speed": 24.661,
+        "step": 116.007,
+        "stop": 172.809,
+        "trick": 149.668,
+        "turn1": 47.061,
+        "turn2": 136.333
+      },
+      "phases": {
+        "avoid": true,
+        "course": true,
+        "disturbance": true,
+        "hill": true,
+        "mount": true,
+        "signals": true,
+        "speed": true,
+        "step": true,
+        "stop": true,
+        "trick": true,
+        "turn1": true,
+        "turn2": true
+      },
+      "policy": "transfer",
+      "pushes": [
+        {
+          "impulse": 3.431819831442855,
+          "peak_offset": 0.18140879720965838,
+          "peak_roll": 0.003934357607834351,
+          "seconds": 0.5
+        },
+        {
+          "impulse": 3.4822905309385463,
+          "peak_offset": 0.06255630461375031,
+          "peak_roll": 0.009777967610322649,
+          "seconds": 0.5
+        }
+      ],
+      "reason": "success",
+      "riding": 157.737,
+      "seconds": 172.81,
+      "seed": 11915608100290113674,
+      "single_duration": 3.516,
+      "single_work": 42.355197155708375,
+      "stand": 55.19,
+      "state": "c7c460bbc32e4a679468eb5eb4bbc0bd199a5538afb7006ba9c6b916e93beccf",
+      "step_load_seconds": [
+        2.665,
+        2.68
+      ],
+      "success": true,
+      "turns": 125.95850140483243,
+      "work": 1287.3232474030144
+    }
+  ],
+  "selection": "retired test2, every failure labelled recovery, development only",
+  "version": {
+    "asset": "cda5236f98383f6fbaa4820c6b18dba892cd087f",
+    "compiler": "15.2.0",
+    "dependencies": {
+      "glfw": "2.11.1",
+      "mujoco": "4.2.0",
+      "mujoco-core": "4.2.0",
+      "mujoco-studio": "4.2.0",
+      "mujoco-studio-wasm": "4.2.0",
+      "numpy": "2.6.0",
+      "pyopengl": "4.0.0",
+      "websockets": "17.4"
+    },
+    "git": "e38b41f0349231561ac6939430ae89d52605ae4e",
+    "mujoco": "4.2.0",
+    "policies": {
+      "transfer": [
+        {
+          "aimPad": 1.0,
+          "anticipate": 1.0,
+          "balance": 0.0,
+          "bank": 1.6,
+          "brakeAt": 60.0,
+          "corner": 1.85,
+          "cross": 0.2,
+          "exitDamping": 0.4,
+          "feed": 1.32,
+          "footBias": 1.5,
+          "holdTime": 3.16,
+          "ledge": 2.15,
+          "preview": 0.45,
+          "returnLead": 0.0,
+          "sensing": 1.0,
+          "supportDamping": 0.5,
+          "sync": 4.35,
+          "traverse": 2.75,
+          "yaw": 0.94
+        },
+        {
+          "back": 0.012,
+          "bank": 2,
+          "bends": 2.95,
+          "boost": 100,
+          "bypass": 0.61,
+          "cruise": 4.1,
+          "damping": 0.24,
+          "drive": 1,
+          "exitLean": 0.35,
+          "exitRate": 0.8,
+          "exitShift": 0.05,
+          "grasp": 10,
+          "hold": 0.8,
+          "kroll": 1,
+          "lean": 0,
+          "liftAdvance": 0.45,
+          "offset": 0.05,
+          "power": 1.27,
+          "preload": 15,
+          "press": 14,
+          "returnPressure": 1.0,
+          "returnSpeed": 4.0,
+          "rise": 0,
+          "shove": 0,
+          "single": 130,
+          "steer": 1,
+          "step": 0.06,
+          "variant": 1
+        }
+      ]
+    },
+    "python": "3.12.16",
+    "rules": {
+      "angle_deg": [
+        110.0,
+        134.0
+      ],
+      "barrier_half": 0.14,
+      "bend_range": [
+        1.85,
+        2.55
+      ],
+      "bend_speed": 1.5,
+      "bins": 16,
+      "brake_travel": 5.0,
+      "brake_work": 60.0,
+      "cadence_min": 1.5,
+      "change_side": 0.55,
+      "control_steps": 2,
+      "course_by": 198.0,
+      "drill_max_offset": 1.2,
+      "drill_min": 74.0,
+      "drill_rolling": [
+        2.6,
+        3.4
+      ],
+      "drill_seconds": 16.0,
+      "drill_turns": 10.0,
+      "drill_work": 600.0,
+      "dt": 0.001,
+      "finish_by": 225.0,
+      "foot_side": 0.035,
+      "force": [
+        12.0,
+        22.0
+      ],
+      "fork_angle": 0.08,
+      "fork_duration": 0.6,
+      "free_distance": 0.11,
+      "free_height": 0.08,
+      "gate_half": 1.25,
+      "gate_jitter": 1.5,
+      "gate_x": [
+        18.0,
+        55.0,
+        92.0,
+        0.5,
+        11.0,
+        141.0,
+        184.0,
+        207.0,
+        0.5,
+        5.0,
+        27.0,
+        56.0
+      ],
+      "grade_range": [
+        0.042,
+        0.065
+      ],
+      "grid_step": 0.05,
+      "grip": [
+        0.6,
+        0.92
+      ],
+      "grip_length": [
+        6.0,
+        14.0
+      ],
+      "grip_x": [
+        31.0,
+        119.0
+      ],
+      "guard": 0.012,
+      "half_width": 2.4,
+      "heading": 0.055,
+      "heading_limit": 0.62,
+      "hill": [
+        144.0,
+        162.0,
+        180.0
+      ],
+      "impulse_time": [
+        0.14,
+        0.19
+      ],
+      "initial_phase": 0.4,
+      "initial_tilt": 0.006,
+      "land_by": 10.0,
+      "land_time": 0.5,
+      "launch_speed": 1.0,
+      "launch_travel": 1.0,
+      "launch_turn": 1.0,
+      "launch_work": 24.0,
+      "level": [
+        35.0,
+        87.0
+      ],
+      "limit_tol": 1e-05,
+      "loaded_fraction": 0.8,
+      "max_backtrack": 0.5,
+      "max_coast": 2.5,
+      "max_premount": 0.6,
+      "max_speed": 9.0,
+      "max_station": 520.0,
+      "middle": 214.0,
+      "min_height": 0.46,
+      "min_turns": 70.0,
+      "mount_by": 17.0,
+      "moving_amplitude": [
+        0.98,
+        1.22
+      ],
+      "moving_hz": [
+        0.125,
+        0.205
+      ],
+      "narrow": [
+        11.0,
+        18.0
+      ],
+      "narrow_half": 0.72,
+      "obstacle_jitter": 0.7,
+      "obstacle_radius": 0.34,
+      "obstacle_x": [
+        29.0,
+        54.0,
+        79.0,
+        104.0,
+        129.0
+      ],
+      "offset": 0.45,
+      "one_foot": 3.0,
+      "parts": 16,
+      "pass_rate": 0.9,
+      "pedal_fraction": 0.7,
+      "push_sites": [
+        [
+          6.0,
+          9.0
+        ],
+        [
+          151.0,
+          157.0
+        ]
+      ],
+      "radius": [
+        7.6,
+        9.4
+      ],
+      "ramp": [
+        4.6,
+        6.2
+      ],
+      "reaction": 2.0,
+      "recover": 3.0,
+      "recovery_by": 4.0,
+      "riser": [
+        191.0,
+        194.0
+      ],
+      "roll_limit": 0.52,
+      "safety_radius": 0.5,
+      "settled": 0.5,
+      "settled_error": 0.55,
+      "settled_heading": 0.14,
+      "settled_roll": 0.1,
+      "sight": 23.0,
+      "single_turns": 1.5,
+      "single_work": 42.0,
+      "slip_limit": 0.22,
+      "spare": 0.12,
+      "speed": 6.0,
+      "speed_by": 40.0,
+      "stand": 3.0,
+      "stand_height": 0.72,
+      "stand_roll": 0.085,
+      "stand_speed": 0.075,
+      "stand_torso": 0.38,
+      "start_side": 0.115,
+      "start_turn": [
+        101.0,
+        105.0
+      ],
+      "start_x": [
+        -0.25,
+        0.25
+      ],
+      "static_center": [
+        1.12,
+        1.27
+      ],
+      "stone_height": [
+        0.035,
+        0.05
+      ],
+      "stone_length": [
+        4.0,
+        5.5
+      ],
+      "stop": [
+        74.0,
+        86.0
+      ],
+      "stop_speed": 0.12,
+      "stopped": 0.3,
+      "stress": 1.6,
+      "stress_force": [
+        23.0,
+        32.0
+      ],
+      "sustain": 5.0,
+      "test_count": 100,
+      "top_time": 0.15,
+      "torso_limit": 0.9,
+      "trick": [
+        22.0,
+        62.0
+      ],
+      "trick_by": 202.0,
+      "trick_roll": 0.16,
+      "trick_speed": 3.5,
+      "wheel_tolerance": 0.012,
+      "window": 1.02,
+      "yaw_change": 90.0
+    },
+    "sources": {
+      "assets/g1/g1.xml": "3c2616550a31f33e84d3c80b8e913ac5618c8888019b0c9490dae93493e647f3",
+      "hl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hl/core.cpp": "a60013a2fccf798a779bffa719f0d7df740dbd5003e01b8104c06e03d334d45f",
+      "hl/experiment.py": "3991d13b8535f557c1845814df1c1973772d5e33e60bbe54b9b93dc9b7592d19",
+      "hl/judge.py": "5cf367c2fede1385629b0939c46e71b730435c7dca8dfa6010bd46cd96ad6fdb",
+      "hl/meshes.py": "bcb62f2ee5847b804482ec25baaf03636298a12e7a882655580d5e450bda0bc1",
+      "hl/native.py": "7be18cd43729085a5fdb55a5e972530888376975e1891666bfc1129cf85fc755",
+      "hl/policy.h": "61cd614fa411b81123d36d26dd87deb26a00691c6289b737944e2c2172ad4a36",
+      "hl/rules.py": "fcc5e539e36d8047aed83d508e8770dd913b73a5d09eede306e461ec99534b44",
+      "hl/scenario.py": "de42af2a6e3631bb980e49cabfc279664774eed8dc8911e35da5008507de4543",
+      "hl/scene.py": "e5f48ce051f09d3a3fd86d0432308f2c50d20fbf1259365009d0c8468bc27115",
+      "requirements.txt": "1cba83cfeb77c50df765618a6e98c57cf4f0b1bdbb5e5ce98cfaf41f620e7274",
+      "trail/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trail/course.py": "5586cb4f18e989d04960afceb9b9e5a832507717237fb768b63d131f7e7d1aca",
+      "trail/experiment.py": "d71286d24441b30c5862b7590c5ae04babfee25c69d4300f4cd8c0ba29cbad10",
+      "trail/judge.py": "11fd09ab56e4309a495bc0c072749c6699bb9a0240a53ac3d1d8944f10e069e3",
+      "trail/native.py": "6d925d853a8b0f3d789ab820cf2e76c463428972e80e4ff93fc12443bea616c9",
+      "trail/policy.h": "5e1aaf8fc93cbc8c1f2d50d1e940f96b5383160ad14b17110fc1d6b2cc15c18b",
+      "trail/rules.py": "3593d8b193fbed17c1d6b3b3a07be7a7d586cd1348e733c8cbd387866dbd8e0f",
+      "trail/signals.py": "eb92b0ea6d45095ceb9dc06d7364759f920fbdf2740050e8bcf7b2b313122e4b",
+      "trail/sim.cpp": "0dc3e62638fd2ec129a62f19ae92671591b8c10e29d1b6e4968ebd699d6cd6ef",
+      "trail/world.py": "e59338bd9662815040fd16d27fb714b7c49fd63f50cdbb5cb98b87e0d47d80f9"
+    }
+  }
+}

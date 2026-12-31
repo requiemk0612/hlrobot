@@ -1,98 +1,78 @@
-# G1 自主骑车 · MuJoCo 与启发式学习
+# G1 山路骑行
 
-一台 29 关节的 Unitree G1 在车旁静止扶车，自己跨上低跨梁自行车，用双脚驱动、双手转向，在约 233 m 的路线上完成持续高速、八门、上下坡、连续弯、窄道、动静障碍与低附着路段。平地特技选择连续单脚驱动并重新接踏，最后反向踩踏制动，下车扶稳 3 秒。每次从头到尾只运行同一个控制器。
+让 Unitree G1 从车旁静止起步，靠双脚蹬踏加速、双手转向，连续骑完约 445 米山路，再刹停、下车、扶稳。整趟只用一套启发式控制器，运行在 MuJoCo 中。
 
-[交互回放与接触记录](media/index.html) · [完整视频](media/ride.mp4) · [实验成绩](docs/measurements.md) · [物理与控制](docs/method.md) · [失败分析与版本选择](docs/experiments.md) · [验收协议](docs/protocol.md) · [来源和许可](docs/sources.md)
+[![G1 骑行仿真短片封面](media/G1-trail.jpg)](media/G1-trail.mp4)
 
-## 验收结果
+[36 秒精华](media/G1-trail.mp4) · [交互回放](media/summit/index.html) · [全程视频](media/summit/ride.mp4) · [逐项成绩](docs/trail-results.md) · [控制原理](docs/trail-method.md) · [判分规则](docs/trail-protocol.md) · [来源和许可](docs/sources.md)
 
-冻结版本 `77d561b` 的 [smooth 控制器](evidence/frozen3.json) 在两组未见场景中均通过预设的 90% 验收线。每组都用独立主种子一次抽取 100 条路线，未剔除失败。前两轮用于开发的结果完整保留，未计入本轮。
+**先看第 16 秒。** 两次用相同的初态、路况和侧推，只把第一组灯从左边换到右边。两条轨迹在亮灯前完全一致，后轮过线位置却相差 **66 厘米**。[训练对照数据](media/summit/choice.json)单独保存。其余镜头都来自标准组第 11 号成功回合，包含两次约 131° 的反向转弯、穿过横移路障和越过 49 毫米直角台阶。短片经过剪辑和变速。[制作说明](docs/video.md)列出镜头和复现命令。
 
-| 场景 | 全程通过 | Wilson 95% 区间 | 常规路线 | 较难路线 | 平均沿路距离 | 平均连续骑行 |
+在本地浏览器打开 `media/summit/index.html`，点击章节或曲线即可查看拐弯时的车头方向、轮胎过坎时的载荷和单脚骑行时的踏板力。离线播放需要保留同目录下的视频。
+
+## 骑完了多少趟
+
+第三轮先在 40 条验证路线上配对比较，再[冻结](trail_evidence/frozen3.json)同一个 `transfer` 控制器，分别抽取两组独立的新路线。**标准组 89/100，未达到预定的 90/100。** 压力组单列。两组的路线、灯序与扰动不同，不能据此判断压力越大越容易通过。
+
+| 组别 | 全程通过 | Wilson 95% 区间 | 普通 | 高难 | 平均沿程距离 | 平均连续骑行 |
 |---|---:|---:|---:|---:|---:|---:|
-| [标准](evidence/test3/summary.json) | **95/100** | 88.8%–97.8% | 41/43 | 54/57 | 232.7 m | 69.10 s |
-| [扩大起步偏差并降低抓地力](evidence/stress3/summary.json) | **94/100** | 87.5%–97.2% | 39/42 | 55/58 | 233.0 m | 69.58 s |
+| [标准组](trail_evidence/test3/results.jsonl) | **89/100** | 81.4%–93.7% | 19/25 | 70/75 | 438.5 m | 154.39 s |
+| [压力组](trail_evidence/stress3/results.jsonl) | **96/100** | 90.2%–98.4% | 27/27 | 69/73 | 443.4 m | 156.92 s |
 
-两组各 100 次完成上车、持续高速、路线与避障。单脚驱动并恢复分别通过 95 次和 97 次。停车下车分别通过 95 次和 94 次。标准组 5 次失败都来自双脚重新接踏后未能连续稳定 3 秒，扩展组有 3 次同类失败和 3 次下车时摔倒。两组均无仿真异常或数值发散。
+弯角至少 122° 或台阶至少 45 mm 归入高难。压力组把起步横向、航向、侧倾和曲柄偏差范围扩大到 1.6 倍，低附着段摩擦系数除以 1.6，侧推从 12–22 N 提至 23–32 N。均值包含失败回合，进度在首次违规时截止。
 
-按实际生成顺序，前 25、50、75、100 条的累计成功数分别为标准组 23、46、71、95，扩展组 24、46、70、94。在第 50、75、100 条这三个检查点，累计比例都在 92%–95% 之间，说明当前分布下样本表现较稳定。置信区间下限均低于 90%，尚不能断言总体成功率必然超过 90%。
+**最难的是把脚放回去。** 标准组 99 趟、压力组 100 趟通过了两道大弯、五组障碍、三次亮灯选线、上下坡、侧推和台阶。标准组有 9 趟、压力组有 4 趟在单脚骑行后无法保持双脚连续接踏 3 秒。其余两次失败都来自标准组。两组均无仿真异常或数值发散。
 
-在相同的 20 个滚动练习起点上，完整控制通过 20/20，平均 92.4 m、踏板净功 1180.5 J。抬脚滑行通过 0/20，平均 42.5 m、净功约 −0.01 J。关掉全部控制通过 0/20，平均 0.6 m 触发关节角超限。这个对照将踩踏带来的增速与初始惯性区分开。
+| 失败回放 | 发生了什么 | 判据 |
+|---|---|---|
+| [#2 双脚重新接踏](media/summit/recovery.mp4) | 最长连续 2.663 秒 | 至少 3 秒 |
+| [#52 单脚驱动](media/summit/solo.mp4) | 抬脚超过 3 秒，有效区间净功最多 15.98 J | 至少 42 J |
+| [#33 高速段](media/summit/speed.mp4) | 车轮失载打断计时，最长连续 4.31 秒 | 平路沿程速度至少 6 m/s，满足接触等条件连续 5 秒 |
 
-## 已验证的范围
+[早期 233 米路线](CITY.md)的标准组与扩展组分别为 95/100、94/100。该任务和山路的赛道、控制器与判据不同，成绩分开保留。山路前两轮已转为开发记录，见[全部实验](docs/trail-results.md)。
 
-以下数字来自仿真。车轮是 70 mm 宽的平底圆柱体，低速时有明显的被动恢复力矩。车辆有低跨梁、小靠背和固定齿比，观测没有噪声或延迟。控制器能提前看见路面与视距内障碍。没有试过真实机器人、圆截面公路胎或任意道路。
+## 如何控制
 
-每项都用全部回合作分母，违规触地、漏门、碰撞、越界、超限和仿真异常都算失败。标准组横向偏移 ±0.45 m、航向 ±0.055 rad、初始车倾 ±0.006 rad、曲柄相位 ±0.40 rad。扩展组把这四个范围放大 1.6 倍，低附着段摩擦系数从 0.60–0.92 降至 0.375–0.575。路线族和障碍运动规律按组隔离。
+借鉴 Jiayi Weng 的 *Beating Neural Nets with Code*，先从失败轨迹找出最早偏离的物理量，再直接修改控制代码，用相同起点对照和新样本复查。比如，转弯时根据弯道曲率、车身方向和侧倾调整双手的位置。碰到横移路障时，根据开口当前的位置、速度和运动频率，估计车到时开口会在哪里。
 
-通过的 189 次骑行平均约 233.6 m。每次都曾有力矩指令达到限幅值，峰值关节速度最高约为限制的 39%。扩展组中最小障碍余量只有约 2.9 cm，不能据此推断实车有足够安全余量。
+控制器每 2 毫秒向 G1 的 29 个关节输出力矩。手、脚、车座靠接触传力，没有固定绑点、车把电机或车轮助力。物理仿真每步 1 毫秒。早期同一批 16 条山路中，完整控制通过 15 趟，关掉主动踩踏或转向都通过 0 趟。[对照数据](trail_evidence/controls/summary.json)
 
-## 本地运行
+**范围限定在仿真。** 车架为低跨梁，使用固定齿比和 70 mm 宽平底轮胎，低速时轮胎能提供明显的被动恢复力矩。路面和视距内障碍由无噪声的几何观测提供。障碍侵入车或人体包围体即判失败，未模拟碰撞后的运动。尚未验证相机感知、圆剖面轮胎、松散路面或实机骑行。
 
-以下命令在仓库根目录执行。已验证环境为 Linux x86-64、Python 3.12.16、MuJoCo 4.2.0、NumPy 2.6.0、G++ 15.2.0。物理模拟每步 1 ms，控制 500 Hz。默认无界面运行。代码和模型均随仓库提供，不依赖参考项目。首次导入时会编译 C++17 的仿真循环，需安装 g++。已配置好环境时可以跳过建环境步骤。
+## 从哪里读源码
+
+| 想看什么 | 入口 |
+|---|---|
+| G1 和自行车的物理模型 | [基础模型](hl/scene.py) · [山路场景](trail/world.py) · [模型改动](docs/method.md) |
+| 手脚怎样协同 | [基础动作与反馈](hl/policy.h) · [山路控制](trail/policy.h) · [策略参数](trail/experiment.py) |
+| 如何随机出题 | [弯道、障碍、初态与扰动](trail/course.py) · [灯位](trail/signals.py) |
+| 如何逐毫秒判分 | [物理循环](trail/sim.cpp) · [阈值](trail/rules.py) · [判分器](trail/judge.py) |
+| 如何复查数据 | [冻结记录](trail_evidence/frozen3.json) · [所有批次](trail_evidence) · [核验程序](trail/verify.py) |
+| 如何重制视频 | [镜头表](trail/cinema.py) · [字幕与编码](trail/reel.py) · [同步播放器](trail/player.py) |
+
+## 本地复现
+
+在仓库根目录执行。已验证 Linux x86-64、Python 3.12.16、MuJoCo 4.2.0、NumPy 2.6.0、G++ 15.2.0。需有 Git 和支持 C++17 的 g++，首次运行会本地编译。仿真和核验默认无界面，模型随项目提供。已有环境可跳过前两行。
 
 ```sh
 uv venv --python 3.12
 uv pip install -r requirements.txt
-.venv/bin/python - <<'PY'
-import mujoco as mj
-m = mj.MjModel.from_xml_path("demo.xml")
-d = mj.MjData(m)
-mj.mj_step(m, d)
-assert d.time > 0
-print(mj.__version__, d.time)
-PY
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python verify.py
+PY=.venv/bin/python
+export OPENBLAS_NUM_THREADS=1
+$PY -m unittest discover -s tests -v
+$PY -m trail.checks
+$PY -m trail.verify --replay-failures --jobs 4
 ```
 
-demo.xml 只检查安装。真正的 G1 与自行车在 [scene.py](hl/scene.py) 中构造。verify.py 重新生成各批初始状态、检查划分与冻结文件、从逐回合记录复算统计，不重跑验收。完整 Git 历史可用时加 `--history`，还会检查每个历史版本的源码哈希。加 `--replay-failures` 可逐条核验最终两组全部 11 次失败的轨迹与指标。用 `.venv/bin/python measurements.py` 可重新生成成绩表。
+核验会重建 814 个初态，检查种子、路线和障碍隔离，复算逐组统计，并重新积分第三轮全部 15 次失败。末行 `Standard ride criterion FAIL 0.89` 指标准组未达标。源码、依赖或轨迹校验不一致时，程序会报错退出。Git 完整仓库还会比对历史源码，浅克隆可用 `--no-history`，解压包默认只省略历史 Git 对象核对。严格回放可能受浮点平台与编译器差异影响。
 
-## 看一条成功和一条失败
-
-重放按分组目录和从零开始的回合序号定位。程序使用记录中的实际参数重新积分，并检查整条采样轨迹的哈希和全部得分。不同平台或编译器的浮点差异可能使严格比对失败。若出现回放不一致，应先比对清单中的依赖和编译器。
-
-```sh
-.venv/bin/python -m hl.experiment replay evidence/test3 0 --out runs/ride.npz
-.venv/bin/python -m hl.experiment replay evidence/test3 2 --out runs/recovery.npz
-.venv/bin/python -m hl.experiment replay evidence/stress3 29 --out runs/exit.npz
-.venv/bin/python -m hl.experiment replay evidence/stress 0 --out runs/fall.npz
-.venv/bin/python -m hl.experiment replay evidence/train 1 --policy no_roll --out runs/no-roll.npz
-.venv/bin/python -m hl.experiment replay evidence/stress2 5 --out runs/dismount.npz
-```
-
-视频导出为可选步骤，需 EGL 或 Mesa。安装 Droid Sans Fallback 可以显示中文标记，缺少字体时会用英文。界面显示时间、路线距离和车架沿路速度的大小。下方两个圆点表示当帧左右脚有无接触力，rpm 是曲柄转速。计分检查完整的 1 kHz 数据，视频只抽取 24 帧每秒。
-
-```sh
-uv pip install -r requirements-render.txt
-.venv/bin/python replay.py runs/ride.npz runs/ride.mp4 --fps 24
-.venv/bin/python replay.py runs/ride.npz runs/pose.png --start 55
-.venv/bin/python replay.py runs/fall.npz runs/failure.mp4
-.venv/bin/python replay.py runs/recovery.npz runs/recovery.mp4 --start 56 --fps 20
-.venv/bin/python telemetry.py runs/ride.npz runs/recovery.npz --out runs/index.html
-```
-
-用浏览器直接打开 [media/index.html](media/index.html) 即可查看已生成的成功与失败对照。若重新导出，打开 runs/index.html。第 0 号成功回合行驶 233.73 m，持续高速 5.827 s，单脚计分窗内净功 113.0 J。第 2 号失败回合在 60.698 s 时左脚接触中断了 1 ms。右脚回到踏板后最长连续恢复只有 2.59 s。视频帧率不足以直接显示这次短暂中断，接触时间轴保留了这一事件。
-
-## 批量实验
-
-实验目录必须是新路径。省略 `--seed` 时使用系统熵并记录主种子。只要指定相同种子、分组和样本量，就可以在开发阶段做配对比较。`-j` 为进程数，内存较少时可以减小。下例中的验证与测试使用各自的独立随机流。
+以下命令按从零开始的编号重放一次成功、一次失败，再用新训练路线成对比较两版控制器。批量输出须使用新目录，默认从系统熵生成并记录主种子，可用 `--seed` 指定。
 
 ```sh
 PY=.venv/bin/python
-$PY -m hl.experiment run runs/train --split train3 -n 12 --policies straight rider steady smooth --search 2 -j 8
-$PY -m hl.experiment run runs/validation --split validation3 -n 50 --policies settle smooth --against runs/train -j 8
-$PY -m hl.experiment run runs/rolling --rolling -n 20 --policies smooth coast disabled -j 8
+$PY -m trail.experiment replay trail_evidence/test3 11 runs/trail/demo3.npz
+$PY -m trail.experiment replay trail_evidence/test3 2 runs/trail/recovery.npz
+$PY -m trail.experiment run runs/example --split train3 --count 8 --policies phased transfer --jobs 4
 ```
 
-新验收需要先冻结当前代码，测试命令自动从系统熵生成 100 个新回合。执行两组之间不要改代码、环境或提交版本。原记录的冻结文件仅对应原提交，历史结果可直接用上方 `verify.py` 核验。重新抽取同组测试属于相同路线族上的复现实验。如果参考测试结果修改了策略，须另留新路线族和障碍模式进行验收。
-
-```sh
-PY=.venv/bin/python
-mkdir -p runs
-$PY -m hl.experiment freeze runs/lock.json
-$PY -m hl.experiment test runs/test runs/lock.json --split test3 -j 8 --against evidence/*/ runs/train runs/validation runs/rolling
-$PY -m hl.experiment test runs/stress runs/lock.json --split stress3 -j 8 --against evidence/*/ runs/train runs/validation runs/rolling runs/test
-```
-
-[实验程序](hl/experiment.py)将配置、版本、主种子和参数写入 manifest.json，将初始位姿、速度和预检查写入 scenarios.jsonl，逐回合指标与采样哈希写入 episodes.jsonl，分组统计写入 summary.json。完整运动状态可按需重放。策略主体见 [policy.h](hl/policy.h)，传感与采样见 [core.cpp](hl/core.cpp)，独立判分见 [judge.py](hl/judge.py)。
+每个批次的 `manifest.json` 保存版本、依赖、主种子和策略参数，`scenarios.jsonl` 保存初态和路线，`results.jsonl` 与 `summary.json` 保存逐趟结果与统计。用 `.venv/bin/python -m trail.tables` 从记录重建[成绩表](docs/trail-results.md)。

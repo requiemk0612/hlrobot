@@ -1,9 +1,12 @@
 """Make an offline, synchronized player from an exact replay (no network requests)."""
 
 import argparse
+import html
 import json
+import subprocess
 from pathlib import Path
 
+import imageio_ffmpeg
 import numpy as np
 
 from .course import gap
@@ -11,8 +14,73 @@ from .render import load, schedule
 from .signals import lights
 
 
+def extras(folder):
+    cards = []
+    for stem, moment, title, caption in (
+        (
+            "choice",
+            "5.50",
+            "换一盏灯，后轮偏了多少？",
+            "同一训练初态从车旁起步。只切换第一组亮灯的方向。",
+        ),
+        (
+            "wind",
+            "1.375",
+            "同一段上坡，横推 32 N 和 45 N",
+            "从 2.85 m/s 滚动起步。两次推力都持续 180 毫秒。",
+        ),
+    ):
+        if (folder / f"{stem}.mp4").is_file():
+            subprocess.run(
+                [
+                    imageio_ffmpeg.get_ffmpeg_exe(),
+                    "-loglevel",
+                    "error",
+                    "-y",
+                    "-ss",
+                    moment,
+                    "-i",
+                    str(folder / f"{stem}.mp4"),
+                    "-frames:v",
+                    "1",
+                    "-q:v",
+                    "3",
+                    str(folder / f"{stem}.jpg"),
+                ],
+                check=True,
+            )
+            cards.append(
+                f'<article class="panel"><div class="pad"><h2>{title}</h2><p class="note">{caption}</p></div>'
+                f'<video controls playsinline preload="metadata" poster="{stem}.jpg" src="{stem}.mp4"></video></article>'
+            )
+    clips = []
+    for path in sorted(folder.glob("*.json")):
+        info = json.loads(path.read_text())
+        if "reason" not in info or not path.with_suffix(".mp4").is_file():
+            continue
+        reason = {
+            "speed": "高速时间不足",
+            "one_foot": "单脚驱动",
+            "recovery": "接踏中断",
+            "fall": "摔倒",
+        }.get(info["reason"], info["reason"])
+        label = f"{info['split']} #{info['index']} · {reason}"
+        clips.append(f'<a href="{html.escape(path.stem)}.mp4">{html.escape(label)}</a>')
+    return (
+        '<section class="reels">' + "".join(cards) + "</section>" if cards else ""
+    ) + (
+        '<section class="panel pad row failures"><h2>失败回放</h2>'
+        + "".join(clips)
+        + "</section>"
+        if clips
+        else ""
+    )
+
+
 def export(source, split, index, output, fps=24):
     s, t, _ = load(source)
+    if s.split != split:
+        raise ValueError("the label must agree with the recorded split")
     with np.load(source) as archive:
         result = json.loads(str(archive["result"]))
     frames = schedule(s, t, fps, "tour")
@@ -165,7 +233,7 @@ def export(source, split, index, output, fps=24):
     }
     template = Path(__file__).with_name("player.html.in").read_text()
     output.write_text(
-        template.replace(
+        template.replace("__EXTRAS__", extras(output.parent)).replace(
             "__RIDE__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         )
     )

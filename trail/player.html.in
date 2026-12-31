@@ -28,6 +28,9 @@ nav{justify-content:start;gap:6px}
 .grid{display:grid;grid-template-columns:1.05fr repeat(3,1fr);align-items:center;text-align:right;gap:7px;margin:14px 0}
 .grid span:nth-child(4n+1){text-align:left}.grid button{text-align:left}.grid span{font:14px ui-monospace,monospace}
 footer{margin:16px 2px}#err{color:var(--gold)}.row{margin-top:10px}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px;margin:14px 0}
+.reels video{aspect-ratio:auto;background:#0b171b}.reels h2{margin-bottom:5px}
+.failures{justify-content:start;gap:14px;flex-wrap:wrap}
 @media(max-width:900px){.layout,.lower{grid-template-columns:1fr}#map{height:215px}.pad{padding:14px}main{padding:16px 0}#stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:480px){.metrics{gap:15px}.metrics b{font-size:17px}#stats{grid-template-columns:1fr 1fr}.note{font-size:12px}button{padding:5px 8px}}
 </style>
@@ -56,6 +59,7 @@ footer{margin:16px 2px}#err{color:var(--gold)}.row{margin-top:10px}
 <div id="lamps"></div><p class="note">以道路中线为零，左正右负。开口与车架位置取车架过障碍平面的时刻。余量取整车和人体通过期间的最小值，已扣除采样余量。</p>
 </section>
 </div>
+__EXTRAS__
 <footer>绿色轨迹为已经驶过的部分。图表按视频帧采样，坐标轴分别标度。正式判分使用每毫秒的原始数据。橙色箭头显示对躯干的实际横推方向。<br><span id="seed"></span>　<a href="../../docs/trail-protocol.md">判分规则</a>　<a href="../../README.md">完整实验</a></footer>
 </main>
 <script>
@@ -136,5 +140,8 @@ movie.addEventListener('seeked',()=>{if(movie.paused)tick()});
 movie.addEventListener('seeking',()=>{if(movie.currentTime*D.fps<D.traces[layer][1]-1)locked=false});
 movie.addEventListener('error',()=>{el('err').textContent='浏览器无法载入视频。请用支持 H.264 的播放器打开同目录的 ride.mp4。'});
 window.addEventListener('resize',paint);paint();
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{
+ document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})
+}));
 </script>
 </html>

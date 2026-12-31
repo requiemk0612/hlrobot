@@ -20,7 +20,7 @@ FORCES = (0, 20, 32, 45, 60, 80, 110)
 STEPS = 180
 
 
-def trial(args):
+def trial(args, *, replay=False):
     s, site_index, load, policy = args
     site, original, _ = s.pushes[site_index]
     sign = 1 if original > 0 else -1
@@ -42,8 +42,13 @@ def trial(args):
         speed=2.85,
         pushes=tuple(pushes),
     )
-    t, w, q, _ = simulate(
-        case, *RIDERS[policy], seconds=12, initial_station=start, stop_early=False
+    t, w, q, poses = simulate(
+        case,
+        *RIDERS[policy],
+        seconds=12,
+        initial_station=start,
+        stop_early=False,
+        states=replay,
     )
     lo = first(t.station >= site)
     hi = lo + STEPS
@@ -79,7 +84,7 @@ def trial(args):
         len(t) >= end and not violation.any() and recovery < len(settled[hi:]) and not w
     )
     upto = min(first(violation) + 1, len(valid))
-    return {
+    result = {
         "seed": s.seed,
         "site": site_index,
         "force": force,
@@ -94,6 +99,9 @@ def trial(args):
         "fell": bool(np.any(fall)),
         "warning": w,
     }
+    if replay:
+        return result, case, t[:upto], poses[:upto]
+    return result
 
 
 def main():

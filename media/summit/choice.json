@@ -1,0 +1,29 @@
+{
+  "archive": "transfer",
+  "first_difference": 49508,
+  "identical_steps": 47727,
+  "index": 0,
+  "observations": [
+    {
+      "front": -0.9242273594766218,
+      "front_step": 54702,
+      "light": 0.3155350902935552,
+      "rear": -0.9132501551332166,
+      "rear_step": 55085,
+      "state": "c3fa381700a08f6e266a669f32995a21d63e409cc65eea7a73daf4a8d63f7497",
+      "target": -0.8936988201542739
+    },
+    {
+      "front": -1.5926861395442518,
+      "front_step": 54722,
+      "light": -0.3155350902935552,
+      "rear": -1.572789558820534,
+      "rear_step": 55106,
+      "state": "c3fa381700a08f6e266a669f32995a21d63e409cc65eea7a73daf4a8d63f7497",
+      "target": -1.5247690007413843
+    }
+  ],
+  "policy": "transfer",
+  "rear_delta": 0.6595394036873174,
+  "seed": 12900516261252954424
+}

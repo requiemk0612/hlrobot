@@ -24,7 +24,7 @@ RED = ".91 .17 .046 1"
 TEAL = ".0 .55 .64 1"
 
 
-def scene_model(s, width, height):
+def scene_model(s, width, height, *, style=None):
     root = xml(s)
     style_rider(root, width, height, False)
     w = root.find("worldbody")
@@ -285,15 +285,17 @@ def scene_model(s, width, height):
                 mesh=f"crown{int(rng.integers(3, 5))}",
                 pos=[x, y, -2],
             )
+    if style:
+        style(root)
     return mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
-def place(m, d, s, grid, pose, a):
+def place(m, d, s, grid, pose, a, *, signal_offsets=None):
     d.qpos[:] = pose
     for i, b in enumerate(s.obstacles):
         x, y, _ = point(grid, b[0], gap(b, a.time))
         d.mocap_pos[i] = [x, y, 0]
-    for j, offset in enumerate(lights(s)):
+    for j, offset in enumerate(lights(s) if signal_offsets is None else signal_offsets):
         if s.obstacles[2 * j][0] - a.station <= LIGHT_RANGE:
             side = 1 if offset > 0 else -1
             for name in ("pad", "lamp"):

@@ -18,7 +18,7 @@ from .rules import R
 from .signals import MIN_PAD_LOAD, PAD_HALF, PATTERNS
 
 
-def verify(root, round_no, replay_failures=False, jobs=4):
+def verify(root, round_no, replay_failures=False, jobs=4, history=True):
     frozen = json.loads((root / f"frozen{round_no}.json").read_text())
     assert (
         frozen["count"] == R.test_count >= 100
@@ -27,10 +27,12 @@ def verify(root, round_no, replay_failures=False, jobs=4):
     current = snapshot(list(frozen["policies"]))
     for key in ("sources", "policies", "rules", "compiler", "dependencies", "mujoco"):
         assert encode(current[key]) == encode(frozen[key]), key
+    if not history:
+        print("Skipping historical Git objects. Checking all current source hashes.")
     previous = {}
     for path in sorted(root.glob("frozen*.json")):
         old = json.loads(path.read_text())
-        if old["git"] != frozen["git"]:
+        if history and old["git"] != frozen["git"]:
             for name, expected in old["sources"].items():
                 assert (
                     digest(
@@ -210,6 +212,18 @@ if __name__ == "__main__":
         ),
     )
     parser.add_argument("--replay-failures", action="store_true")
+    parser.add_argument(
+        "--history",
+        action=argparse.BooleanOptionalAction,
+        default=(ROOT / ".git").exists(),
+        help="also check older source revisions (on by default in a Git checkout)",
+    )
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    verify(ROOT / "trail_evidence", args.round, args.replay_failures, args.jobs)
+    verify(
+        ROOT / "trail_evidence",
+        args.round,
+        args.replay_failures,
+        args.jobs,
+        args.history,
+    )
