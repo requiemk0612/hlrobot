@@ -39,6 +39,75 @@ def display_model(s, width, height, simple):
         path = Path(tmp) / "scene.xml"
         mj.mj_saveLastXML(str(path), sim)
         root = ET.parse(path).getroot()
+    style_rider(root, width, height, simple)
+    world = root.find("worldbody")
+    # Road paint and flags are purely visual. The scorer uses solid volumes.
+    # A finite slab also covers the finish, beyond the rendered plane's extent.
+    ground = world.find("geom[@name='ground']")
+    ground.attrib.update(type="box", pos="120 0 -.05", size="155 38 .05")
+    for name in ("ground", "slope0", "slope1"):
+        world.find(f"geom[@name='{name}']").set("rgba", ".32 .395 .44 1")
+
+    def z(x):
+        return 0 if s.speed else s.grade * max(0, min(x - R.hill[0], R.hill[2] - x))
+
+    def box(p, size, color, **kw):
+        item(world, "box", size, color, pos=p, **kw)
+
+    for side in (-1, 1):
+        box([120, side * 22.2, 0], [158, 16, 0.015], ".31 .54 .40 1")
+
+    for i in range(-5, 250):
+        y = float(center(s, i + 0.5))
+        dy = float(center(s, i + 1) - center(s, i))
+        h = z(i + 0.5)
+        rot = [0, -math.atan(z(i + 1) - z(i)), math.atan(dy)]
+        for side in (-1, 1):
+            narrow = R.narrow[0] <= i < R.narrow[1]
+            w = R.narrow_half if narrow else R.half_width
+            box(
+                [i + 0.5, y + side * w, h + 0.005],
+                [0.503 * math.hypot(1, dy), 0.033, 0.004],
+                GOLD if narrow else WHITE,
+                euler=rot,
+            )
+            if i % 5 == 0:
+                box([i + 0.5, y + side * 2.7, h + 0.015], [0.035, 0.15, 0.008], WHITE)
+        if i % 2 == 0 and not R.stop[0] <= i < R.stop[1]:
+            box([i + 0.5, y, h + 0.003], [0.33, 0.016, 0.003], ".7 .77 .8 1", euler=rot)
+        if i % 5 == 0:
+            for side in [-1, 1]:
+                box([i, y + side * 4.1, h + 0.16], [0.13, 0.13, 0.15], ".19 .27 .31 1")
+                box([i, y + side * 4.1, h + 0.33], [0.13, 0.13, 0.03], MINT)
+        if R.stop[0] <= i < R.stop[1]:
+            box([i + 0.5, y, 0.003], [0.502, 2.34, 0.003], ".12 .50 .44 1")
+        if R.level[0] <= i < R.level[1] or R.trick[0] <= i < R.trick[1]:
+            for side in (-1, 1):
+                box(
+                    [i + 0.5, y + side * 2.29, 0.004],
+                    [0.5, 0.045, 0.004],
+                    MINT if i < 100 else GOLD,
+                )
+    for gx in s.gates:
+        gy = float(center(s, gx))
+        for side in (-1, 1):
+            x, y, h = gx, gy + side * (R.gate_half + 0.044), z(gx)
+            item(world, "cylinder", [0.043, 0.69], GOLD, pos=[x, y, h + 0.69])
+            for r in (0.23, 1.17):
+                item(world, "cylinder", [0.044, 0.065], BLACK, pos=[x, y, h + r])
+            box([x, y + side * 0.14, h + 1.31], [0.025, 0.14, 0.085], GOLD)
+    for j, (x, *_) in enumerate(s.obstacles):
+        b = add(world, "body", name=f"object{j}", pos=[x, 0, z(x)], mocap="true")
+        item(b, "cylinder", [R.obstacle_radius, 0.56], RED, pos=[0, 0, 0.56])
+        for r in (0.2, 0.86):
+            item(b, "cylinder", [R.obstacle_radius + 0.002, 0.06], WHITE, pos=[0, 0, r])
+    m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+    assert m.nq == sim.nq
+    return m
+
+
+def style_rider(root, width, height, simple):
+    """Add visual meshes to a replay copy without touching simulation dynamics."""
     world = root.find("worldbody")
 
     def body(name):
@@ -165,69 +234,6 @@ def display_model(s, width, height, simple):
     )
     item(body("bike"), "capsule", 0.018, MINT, fromto=[0.79, 0, 0.45, 0.845, 0, 0.45])
     item(body("bar"), "capsule", 0.012, MINT, fromto=[0, 0, -0.065, 0, 0, -0.038])
-    # Road paint and flags are purely visual. The scorer uses solid volumes.
-    # A finite slab also covers the finish, beyond the rendered plane's extent.
-    ground = world.find("geom[@name='ground']")
-    ground.attrib.update(type="box", pos="120 0 -.05", size="155 38 .05")
-    for name in ("ground", "slope0", "slope1"):
-        world.find(f"geom[@name='{name}']").set("rgba", ".32 .395 .44 1")
-
-    def z(x):
-        return 0 if s.speed else s.grade * max(0, min(x - R.hill[0], R.hill[2] - x))
-
-    def box(p, size, color, **kw):
-        item(world, "box", size, color, pos=p, **kw)
-
-    for side in (-1, 1):
-        box([120, side * 22.2, 0], [158, 16, 0.015], ".31 .54 .40 1")
-
-    for i in range(-5, 250):
-        y = float(center(s, i + 0.5))
-        dy = float(center(s, i + 1) - center(s, i))
-        h = z(i + 0.5)
-        rot = [0, -math.atan(z(i + 1) - z(i)), math.atan(dy)]
-        for side in (-1, 1):
-            narrow = R.narrow[0] <= i < R.narrow[1]
-            w = R.narrow_half if narrow else R.half_width
-            box(
-                [i + 0.5, y + side * w, h + 0.005],
-                [0.503 * math.hypot(1, dy), 0.033, 0.004],
-                GOLD if narrow else WHITE,
-                euler=rot,
-            )
-            if i % 5 == 0:
-                box([i + 0.5, y + side * 2.7, h + 0.015], [0.035, 0.15, 0.008], WHITE)
-        if i % 2 == 0 and not R.stop[0] <= i < R.stop[1]:
-            box([i + 0.5, y, h + 0.003], [0.33, 0.016, 0.003], ".7 .77 .8 1", euler=rot)
-        if i % 5 == 0:
-            for side in [-1, 1]:
-                box([i, y + side * 4.1, h + 0.16], [0.13, 0.13, 0.15], ".19 .27 .31 1")
-                box([i, y + side * 4.1, h + 0.33], [0.13, 0.13, 0.03], MINT)
-        if R.stop[0] <= i < R.stop[1]:
-            box([i + 0.5, y, 0.003], [0.502, 2.34, 0.003], ".12 .50 .44 1")
-        if R.level[0] <= i < R.level[1] or R.trick[0] <= i < R.trick[1]:
-            for side in (-1, 1):
-                box(
-                    [i + 0.5, y + side * 2.29, 0.004],
-                    [0.5, 0.045, 0.004],
-                    MINT if i < 100 else GOLD,
-                )
-    for gx in s.gates:
-        gy = float(center(s, gx))
-        for side in (-1, 1):
-            x, y, h = gx, gy + side * (R.gate_half + 0.044), z(gx)
-            item(world, "cylinder", [0.043, 0.69], GOLD, pos=[x, y, h + 0.69])
-            for r in (0.23, 1.17):
-                item(world, "cylinder", [0.044, 0.065], BLACK, pos=[x, y, h + r])
-            box([x, y + side * 0.14, h + 1.31], [0.025, 0.14, 0.085], GOLD)
-    for j, (x, *_) in enumerate(s.obstacles):
-        b = add(world, "body", name=f"object{j}", pos=[x, 0, z(x)], mocap="true")
-        item(b, "cylinder", [R.obstacle_radius, 0.56], RED, pos=[0, 0, 0.56])
-        for r in (0.2, 0.86):
-            item(b, "cylinder", [R.obstacle_radius + 0.002, 0.06], WHITE, pos=[0, 0, r])
-    m = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
-    assert m.nq == sim.nq
-    return m
 
 
 def camera(x, z, y, heading):
