@@ -1,0 +1,5 @@
+Got a G1 to ride a ~445 m mountain course in MuJoCo using @Trinkle23897’s Heuristic Learning 🚲
+
+One controller from mount to dismount. No RL or neural nets.
+
+89/100 standard, 96/100 stress. 13 of 15 failures came down to getting back on both pedals after riding one-footed 🤣

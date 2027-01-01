@@ -1,0 +1,5 @@
+Thanks to the Thinking Faster team for the G1 setup reference! We used the same MuJoCo Menagerie model revision.
+https://github.com/By-Crux/thinking-faster
+
+Code, test results and replays:
+https://github.com/requiemk0612/hlrobot
